@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiment 8 - JavaScript Event Handling</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; padding: 32px 16px; background: #eef4ff; color: #172554; font-family: Arial, sans-serif; }
+    .app { max-width: 720px; margin: auto; padding: 30px; background: #fff; border-radius: 14px; box-shadow: 0 10px 30px #17255420; }
+    h1 { margin: 0; color: #1d4ed8; font-size: 28px; }
+    .subtitle { margin: 8px 0 24px; color: #64748b; }
+    .card { margin: 16px 0; padding: 18px; border: 1px solid #bfdbfe; border-radius: 10px; background: #f8fbff; }
+    h2 { margin: 0 0 8px; color: #1e40af; font-size: 20px; }
+    p { color: #475569; }
+    input { width: 100%; margin: 6px 0 12px; padding: 11px; border: 1px solid #93c5fd; border-radius: 7px; font-size: 15px; }
+    button { padding: 10px 14px; border: 0; border-radius: 7px; background: #2563eb; color: #fff; font-weight: bold; cursor: pointer; }
+    button:hover { filter: brightness(.9); }
+    .reset { background: #d97706; }
+    .hover-box { margin-top: 12px; padding: 28px; border: 2px dashed #60a5fa; border-radius: 8px; color: #1d4ed8; text-align: center; transition: .2s; }
+    .event-log { height: 160px; overflow-y: auto; margin-top: 12px; padding: 10px; background: #172554; border-radius: 8px; color: #dbeafe; font: 13px monospace; }
+    .event-log div { padding: 4px 0; border-bottom: 1px solid #334155; }
+    .error { display: none; margin: -8px 0 10px; color: #dc2626; font-size: 13px; }
+    .note { font-size: 14px; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <h1>Experiment 8: JavaScript Event Handling</h1>
+    <p class="subtitle">Click, mouseover, mouseout, keyboard and form-submit events</p>
+    <section class="card">
+      <h2>1. Click Event</h2>
+      <p>Click the button. JavaScript records the event and mouse coordinates.</p>
+      <button id="clickButton">Click Me</button>
+    </section>
+    <section class="card">
+      <h2>2. Mouseover / Mouseout Event</h2>
+      <p>Move your mouse over and away from the box.</p>
+      <div id="hoverBox" class="hover-box">Hover over me</div>
+    </section>
+    <section class="card">
+      <h2>3. Submit Event and Form Validation</h2>
+      <form id="studentForm" novalidate>
+        <label for="name">Name</label>
+        <input id="name" type="text" placeholder="Enter your name">
+        <div id="nameError" class="error">Name is required.</div>
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="Enter your email">
+        <div id="emailError" class="error">Enter a valid email address.</div>
+        <button type="submit">Submit</button>
+        <button id="resetButton" class="reset" type="reset">Reset</button>
+      </form>
+    </section>
+    <section class="card">
+      <h2>4. Live Event Log</h2>
+      <p class="note">Press Escape too, and watch the log.</p>
+      <div id="eventLog" class="event-log"><div>Events will appear here.</div></div>
+      <button id="clearLogButton">Clear Log</button>
+    </section>
+  </main>
+  <script>
+    function logEvent(message) {
+      const log = document.getElementById("eventLog");
+      const entry = document.createElement("div");
+      entry.textContent = "[" + new Date().toLocaleTimeString() + "] " + message;
+      log.appendChild(entry);
+      log.scrollTop = log.scrollHeight;
+    }
+    document.getElementById("clickButton").addEventListener("click", function (event) {
+      logEvent("Button clicked at (" + event.clientX + ", " + event.clientY + ")");
+    });
+    const hoverBox = document.getElementById("hoverBox");
+    hoverBox.addEventListener("mouseover", function () {
+      hoverBox.style.background = "#dbeafe";
+      hoverBox.style.transform = "scale(1.03)";
+      hoverBox.textContent = "Mouse is over me!";
+      logEvent("mouseover event fired");
+    });
+    hoverBox.addEventListener("mouseout", function () {
+      hoverBox.style.background = "";
+      hoverBox.style.transform = "scale(1)";
+      hoverBox.textContent = "Hover over me";
+      logEvent("mouseout event fired");
+    });
+    document.getElementById("studentForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const validEmail = email.includes("@") && email.includes(".");
+      document.getElementById("nameError").style.display = name ? "none" : "block";
+      document.getElementById("emailError").style.display = validEmail ? "none" : "block";
+      if (name && validEmail) {
+        logEvent("Form submitted successfully: " + name + " (" + email + ")");
+        alert("Form submitted successfully!");
+      } else {
+        logEvent("Form validation failed; page refresh prevented");
+      }
+    });
+    document.getElementById("resetButton").addEventListener("click", function () {
+      document.getElementById("nameError").style.display = "none";
+      document.getElementById("emailError").style.display = "none";
+      logEvent("Form reset");
+    });
+    document.getElementById("clearLogButton").addEventListener("click", function () {
+      document.getElementById("eventLog").innerHTML = "";
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") logEvent("Escape key pressed");
+    });
+  </script>
+</body>
+</html>

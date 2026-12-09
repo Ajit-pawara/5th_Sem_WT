@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Exp 1 - Basic HTML Elements</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI',sans-serif; background: linear-gradient(135deg,#0f172a,#1e293b); color: #e2e8f0; min-height: 100vh; padding: 20px; }
+.container { max-width: 1100px; margin: 0 auto; }
+.header { background: #1e293b; border:1px solid #334155; border-radius:16px; padding:30px 35px; margin-bottom:25px; text-align:center; }
+.header h1 { font-size:2rem; background:linear-gradient(135deg,#60a5fa,#a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:8px; }
+.header .sub { color:#94a3b8; font-size:0.95rem; }
+.co-badge { display:inline-block; background:linear-gradient(135deg,#1e40af,#7c3aed); color:#fff; padding:4px 16px; border-radius:20px; font-size:0.85rem; margin-top:8px; }
+.section { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:25px 30px; margin-bottom:20px; }
+.section:hover { box-shadow:0 8px 32px rgba(0,0,0,0.3); }
+.section h2 { font-size:1.4rem; font-weight:700; color:#60a5fa; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+.section h2 .num { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; background:#1e40af; border-radius:8px; font-size:14px; color:#fff; flex-shrink:0; }
+.section h3 { font-size:1.1rem; font-weight:600; color:#c7d2fe; margin:18px 0 10px; }
+.section p { color:#cbd5e1; margin-bottom:10px; }
+.section ul, .section ol { color:#cbd5e1; margin:8px 0 12px 20px; }
+table { width:100%; border-collapse:collapse; margin:14px 0; border-radius:10px; overflow:hidden; font-size:14px; }
+th { background:#1e40af; color:#bfdbfe; font-weight:600; padding:10px 14px; text-align:left; }
+td { padding:9px 14px; border-bottom:1px solid #334155; color:#cbd5e1; }
+tr:last-child td { border-bottom:none; }
+tr:hover td { background:#1a2a42; }
+tr:nth-child(even) td { background:#1a2538; }
+pre { background:#0f172a; padding:15px; border-radius:10px; overflow-x:auto; font-size:13px; color:#e2e8f0; border:1px solid #334155; margin:10px 0; }
+code { background:#1e293b; color:#a5b4fc; padding:2px 6px; border-radius:4px; font-size:0.9em; }
+.example { background:linear-gradient(135deg,#0f2e1a,#0a1f12); border-left:4px solid #22c55e; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.example strong { color:#86efac; }
+.highlight { background:linear-gradient(135deg,#2e1f0a,#1f1508); border-left:4px solid #f59e0b; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.highlight strong { color:#fcd34d; }
+.qa { background:linear-gradient(135deg,#1a1a2e,#16213e); border-left:4px solid #818cf8; padding:14px 18px; border-radius:0 10px 10px 0; margin:10px 0; }
+.qa strong { color:#a5b4fc; }
+.qa .q { color:#fbbf24; font-weight:600; }
+.qa .a { color:#86efac; }
+.trick-box { background:linear-gradient(135deg,#1e1b4b,#172554); border:1px solid #4338ca; padding:16px 20px; border-radius:10px; margin:14px 0; }
+.trick-box strong { color:#a5b4fc; }
+.trick-box ul { margin:6px 0 0 16px; }
+.video-link { display:inline-flex; align-items:center; gap:6px; background:#312e81; color:#a5b4fc; padding:6px 14px; border-radius:8px; font-size:13px; font-weight:600; text-decoration:none; margin:4px; transition:background 0.2s; }
+.video-link:hover { background:#4338ca; color:#e0e7ff; }
+.video-link.hindi { background:#7c3aed; color:#ddd6fe; }
+@media (max-width:600px) { .container { padding:16px; } .section { padding:20px; } table { font-size:12px; } th,td { padding:6px 8px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Basic HTML Elements Webpage</h1>
+    <div class="sub">IT3510 - Web Technology Lab | Experiment 1</div>
+    <div class="co-badge">CO1: Understand &amp; Apply HTML Elements</div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">1</span> Objective</h2>
+    <p>To learn and implement fundamental HTML elements including headings, paragraphs, images, hyperlinks, lists, and forms to build a structured personal profile webpage.</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">2</span> Theory</h2>
+    <p><strong>HTML (HyperText Markup Language)</strong> is the standard language for creating web pages. It uses tags to structure content — headings, paragraphs, lists, links, images, and forms. HTML documents form the DOM (Document Object Model) tree, which browsers parse and render as visual web pages.</p>
+    <h3>Basic HTML Document Structure</h3>
+    <p>Every HTML document follows a standard structure: <code>&lt;!DOCTYPE html&gt;</code> declaration, <code>&lt;html&gt;</code> root element, <code>&lt;head&gt;</code> for metadata (title, charset, styles), and <code>&lt;body&gt;</code> for visible content. The document tree is hierarchical — elements nest inside each other, forming parent-child relationships.</p>
+    <h3>HTML Attributes</h3>
+    <p>Attributes provide additional information about elements. Common attributes include <code>class</code> (CSS class), <code>id</code> (unique identifier), <code>style</code> (inline CSS), <code>src</code> (source for images/scripts), <code>href</code> (link destination), <code>alt</code> (alternative text), and <code>title</code> (tooltip text). Attributes are always specified in the opening tag as name-value pairs: <code>&lt;tag attribute="value"&gt;</code>.</p>
+    <p>HTML5 is the latest major version, introducing semantic elements (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code>), native form validation, multimedia tags (<code>&lt;video&gt;</code>, <code>&lt;audio&gt;</code>), and the Canvas API for graphics.</p>
+    <table>
+      <tr><th>Element</th><th>Tag</th><th>Description</th></tr>
+      <tr><td>Heading</td><td><code>&lt;h1&gt;</code> – <code>&lt;h6&gt;</code></td><td>Defines headings of six levels of importance</td></tr>
+      <tr><td>Paragraph</td><td><code>&lt;p&gt;</code></td><td>Defines a block of text</td></tr>
+      <tr><td>Image</td><td><code>&lt;img&gt;</code></td><td>Embeds an image; self-closing (void element)</td></tr>
+      <tr><td>Anchor</td><td><code>&lt;a&gt;</code></td><td>Creates a hyperlink to another page or resource</td></tr>
+      <tr><td>Unordered List</td><td><code>&lt;ul&gt;</code> / <code>&lt;li&gt;</code></td><td>Creates a bullet-pointed list</td></tr>
+      <tr><td>Ordered List</td><td><code>&lt;ol&gt;</code> / <code>&lt;li&gt;</code></td><td>Creates a numbered list</td></tr>
+      <tr><td>Form</td><td><code>&lt;form&gt;</code></td><td>Collects user input and sends it to a server</td></tr>
+      <tr><td>Input</td><td><code>&lt;input&gt;</code></td><td>Various input types: text, email, password, radio, etc.</td></tr>
+      <tr><td>Button</td><td><code>&lt;button&gt;</code></td><td>Clickable button to submit or trigger actions</td></tr>
+      <tr><td>Division</td><td><code>&lt;div&gt;</code></td><td>Block-level container for grouping elements</td></tr>
+      <tr><td>Span</td><td><code>&lt;span&gt;</code></td><td>Inline container for styling small sections</td></tr>
+      <tr><td>Line Break</td><td><code>&lt;br&gt;</code></td><td>Inserts a single line break; void element</td></tr>
+      <tr><td>Horizontal Rule</td><td><code>&lt;hr&gt;</code></td><td>Inserts a thematic break / horizontal line; void element</td></tr>
+      <tr><td>Bold / Strong</td><td><code>&lt;b&gt;</code> / <code>&lt;strong&gt;</code></td><td>Bold text; <code>strong</code> adds semantic importance</td></tr>
+      <tr><td>Italic / Emphasize</td><td><code>&lt;i&gt;</code> / <code>&lt;em&gt;</code></td><td>Italic text; <code>em</code> adds semantic emphasis</td></tr>
+      <tr><td>Table</td><td><code>&lt;table&gt;</code></td><td>Structured data representation with rows / columns</td></tr>
+      <tr><td>Textarea</td><td><code>&lt;textarea&gt;</code></td><td>Multi-line text input for longer messages</td></tr>
+      <tr><td>Meta</td><td><code>&lt;meta&gt;</code></td><td>Provides metadata about the HTML document (charset, viewport, description)</td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">3</span> Program Code</h2>
+    <pre>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width,initial-scale=1.0"&gt;
+  &lt;title&gt;My Profile&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;h1&gt;Rahul Sharma&lt;/h1&gt;
+  &lt;h2&gt;Web Developer &amp;amp; Designer&lt;/h2&gt;
+  &lt;h3&gt;B.Tech CSE - MIT Pune&lt;/h3&gt;
+
+  &lt;p&gt;Passionate about building clean, responsive web interfaces.&lt;/p&gt;
+  &lt;p&gt;Skilled in HTML5, CSS3, JavaScript, and React.&lt;/p&gt;
+
+  &lt;img src="https://via.placeholder.com/150" alt="Profile Photo" width="150"&gt;
+
+  &lt;h4&gt;My Skills&lt;/h4&gt;
+  &lt;ul&gt;
+    &lt;li&gt;HTML5 &amp;amp; CSS3&lt;/li&gt;
+    &lt;li&gt;JavaScript (ES6+)&lt;/li&gt;
+    &lt;li&gt;React &amp;amp; Node.js&lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt;h4&gt;Top Projects&lt;/h4&gt;
+  &lt;ol&gt;
+    &lt;li&gt;E-Commerce Dashboard&lt;/li&gt;
+    &lt;li&gt;Weather App&lt;/li&gt;
+    &lt;li&gt;Blog Platform&lt;/li&gt;
+  &lt;/ol&gt;
+
+  &lt;h4&gt;Connect With Me&lt;/h4&gt;
+  &lt;a href="https://github.com" target="_blank"&gt;GitHub&lt;/a&gt; |
+  &lt;a href="https://linkedin.com" target="_blank"&gt;LinkedIn&lt;/a&gt; |
+  &lt;a href="https://twitter.com" target="_blank"&gt;Twitter&lt;/a&gt;
+
+  &lt;h4&gt;Technologies I Use&lt;/h4&gt;
+  &lt;table border="1"&gt;
+    &lt;tr&gt;&lt;th&gt;Category&lt;/th&gt;&lt;th&gt;Tools&lt;/th&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Frontend&lt;/td&gt;&lt;td&gt;HTML, CSS, JavaScript, React&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Backend&lt;/td&gt;&lt;td&gt;Node.js, Express, Python&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Database&lt;/td&gt;&lt;td&gt;MongoDB, MySQL&lt;/td&gt;&lt;/tr&gt;
+  &lt;/table&gt;
+
+  &lt;h4&gt;Contact Form&lt;/h4&gt;
+  &lt;form action="#" method="post"&gt;
+    &lt;label&gt;Name:&lt;br&gt;&lt;input type="text" name="name"&gt;&lt;/label&gt;&lt;br&gt;
+    &lt;label&gt;Email:&lt;br&gt;&lt;input type="email" name="email"&gt;&lt;/label&gt;&lt;br&gt;
+    &lt;label&gt;Message:&lt;br&gt;&lt;textarea name="msg" rows="4"&gt;&lt;/textarea&gt;&lt;/label&gt;&lt;br&gt;
+    &lt;button type="submit"&gt;Send&lt;/button&gt;
+  &lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">4</span> Output</h2>
+    <p>The rendered page displays a personal profile with a large heading (name), a sub-heading (role), a paragraph about the person, a profile image, an unordered list of skills, an ordered list of top projects, hyperlinks to GitHub and LinkedIn, and a functional contact form with name, email, and message fields.</p>
+    <div class="example"><strong>What the user sees:</strong> A well-structured profile page — headings for hierarchy, an image for visual identity, lists for organized content, links for navigation, and a form for interaction — all using basic HTML elements.</div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">4a</span> Code Walkthrough</h2>
+    <p><strong>Headings (h1-h6):</strong> The name <code>Rahul Sharma</code> uses <code>&lt;h1&gt;</code> (most important), role uses <code>&lt;h2&gt;</code>, degree uses <code>&lt;h3&gt;</code>, and section titles like "My Skills" use <code>&lt;h4&gt;</code>. This creates a clear content hierarchy.</p>
+    <p><strong>Paragraphs:</strong> Two <code>&lt;p&gt;</code> tags introduce the person. Each paragraph is a block of text separated by vertical spacing.</p>
+    <p><strong>Image:</strong> The <code>&lt;img src="..." alt="Profile Photo" width="150"&gt;</code> tag embeds an external image. The <code>alt</code> attribute provides accessibility; <code>width</code> controls display size.</p>
+    <p><strong>Lists:</strong> <code>&lt;ul&gt;</code> creates a bullet list for skills (unordered, no ranking). <code>&lt;ol&gt;</code> creates a numbered list for projects (ordered, ranked by importance).</p>
+    <p><strong>Links:</strong> Three <code>&lt;a href="..." target="_blank"&gt;</code> links open GitHub, LinkedIn, and Twitter profiles in new tabs.</p>
+    <p><strong>Table:</strong> A <code>&lt;table&gt;</code> with three rows and two columns organizes the technology stack into categories.</p>
+    <p><strong>Form:</strong> The contact form uses <code>&lt;form action="#" method="post"&gt;</code> with <code>&lt;input&gt;</code> fields for name and email, a <code>&lt;textarea&gt;</code> for the message, and a <code>&lt;button&gt;</code> to submit.</p>
+    <p><strong>DOCTYPE &amp; Meta:</strong> The <code>&lt;!DOCTYPE html&gt;</code> declaration at the top tells the browser to render in standards mode. <code>&lt;meta charset="UTF-8"&gt;</code> ensures correct character encoding. <code>&lt;meta name="viewport"&gt;</code> enables proper rendering on mobile devices.</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">5</span> Browser Output Visualization</h2>
+    <p>When opened in a browser, the page renders as follows:</p>
+    <ul>
+      <li><strong>Top:</strong> Large bold name "Rahul Sharma" (<code>h1</code>), followed by role (<code>h2</code>) and degree (<code>h3</code>).</li>
+      <li><strong>Middle:</strong> Two paragraphs of introduction text, a profile image aligned left, an unordered bullet list of skills, and a numbered list of top projects.</li>
+      <li><strong>Links:</strong> Three hyperlinks (GitHub, LinkedIn, Twitter) displayed as inline text, opening in new tabs on click.</li>
+      <li><strong>Table:</strong> A bordered table with three rows showing Technology categories (Frontend, Backend, Database) with corresponding tools.</li>
+      <li><strong>Form:</strong> A contact section with text input for name, email input (with automatic format validation), a multi-line textarea for message, and a blue "Send" button.</li>
+    </ul>
+    <div class="example"><strong>Visual Layout:</strong> The page follows a vertical single-column flow — typical for personal portfolio websites. Each section is visually separated by headings, creating a clear information hierarchy.</div>
+    <p><strong>Interactive Elements:</strong> The hyperlinks change cursor to a pointer on hover. The form fields can be focused by clicking or tabbing. The submit button triggers the form action. These interactive behaviors are built into HTML and require no JavaScript.</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">6</span> Use in Real Life</h2>
+    <table>
+      <tr><th>Element</th><th>Real-World Use</th></tr>
+      <tr><td>Headings</td><td>Page titles, section headers, article headlines</td></tr>
+      <tr><td>Paragraphs</td><td>Blog posts, product descriptions, articles</td></tr>
+      <tr><td>Images</td><td>Profile photos, product galleries, banners</td></tr>
+      <tr><td>Links</td><td>Navigation menus, references, call-to-action buttons</td></tr>
+      <tr><td>Lists</td><td>Feature lists, navigation menus, step-by-step instructions</td></tr>
+      <tr><td>Forms</td><td>Sign-up forms, contact forms, checkout pages, search bars</td></tr>
+    </table>
+    <p>Every modern website — from Google to Amazon to your college portal — relies on these basic HTML elements for content structure and user interaction.</p>
+    <p><strong>Accessibility Note:</strong> Using semantic HTML elements (like <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;header&gt;</code>) improves accessibility for users with screen readers. Always use descriptive link text rather than "click here" for better navigation.</p>
+    <p><strong>Performance Tip:</strong> Optimize images by using appropriate formats (JPEG for photos, PNG for graphics, WebP for modern browsers) and specify dimensions to prevent Cumulative Layout Shift (CLS).</p> The <code>alt</code> attribute on images is required for WCAG compliance. Proper heading hierarchy (h1 → h2 → h3, not skipping levels) helps assistive technologies navigate the page.</p>
+    <div class="highlight"><strong>Real-World Case Study:</strong> A news website like BBC uses <code>h1</code> for headlines, <code>p</code> for article body text, <code>img</code> for photos, <code>a</code> for navigation and related links, <code>ul</code> for category menus, and <code>form</code> for the search bar. Without these fundamental elements, the web as we know it would not exist.</div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">7</span> Common Errors &amp; Solutions</h2>
+    <table>
+      <tr><th>Error</th><th>Cause</th><th>Solution</th></tr>
+      <tr><td>Image not displaying</td><td>Wrong <code>src</code> path or broken URL</td><td>Check the file path; use absolute URLs only for external images</td></tr>
+      <tr><td>Link not clickable</td><td>Missing <code>href</code> attribute</td><td>Always include <code>href="URL"</code> in anchor tags</td></tr>
+      <tr><td>Form not submitting</td><td>Missing <code>action</code> or <code>method</code></td><td>Set <code>action="#"</code> for demo or a valid server endpoint</td></tr>
+      <tr><td>List items not displaying</td><td>Missing <code>&lt;li&gt;</code> inside <code>&lt;ul&gt;</code> or <code>&lt;ol&gt;</code></td><td>Direct children of <code>ul</code>/<code>ol</code> must be <code>li</code> elements</td></tr>
+      <tr><td>Table looks broken</td><td>Mismatched row/column counts</td><td>Ensure each <code>&lt;tr&gt;</code> has the same number of <code>&lt;td&gt;</code>/<code>&lt;th&gt;</code> cells</td></tr>
+      <tr><td>HTML tags displayed as text</td><td>Special characters not escaped with entities</td><td>Use <code>&amp;lt;</code> for &lt; and <code>&amp;gt;</code> for &gt; inside code examples</td></tr>
+      <tr><td>Page not responsive on mobile</td><td>Missing viewport meta tag</td><td>Add <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code></td></tr>
+      <tr><td>Form data not reaching server</td><td>Missing <code>name</code> attribute on inputs</td><td>Every form input must have a <code>name</code> attribute for its value to be submitted</td></tr>
+      <tr><td>Link opens in same tab repeatedly</td><td>Missing <code>target="_blank"</code></td><td>Use <code>target="_blank"</code> to open links in new tabs; add <code>rel="noopener"</code> for security</td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">8</span> Viva Questions &amp; Answers</h2>
+    <div class="qa"><strong>Q1:</strong> <span class="q">What is the difference between HTML tags and HTML elements?</span><br><span class="a">A tag is the raw markup syntax (e.g., <code>&lt;p&gt;</code>), while an element includes the opening tag, closing tag, and the content inside (e.g., <code>&lt;p&gt;Hello&lt;/p&gt;</code>). Elements are the complete structure; tags are just the syntax markers.</span></div>
+    <div class="qa"><strong>Q2:</strong> <span class="q">What are void elements? Give two examples.</span><br><span class="a">Void elements are self-closing tags that have no content. They cannot have child nodes. Examples: <code>&lt;img&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;meta&gt;</code>.</span></div>
+    <div class="qa"><strong>Q3:</strong> <span class="q">What does the <code>alt</code> attribute in <code>&lt;img&gt;</code> do?</span><br><span class="a">It provides alternative text that is displayed when the image fails to load, and is used by screen readers for accessibility. It also helps with SEO since search engines index alt text.</span></div>
+    <div class="qa"><strong>Q4:</strong> <span class="q">How is an unordered list different from an ordered list?</span><br><span class="a"><code>&lt;ul&gt;</code> renders bullet points (no numbering), while <code>&lt;ol&gt;</code> renders numbered items sequentially. Use <code>ul</code> for non-sequential items and <code>ol</code> for steps or ranked content.</span></div>
+    <div class="qa"><strong>Q5:</strong> <span class="q">What are the common attributes of the <code>&lt;a&gt;</code> tag?</span><br><span class="a"><code>href</code> (URL destination), <code>target</code> (open in same/new tab), <code>rel</code> (relationship like noopener/noreferrer), and <code>download</code> (force download of linked file).</span></div>
+    <div class="qa"><strong>Q6:</strong> <span class="q">What does <code>target="_blank"</code> do and what security concern does it introduce?</span><br><span class="a">It opens the linked document in a new browser tab. Security risk: the opened page can access <code>window.opener</code>. Always add <code>rel="noopener noreferrer"</code> to prevent tab-nabbing attacks.</span></div>
+    <div class="qa"><strong>Q7:</strong> <span class="q">Explain the difference between <code>GET</code> and <code>POST</code> methods in forms.</span><br><span class="a">GET appends data to the URL (visible, limited length, bookmarkable, cached). POST sends data in the request body (secure, no size limit, not cached, used for mutations like creating records).</span></div>
+    <div class="qa"><strong>Q8:</strong> <span class="q">What is the purpose of the <code>for</code> attribute in <code>&lt;label&gt;</code>?</span><br><span class="a">It associates the label with a specific input element by matching its <code>for</code> value to the input's <code>id</code>. This improves accessibility (screen readers read the label) and UX (clicking label focuses the input).</span></div>
+    <div class="qa"><strong>Q9:</strong> <span class="q">What is the difference between <code>&lt;div&gt;</code> and <code>&lt;span&gt;</code>?</span><br><span class="a"><code>&lt;div&gt;</code> is a block-level element that takes full width and creates a new line. <code>&lt;span&gt;</code> is an inline element that flows within text without breaking the line.</span></div>
+    <div class="qa"><strong>Q10:</strong> <span class="q">Explain the concept of semantic HTML.</span><br><span class="a">Semantic HTML uses meaningful tags (like <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;footer&gt;</code>) that describe their purpose, improving accessibility, SEO, and code readability compared to generic <code>&lt;div&gt;</code> elements.</span></div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">9</span> YouTube Links</h2>
+    <a class="video-link" href="https://youtu.be/PlxWf493en4" target="_blank">&#9654; HTML Tutorial for Beginners</a>
+    <a class="video-link" href="https://youtu.be/BsDoLVMnZdI" target="_blank">&#9654; HTML &amp; CSS Full Course</a>
+    <a class="video-link hindi" href="https://youtu.be/k7ELO3LecTQ" target="_blank">&#9654; HTML Basics (Hindi)</a>
+    <a class="video-link" href="https://youtu.be/ok-plXXHlWw" target="_blank">&#9654; HTML Forms Explained</a>
+    <a class="video-link" href="https://youtu.be/mgO9ObbVeJ8" target="_blank">&#9654; HTML Lists &amp; Links Tutorial</a>
+    <a class="video-link" href="https://youtu.be/pQN-pnXPaVg" target="_blank">&#9654; HTML Full Course - 4 Hours</a>
+    <a class="video-link" href="https://youtu.be/dD2EISBDjWM" target="_blank">&#9654; Learn HTML in 1 Hour</a>
+    <a class="video-link hindi" href="https://youtu.be/2QRUvqsbBko" target="_blank">&#9654; HTML5 Complete Tutorial (Hindi)</a>
+    <a class="video-link" href="https://youtu.be/N8YMl4Ezp4g" target="_blank">&#9654; HTML Cheatsheet &amp; Quick Guide</a>
+    <a class="video-link" href="https://youtu.be/mJgBO1Gc_sY" target="_blank">&#9654; HTML Forms &amp; Input Elements</a>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">10</span> Tricks &amp; Tips</h2>
+    <div class="trick-box">
+      <strong>&#128161; Semantic Structure Trick</strong>
+      <ul>
+        <li>Always use headings in descending order (h1 → h2 → h3) — never skip levels for better SEO and accessibility.</li>
+        <li>Use only one <code>&lt;h1&gt;</code> per page as the main title.</li>
+      </ul>
+    </div>
+    <div class="trick-box">
+      <strong>&#128161; Image Optimization</strong>
+      <ul>
+        <li>Always include <code>width</code> and <code>height</code> attributes on <code>&lt;img&gt;</code> to prevent layout shifts.</li>
+        <li>Use lazy loading via <code>loading="lazy"</code> for off-screen images.</li>
+      </ul>
+    </div>
+    <div class="trick-box">
+      <strong>&#128161; Form UX Tip</strong>
+      <ul>
+        <li>Wrap inputs inside <code>&lt;label&gt;</code> tags or use <code>for</code> matching <code>id</code> — clicking the label focuses the input.</li>
+        <li>Use <code>placeholder</code> attributes for hints, but never rely on them as a substitute for labels.</li>
+        <li>Group related inputs inside <code>&lt;fieldset&gt;</code> with <code>&lt;legend&gt;</code> for better form organization.</li>
+      </ul>
+    </div>
+    <div class="trick-box">
+      <strong>&#128161; HTML Comments &amp; Whitespace</strong>
+      <ul>
+        <li>Use <code>&lt;!-- comment --&gt;</code> to document your code. Comments are not rendered in the browser.</li>
+        <li>Multiple whitespace characters collapse into a single space in HTML. Use <code>&amp;nbsp;</code> for non-breaking spaces or <code>&lt;pre&gt;</code> for preformatted text.</li>
+      </ul>
+    </div>
+    <div class="trick-box">
+      <strong>&#128161; SEO Meta Tags</strong>
+      <ul>
+        <li>Always include <code>&lt;meta name="description" content="..."&gt;</code> for search engine snippets.</li>
+        <li>Use semantic tags like <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code> for better SEO structure.</li>
+      </ul>
+    </div>
+    <div class="trick-box">
+      <strong>&#128161; Character Encoding &amp; Special Characters</strong>
+      <ul>
+        <li>Always set <code>&lt;meta charset="UTF-8"&gt;</code> to support all languages and symbols correctly.</li>
+        <li>Use HTML entities for special characters: <code>&amp;amp;</code> for &amp;, <code>&amp;lt;</code> for &lt;, <code>&amp;gt;</code> for &gt;, <code>&amp;copy;</code> for &copy;.</li>
+        <li>Common entities: <code>&amp;nbsp;</code> for non-breaking space, <code>&amp;quot;</code> for double quote, <code>&amp;apos;</code> for apostrophe/single quote.</li>
+      </ul>
+    </div>
+
+  <div class="section">
+    <h2><span class="num">11</span> Conclusion</h2>
+    <p>In this experiment, we successfully created a personal profile webpage using basic HTML elements — headings for structure, images for visuals, lists for organizing information, hyperlinks for navigation, and forms for user input. These building blocks form the foundation of every webpage on the internet and are essential for any web developer.</p>
+    <p>We explored the complete set of foundational HTML elements: <code>h1</code>-<code>h6</code> for heading hierarchy, <code>p</code> for textual content, <code>img</code> for embedding media, <code>a</code> for creating navigation paths, <code>ul</code>/<code>ol</code> for organizing information, <code>table</code> for structured data, and <code>form</code> with <code>input</code>/<code>textarea</code>/<code>button</code> for user interaction. Mastering these elements is prerequisite to advanced web development.</p>
+    <p>HTML5 is the foundation upon which CSS, JavaScript, and all modern web frameworks are built. Understanding semantic HTML, proper nesting, attributes, and form handling prepares students for building real-world applications using React, Angular, or Vue.js.</p>
+    <div class="highlight"><strong>Learning Outcomes:</strong> Understood the Document Object Model (DOM) tree structure, learned to differentiate between block-level (div, p, h1) and inline (span, a, img) elements, practiced creating accessible forms with proper labels, and gained familiarity with semantic HTML5 tags that improve both SEO and screen-reader compatibility.</div>
+  </div>
+</div>
+</body>
+</html>

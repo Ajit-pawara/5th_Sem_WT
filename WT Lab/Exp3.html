@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Exp 3 - Responsive Webpage with Bootstrap</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI',sans-serif; background: linear-gradient(135deg,#0f172a,#1e293b); color: #e2e8f0; min-height: 100vh; padding: 20px; }
+.container { max-width: 1100px; margin: 0 auto; }
+.header { background: #1e293b; border:1px solid #334155; border-radius:16px; padding:30px 35px; margin-bottom:25px; text-align:center; }
+.header h1 { font-size:2rem; background:linear-gradient(135deg,#60a5fa,#a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:8px; }
+.header .sub { color:#94a3b8; font-size:0.95rem; }
+.co-badge { display:inline-block; background:linear-gradient(135deg,#1e40af,#7c3aed); color:#fff; padding:4px 16px; border-radius:20px; font-size:0.85rem; margin-top:8px; }
+.section { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:25px 30px; margin-bottom:20px; }
+.section:hover { box-shadow:0 8px 32px rgba(0,0,0,0.3); }
+.section h2 { font-size:1.4rem; font-weight:700; color:#60a5fa; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+.section h2 .num { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; background:#1e40af; border-radius:8px; font-size:14px; color:#fff; flex-shrink:0; }
+.section h3 { font-size:1.1rem; font-weight:600; color:#c7d2fe; margin:18px 0 10px; }
+.section p { color:#cbd5e1; margin-bottom:10px; }
+.section ul, .section ol { color:#cbd5e1; margin:8px 0 12px 20px; }
+table { width:100%; border-collapse:collapse; margin:14px 0; border-radius:10px; overflow:hidden; font-size:14px; }
+th { background:#1e40af; color:#bfdbfe; font-weight:600; padding:10px 14px; text-align:left; }
+td { padding:9px 14px; border-bottom:1px solid #334155; color:#cbd5e1; }
+tr:last-child td { border-bottom:none; }
+tr:hover td { background:#1a2a42; }
+tr:nth-child(even) td { background:#1a2538; }
+pre { background:#0f172a; padding:15px; border-radius:10px; overflow-x:auto; font-size:13px; color:#e2e8f0; border:1px solid #334155; margin:10px 0; }
+code { background:#1e293b; color:#a5b4fc; padding:2px 6px; border-radius:4px; font-size:0.9em; }
+.example { background:linear-gradient(135deg,#0f2e1a,#0a1f12); border-left:4px solid #22c55e; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.example strong { color:#86efac; }
+.highlight { background:linear-gradient(135deg,#2e1f0a,#1f1508); border-left:4px solid #f59e0b; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.highlight strong { color:#fcd34d; }
+.qa { background:linear-gradient(135deg,#1a1a2e,#16213e); border-left:4px solid #818cf8; padding:14px 18px; border-radius:0 10px 10px 0; margin:10px 0; }
+.qa strong { color:#a5b4fc; }
+.qa .q { color:#fbbf24; font-weight:600; }
+.qa .a { color:#86efac; }
+.trick-box { background:linear-gradient(135deg,#1e1b4b,#172554); border:1px solid #4338ca; padding:16px 20px; border-radius:10px; margin:14px 0; }
+.trick-box strong { color:#a5b4fc; }
+.trick-box ul { margin:6px 0 0 16px; }
+.video-link { display:inline-flex; align-items:center; gap:6px; background:#312e81; color:#a5b4fc; padding:6px 14px; border-radius:8px; font-size:13px; font-weight:600; text-decoration:none; margin:4px; transition:background 0.2s; }
+.video-link:hover { background:#4338ca; color:#e0e7ff; }
+.video-link.hindi { background:#7c3aed; color:#ddd6fe; }
+@media (max-width:600px) { .container { padding:16px; } .section { padding:20px; } table { font-size:12px; } th,td { padding:6px 8px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Responsive Webpage with Bootstrap</h1>
+    <div class="sub">IT3510 - Web Technology Lab | Experiment 3</div>
+    <div class="co-badge">CO3: Build Responsive Layouts Using Bootstrap</div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">1</span> Objective</h2>
+    <p>To learn the Bootstrap framework — containers, grid system (rows &amp; columns), and predefined classes (navbar, card, btn, table) — by building a fully responsive webpage that adapts to all screen sizes.</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">2</span> Theory</h2>
+    <p><strong>Bootstrap 5</strong> is the world's most popular CSS framework, originally developed by Twitter engineers Mark Otto and Jacob Thornton. It provides a responsive 12-column grid system, hundreds of pre-styled UI components, utility classes for spacing/typography/colors, and JavaScript plugins for interactive behavior (modals, carousels, tooltips). Bootstrap 5 is fully open-source and supports all modern browsers.</p>
+    <p>The framework is "mobile-first" — base styles target small screens, and media queries add breakpoint-specific overrides for larger viewports. This ensures pages look great on any device without extra effort.</p>
+    <table>
+      <tr><th>Bootstrap Component</th><th>Class / Tag</th><th>Purpose</th></tr>
+      <tr><td>Container</td><td><code>.container</code> / <code>.container-fluid</code></td><td>Centers content with responsive max-width or full-width</td></tr>
+      <tr><td>Row</td><td><code>.row</code></td><td>Horizontal wrapper for columns; uses flexbox</td></tr>
+      <tr><td>Column</td><td><code>.col</code> / <code>.col-{breakpoint}-{size}</code></td><td>Responsive grid columns that stack on small screens</td></tr>
+      <tr><td>Navbar</td><td><code>.navbar</code> + <code>.navbar-expand-*</code></td><td>Responsive navigation bar with collapse support</td></tr>
+      <tr><td>Card</td><td><code>.card</code></td><td>Flexible content container with header/body/footer</td></tr>
+      <tr><td>Button</td><td><code>.btn</code> + <code>.btn-{color}</code></td><td>Pre-styled buttons with color variants</td></tr>
+      <tr><td>Table</td><td><code>.table</code> + <code>.table-striped</code></td><td>Styled tables with optional striping and hover effects</td></tr>
+      <tr><td>Badge</td><td><code>.badge</code></td><td>Small count/label badges</td></tr>
+      <tr><td>Form</td><td><code>.form-control</code>, <code>.form-group</code></td><td>Styled form inputs with validation states</td></tr>
+      <tr><td>Alert</td><td><code>.alert</code> + <code>.alert-{color}</code></td><td>Contextual feedback messages for user actions</td></tr>
+      <tr><td>Modal</td><td><code>.modal</code> + <code>.modal-dialog</code></td><td>Dialog popup for confirmations, forms, details</td></tr>
+      <tr><td>Accordion</td><td><code>.accordion</code></td><td>Collapsible content panels for FAQs</td></tr>
+      <tr><td>Carousel</td><td><code>.carousel</code></td><td>Slideshow for images or content cards</td></tr>
+      <tr><td>Dropdown</td><td><code>.dropdown</code></td><td>Toggleable contextual menu for links and actions</td></tr>
+      <tr><td>Toast</td><td><code>.toast</code></td><td>Lightweight notification component</td></tr>
+      <tr><td>Tooltip</td><td><code>data-bs-toggle="tooltip"</code></td><td>Small pop-up info text on hover</td></tr>
+      <tr><td>Progress Bar</td><td><code>.progress</code> + <code>.progress-bar</code></td><td>Visual indicator of completion or loading status</td></tr>
+      <tr><td>Spinner</td><td><code>.spinner-border</code>, <code>.spinner-grow</code></td><td>Loading state indicators</td></tr>
+      <tr><td>List Group</td><td><code>.list-group</code></td><td>Custom styled lists with active/hover states</td></tr>
+    </table>
+    <p>Bootstrap 5 uses a 12-column grid system. Breakpoints: <code>xs</code> (&lt;576px), <code>sm</code> (&ge;576px), <code>md</code> (&ge;768px), <code>lg</code> (&ge;992px), <code>xl</code> (&ge;1200px), <code>xxl</code> (&ge;1400px).</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">3</span> Program Code</h2>
+    <pre>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width,initial-scale=1.0"&gt;
+  &lt;title&gt;TechStart - Bootstrap Demo&lt;/title&gt;
+  &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;!-- Navbar --&gt;
+  &lt;nav class="navbar navbar-expand-lg navbar-dark bg-dark"&gt;
+    &lt;div class="container"&gt;
+      &lt;a class="navbar-brand" href="#"&gt;TechStart&lt;/a&gt;
+      &lt;button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu"&gt;
+        &lt;span class="navbar-toggler-icon"&gt;&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;div class="collapse navbar-collapse" id="navMenu"&gt;
+        &lt;ul class="navbar-nav ms-auto"&gt;
+          &lt;li class="nav-item"&gt;&lt;a class="nav-link active" href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
+          &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#"&gt;Services&lt;/a&gt;&lt;/li&gt;
+          &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#"&gt;Pricing&lt;/a&gt;&lt;/li&gt;
+          &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/nav&gt;
+
+  &lt;!-- Hero Grid --&gt;
+  &lt;div class="container my-4"&gt;
+    &lt;div class="row"&gt;
+      &lt;div class="col-md-8"&gt;
+        &lt;div class="p-4 bg-primary text-white rounded"&gt;
+          &lt;h2&gt;Welcome to TechStart&lt;/h2&gt;
+          &lt;p&gt;Build responsive, modern websites with Bootstrap 5.&lt;/p&gt;
+          &lt;a href="#" class="btn btn-light"&gt;Get Started&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="col-md-4"&gt;
+        &lt;div class="p-4 bg-success text-white rounded"&gt;
+          &lt;h4&gt;New Feature&lt;/h4&gt;
+          &lt;p&gt;Check out our latest updates.&lt;/p&gt;
+          &lt;span class="badge bg-warning text-dark"&gt;NEW&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Cards Row --&gt;
+    &lt;div class="row mt-4"&gt;
+      &lt;div class="col-md-4 mb-3"&gt;
+        &lt;div class="card"&gt;
+          &lt;div class="card-body"&gt;
+            &lt;h5 class="card-title"&gt;Web Design&lt;/h5&gt;
+            &lt;p class="card-text"&gt;Beautiful, user-friendly interfaces.&lt;/p&gt;
+            &lt;a href="#" class="btn btn-primary"&gt;Learn More&lt;/a&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="col-md-4 mb-3"&gt;
+        &lt;div class="card"&gt;
+          &lt;div class="card-body"&gt;
+            &lt;h5 class="card-title"&gt;Development&lt;/h5&gt;
+            &lt;p class="card-text"&gt;Full-stack web applications.&lt;/p&gt;
+            &lt;a href="#" class="btn btn-success"&gt;Learn More&lt;/a&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="col-md-4 mb-3"&gt;
+        &lt;div class="card"&gt;
+          &lt;div class="card-body"&gt;
+            &lt;h5 class="card-title"&gt;SEO&lt;/h5&gt;
+            &lt;p class="card-text"&gt;Rank higher on search engines.&lt;/p&gt;
+            &lt;a href="#" class="btn btn-warning"&gt;Learn More&lt;/a&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Table --&gt;
+    &lt;table class="table table-dark table-striped mt-3"&gt;
+      &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Plan&lt;/th&gt;&lt;th&gt;Price&lt;/th&gt;&lt;th&gt;Features&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;&lt;td&gt;Basic&lt;/td&gt;&lt;td&gt;$9/mo&lt;/td&gt;&lt;td&gt;5 Projects, 10GB Storage&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Pro&lt;/td&gt;&lt;td&gt;$29/mo&lt;/td&gt;&lt;td&gt;Unlimited Projects, 100GB Storage&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Enterprise&lt;/td&gt;&lt;td&gt;$99/mo&lt;/td&gt;&lt;td&gt;All Features + Priority Support&lt;/td&gt;&lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+
+  &lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">4</span> Output</h2>
+    <p>The rendered page features a dark responsive navbar with toggler for mobile, a two-column hero section (primary + success backgrounds), a three-column card row featuring Web Design / Development / SEO, and a dark striped pricing table. On small screens, columns stack vertically — demonstrating responsive behavior.</p>
+    <div class="example"><strong>What the user sees:</strong> A professional business landing page. The layout fluidly adjusts from desktop (3 columns side-by-side) to tablet (2 columns + stack) to mobile (all stacked). The navbar collapses into a hamburger menu on smaller viewports.</div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">4a</span> Code Walkthrough</h2>
+    <p><strong>CDN Links:</strong> Bootstrap CSS and JS are loaded from CDN. The CSS goes in <code>&lt;head&gt;</code>, the JS bundle (<code>bootstrap.bundle.min.js</code>) at the end of <code>&lt;body&gt;</code> for performance.</p>
+    <p><strong>Navbar:</strong> <code>navbar-expand-lg</code> makes the navbar collapse on screens below 992px. <code>navbar-toggler</code> with <code>data-bs-toggle="collapse"</code> enables the hamburger menu. <code>ms-auto</code> on the <code>ul</code> pushes nav links to the right.</p>
+    <p><strong>Grid Layout:</strong> The hero row uses <code>col-md-8</code> and <code>col-md-4</code> — on medium screens and above, they split 8+4 columns (66% + 33%). Below 768px, each column takes full width and stacks vertically.</p>
+    <p><strong>Cards:</strong> Three cards in <code>col-md-4</code> columns create a 3-column layout on desktop. <code>card-body</code> wraps the title, text, and button. <code>btn-primary</code>, <code>btn-success</code>, <code>btn-warning</code> provide color-coded call-to-action buttons.</p>
+    <p><strong>Table:</strong> <code>table-dark</code> applies dark theme, <code>table-striped</code> adds alternating row colors for readability. Three pricing plans are displayed.</p>
+    <p><strong>Responsive Behavior:</strong> All <code>col-md-*</code> classes ensure that on mobile (below 768px), columns collapse into a single vertical stack — no horizontal scrolling needed.</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">5</span> Browser Output Visualization</h2>
+    <p>When opened in a browser, the responsive page renders as follows:</p>
+    <ul>
+      <li><strong>Navbar:</strong> Dark navigation bar at the top with "TechStart" brand on the left and four links (Home, Services, Pricing, Contact) on the right. On screens narrower than 992px, the links collapse behind a hamburger toggler icon.</li>
+      <li><strong>Hero Row:</strong> Two-column layout: left (8/12) has a blue background with "Welcome to TechStart" heading and a "Get Started" light button; right (4/12) has a green background with "New Feature" heading and a yellow "NEW" badge.</li>
+      <li><strong>Cards Row:</strong> Three equal columns (4/12 each) containing cards titled "Web Design" (blue button), "Development" (green button), and "SEO" (yellow button). On tablets, two cards per row; on mobile, all stacked.</li>
+      <li><strong>Pricing Table:</strong> A dark-striped table with three rows (Basic $9/mo, Pro $29/mo, Enterprise $99/mo) showing plan names, prices, and feature lists.</li>
+      <li><strong>Mobile View:</strong> All multi-column layouts stack vertically. The navbar collapses. Everything remains fully readable without horizontal scroll.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">6</span> Use in Real Life</h2>
+    <table>
+      <tr><th>Component</th><th>Real-World Example</th></tr>
+      <tr><td>Navbar</td><td>Site navigation for every website — e-commerce, blogs, dashboards</td></tr>
+      <tr><td>Grid (row/col)</td><td>Product listing pages, gallery layouts, magazine-style layouts</td></tr>
+      <tr><td>Card</td><td>Profile cards, blog post previews, pricing packages, feature highlights</td></tr>
+      <tr><td>Button</td><td>Call-to-action buttons, form submissions, primary/secondary actions</td></tr>
+      <tr><td>Table</td><td>Pricing tables, data grids, comparison charts, admin panels</td></tr>
+    </table>
+    <p>Bootstrap powers over 20% of all websites on the internet (W3Techs survey). Major platforms like GitHub, Spotify, LinkedIn, and Twitter have used Bootstrap-based interfaces.</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">7</span> Common Errors &amp; Solutions</h2>
+    <table>
+      <tr><th>Error</th><th>Cause</th><th>Solution</th></tr>
+      <tr><td>Grid not working</td><td>Missing <code>.row</code> wrapper or wrong column total</td><td>Columns must be direct children of <code>.row</code>. Column numbers should sum to 12 or less</td></tr>
+      <tr><td>Navbar not collapsing</td><td>Missing <code>navbar-expand-*</code> class or wrong target ID</td><td>Add <code>navbar-expand-lg</code> and ensure <code>data-bs-target</code> matches the collapse div's <code>id</code></td></tr>
+      <tr><td>Modal not opening</td><td>Missing Bootstrap JS bundle</td><td>Add <code>&lt;script src="bootstrap.bundle.min.js"&gt;</code> before closing <code>&lt;/body&gt;</code></td></tr>
+      <tr><td>Responsive breakpoint issues</td><td>Wrong breakpoint prefix used</td><td>Use <code>col-sm</code> (&ge;576px), <code>col-md</code> (&ge;768px), <code>col-lg</code> (&ge;992px) for intended thresholds</td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">8</span> Viva Questions &amp; Answers</h2>
+    <div class="qa"><strong>Q1:</strong> <span class="q">What is Bootstrap and why is it used?</span><br><span class="a">Bootstrap is a free, open-source CSS framework developed by Twitter (now maintained by the community). It provides pre-built responsive components — navbar, cards, buttons, modals, forms — and a 12-column grid system, enabling rapid mobile-first web development with cross-browser compatibility.</span></div>
+    <div class="qa"><strong>Q2:</strong> <span class="q">Explain Bootstrap's 12-column grid system.</span><br><span class="a">The grid divides a row (<code>.row</code>) into 12 equal imaginary columns. Child elements use classes like <code>.col-md-6</code> to specify how many columns they span. On screens at or above the breakpoint, <code>col-md-6</code> takes 6/12 (50%) width. Below that breakpoint, columns stack vertically at full width.</span></div>
+    <div class="qa"><strong>Q3:</strong> <span class="q">What are Bootstrap breakpoints? List them.</span><br><span class="a">Breakpoints are responsive width thresholds where layout changes: xs (&lt;576px, default), sm (&ge;576px, tablets portrait), md (&ge;768px, tablets landscape), lg (&ge;992px, desktops), xl (&ge;1200px, large desktops), xxl (&ge;1400px, extra large).</span></div>
+    <div class="qa"><strong>Q4:</strong> <span class="q">What does the <code>container</code> class do vs <code>container-fluid</code>?</span><br><span class="a"><code>.container</code> has a fixed max-width that changes at each breakpoint (responsive centered layout). <code>.container-fluid</code> always spans <code>width: 100%</code> at all viewport sizes. Use <code>.container</code> for centered page content and <code>.container-fluid</code> for full-width sections like hero banners.</span></div>
+    <div class="qa"><strong>Q5:</strong> <span class="q">How do you make a navbar responsive with Bootstrap?</span><br><span class="a">Use <code>.navbar-expand-lg</code> (or <code>-md</code>/<code>-sm</code>) on the <code>&lt;nav&gt;</code>. Add a <code>.navbar-toggler</code> button with <code>data-bs-toggle="collapse"</code> and <code>data-bs-target="#id"</code>. Wrap nav links in a <code>&lt;div class="collapse navbar-collapse" id="id"&gt;</code>. The navbar collapses into a hamburger menu below the expand breakpoint.</span></div>
+    <div class="qa"><strong>Q6:</strong> <span class="q">What is the difference between <code>.col</code>, <code>.col-sm</code>, and <code>.col-md</code>?</span><br><span class="a"><code>.col</code> always shares equal space regardless of screen size. <code>.col-sm</code> applies the column layout at the sm breakpoint (&ge;576px) — below that, columns stack. <code>.col-md</code> applies at &ge;768px. The breakpoint prefix determines the minimum viewport width where the column arrangement takes effect.</span></div>
+    <div class="qa"><strong>Q7:</strong> <span class="q">What are the predefined color classes in Bootstrap buttons?</span><br><span class="a"><code>btn-primary</code> (blue — main action), <code>btn-secondary</code> (gray), <code>btn-success</code> (green), <code>btn-danger</code> (red), <code>btn-warning</code> (yellow), <code>btn-info</code> (light blue), <code>btn-light</code> (white), <code>btn-dark</code> (black), and <code>btn-link</code> (hyperlink style). Each can also have outline variants like <code>btn-outline-primary</code>.</span></div>
+    <div class="qa"><strong>Q8:</strong> <span class="q">How do you add icons in Bootstrap 5?</span><br><span class="a">Bootstrap 5 does not bundle an icon library by default. You can use Bootstrap Icons (available as a separate npm/CDN package), Font Awesome, Material Icons, or inline SVG elements. For Bootstrap Icons CDN: <code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"&gt;</code>.</span></div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">9</span> YouTube Links</h2>
+    <a class="video-link" href="https://youtu.be/4sosXZsdy-s" target="_blank">&#9654; Bootstrap 5 Full Course</a>
+    <a class="video-link" href="https://youtu.be/8ul84OqO4lI" target="_blank">&#9654; Bootstrap Grid System Explained</a>
+    <a class="video-link hindi" href="https://youtu.be/5p8wT4Db_tA" target="_blank">&#9654; Bootstrap Tutorial (Hindi)</a>
+    <a class="video-link" href="https://youtu.be/vp5SWJ0sztE" target="_blank">&#9654; Bootstrap 5 Components &amp; Navbar</a>
+    <a class="video-link" href="https://youtu.be/-qfEOE4vtxE" target="_blank">&#9654; Bootstrap 5 Grid &amp; Layout</a>
+    <a class="video-link hindi" href="https://youtu.be/9cKjRxi2LuQ" target="_blank">&#9654; Bootstrap 5 Tutorial (Hindi)</a>
+    <a class="video-link" href="https://youtu.be/Jyvffr3rLv8" target="_blank">&#9654; Build a Landing Page with Bootstrap</a>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">10</span> Tricks &amp; Tips</h2>
+    <div class="trick-box">
+      <strong>&#128161; Mobile-First Grid Tip</strong>
+      <ul>
+        <li>Always design for mobile first: start with <code>.col-12</code> then override with <code>.col-md-6</code>, <code>.col-lg-4</code> for larger screens.</li>
+        <li>Use <code>.order-first</code> / <code>.order-last</code> to reorder columns responsively.</li>
+      </ul>
+    </div>
+    <div class="trick-box">
+      <strong>&#128161; Utility Classes</strong>
+      <ul>
+        <li>Bootstrap has powerful utilities: <code>mt-*</code> (margin-top), <code>p-*</code> (padding), <code>text-center</code>, <code>d-flex</code>, <code>gap-*</code>.</li>
+        <li>Use <code>.d-none .d-md-block</code> to hide/show elements at different breakpoints.</li>
+      </ul>
+    </div>
+    <div class="trick-box">
+      <strong>&#128161; Responsive Images</strong>
+      <ul>
+        <li>Add <code>class="img-fluid"</code> to images so they scale with the parent container using <code>max-width: 100%</code>.</li>
+        <li>Use <code>class="rounded"</code> for rounded corners, <code>class="circle"</code> for circular images.</li>
+      </ul>
+    </div>
+    <div class="trick-box">
+      <strong>&#128161; Customizing Bootstrap</strong>
+      <ul>
+        <li>Override Bootstrap variables (e.g., <code>$primary</code>) by compiling SCSS — don't override by brute-force CSS.</li>
+        <li>Use the CDN for prototyping; switch to npm/yarn for production builds.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">11</span> Conclusion</h2>
+    <p>In this experiment, we built a fully responsive business landing page using Bootstrap 5. The navbar collapses on mobile, the grid layout reflows columns based on viewport width, cards display services attractively, and the table presents pricing data. Bootstrap's component-based approach drastically reduces development time while ensuring cross-browser compatibility and mobile-first responsiveness.</p>
+    <p>Key learning outcomes: understanding the 12-column grid system and responsive breakpoints; using predefined CSS classes (<code>navbar</code>, <code>card</code>, <code>btn</code>, <code>table</code>) for rapid prototyping; implementing mobile-first design where layouts stack on small screens and expand on larger ones; leveraging Bootstrap's utility classes (<code>mt-4</code>, <code>mb-3</code>, <code>ms-auto</code>) for fine-tuned spacing without writing custom CSS.</p>
+  </div>
+</div>
+</body>
+</html>

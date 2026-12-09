@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exp 9 - Session Handling using Servlets</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI',sans-serif; background: linear-gradient(135deg,#0f172a,#1e293b); color: #e2e8f0; min-height: 100vh; padding: 20px; }
+.container { max-width: 1100px; margin: 0 auto; }
+.header { background: #1e293b; border:1px solid #334155; border-radius:16px; padding:30px 35px; margin-bottom:25px; text-align:center; }
+.header h1 { font-size:2rem; background:linear-gradient(135deg,#60a5fa,#a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:8px; }
+.header .sub { color:#94a3b8; font-size:0.95rem; }
+.co-badge { display:inline-block; background:linear-gradient(135deg,#1e40af,#7c3aed); color:#fff; padding:4px 16px; border-radius:20px; font-size:0.85rem; margin-top:8px; }
+.section { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:25px 30px; margin-bottom:20px; }
+.section:hover { box-shadow:0 8px 32px rgba(0,0,0,0.3); }
+.section h2 { font-size:1.4rem; font-weight:700; color:#60a5fa; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+.section h2 .num { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; background:#1e40af; border-radius:8px; font-size:14px; color:#fff; flex-shrink:0; }
+.section h3 { font-size:1.1rem; font-weight:600; color:#c7d2fe; margin:18px 0 10px; }
+.section p { color:#cbd5e1; margin-bottom:10px; }
+.section ul, .section ol { color:#cbd5e1; margin:8px 0 12px 20px; }
+table { width:100%; border-collapse:collapse; margin:14px 0; border-radius:10px; overflow:hidden; font-size:14px; }
+th { background:#1e40af; color:#bfdbfe; font-weight:600; padding:10px 14px; text-align:left; }
+td { padding:9px 14px; border-bottom:1px solid #334155; color:#cbd5e1; }
+tr:last-child td { border-bottom:none; }
+tr:hover td { background:#1a2a42; }
+tr:nth-child(even) td { background:#1a2538; }
+pre { background:#0f172a; padding:15px; border-radius:10px; overflow-x:auto; font-size:13px; color:#e2e8f0; border:1px solid #334155; margin:10px 0; }
+code { background:#1e293b; color:#a5b4fc; padding:2px 6px; border-radius:4px; font-size:0.9em; }
+.example { background:linear-gradient(135deg,#0f2e1a,#0a1f12); border-left:4px solid #22c55e; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.example strong { color:#86efac; }
+.highlight { background:linear-gradient(135deg,#2e1f0a,#1f1508); border-left:4px solid #f59e0b; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.highlight strong { color:#fcd34d; }
+.qa { background:linear-gradient(135deg,#1a1a2e,#16213e); border-left:4px solid #818cf8; padding:14px 18px; border-radius:0 10px 10px 0; margin:10px 0; }
+.qa strong { color:#a5b4fc; }
+.qa .q { color:#fbbf24; font-weight:600; }
+.qa .a { color:#86efac; }
+.trick-box { background:linear-gradient(135deg,#1e1b4b,#172554); border:1px solid #4338ca; padding:16px 20px; border-radius:10px; margin:14px 0; }
+.trick-box strong { color:#a5b4fc; }
+.trick-box ul { margin:6px 0 0 16px; }
+.video-link { display:inline-flex; align-items:center; gap:6px; background:#312e81; color:#a5b4fc; padding:6px 14px; border-radius:8px; font-size:13px; font-weight:600; text-decoration:none; margin:4px; transition:background 0.2s; }
+.video-link:hover { background:#4338ca; color:#e0e7ff; }
+.video-link.hindi { background:#7c3aed; color:#ddd6fe; }
+@media (max-width:600px) { .container { padding:16px; } .section { padding:20px; } table { font-size:12px; } th,td { padding:6px 8px; } }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>Experiment 9 &mdash; Session Handling using Servlets</h1>
+<div class="sub">IT3510 &bull; Web Technology Lab</div>
+<div class="co-badge">CO3 &bull; CO4</div>
+</div>
+
+<div class="section">
+<h2><span class="num">1</span>Objective</h2>
+<p>To understand and implement session tracking in Java Servlets using <strong>Cookies</strong> and <strong>URL Rewriting</strong> techniques for maintaining user state across multiple HTTP requests in a stateless web environment.</p>
+</div>
+
+<div class="section">
+<h2><span class="num">2</span>Theory</h2>
+<table>
+<tr><th>Concept</th><th>Description</th><th>Key Method / API</th></tr>
+<tr><td>HttpSession</td><td>Server-side session object that persists across multiple requests from the same client</td><td><code>request.getSession()</code>, <code>setAttribute()</code>, <code>getAttribute()</code></td></tr>
+<tr><td>Cookie</td><td>Small text file stored on client-side; sent with every request to the server</td><td><code>new Cookie(name,value)</code>, <code>response.addCookie()</code>, <code>request.getCookies()</code></td></tr>
+<tr><td>setMaxAge()</td><td>Sets cookie expiration time in seconds; negative = session cookie, 0 = delete</td><td><code>cookie.setMaxAge(3600)</code></td></tr>
+<tr><td>URL Rewriting</td><td>Appending session ID as a query parameter to URLs when cookies are disabled</td><td><code>response.encodeURL(url)</code>, <code>response.encodeRedirectURL(url)</code></td></tr>
+<tr><td>Session Tracking</td><td>Mechanism to maintain user state across stateless HTTP requests</td><td>Cookies, URL Rewriting, Hidden Form Fields, HttpSession</td></tr>
+</table>
+<h3>How Session Tracking Works</h3>
+<p>When a client first visits a web application, the servlet container creates a unique <strong>session ID</strong>. This ID is sent back to the client via a cookie (<code>JSESSIONID</code>) or embedded in URLs via <code>encodeURL()</code>. On subsequent requests, the container matches this ID to a specific <code>HttpSession</code> object, allowing the application to maintain user state such as login status, cart items, or preferences.</p>
+
+<h3>Detailed Steps &mdash; Cookies</h3>
+<ol>
+<li>Create a Cookie object: <code>Cookie c = new Cookie("key", "value");</code></li>
+<li>Set its lifespan: <code>c.setMaxAge(seconds);</code> &mdash; positive = lifetime, negative = session-only, 0 = delete</li>
+<li>Attach to response: <code>response.addCookie(c);</code></li>
+<li>Browser stores the cookie and sends it with every subsequent request</li>
+<li>Server retrieves cookies: <code>Cookie[] cookies = request.getCookies();</code></li>
+<li>Iterate array to find desired cookie by name using <code>c.getName()</code> and read value via <code>c.getValue()</code></li>
+</ol>
+
+<h3>Detailed Steps &mdash; URL Rewriting</h3>
+<ol>
+<li>Use <code>response.encodeURL("servletURL")</code> for all URLs in the response</li>
+<li>If cookies are disabled, the container appends <code>;jsessionid=UNIQUE_ID</code> to the URL</li>
+<li>Use <code>response.encodeRedirectURL("url")</code> for redirect URLs</li>
+<li>The container extracts the session ID from the URL on subsequent requests and reassociates the session</li>
+<li>Always use <code>encodeURL()</code> even if cookies are enabled &mdash; it only appends the ID when needed</li>
+</ol>
+
+<h3>When to Use Which Technique</h3>
+<table>
+<tr><th>Technique</th><th>Pros</th><th>Cons</th><th>Best For</th></tr>
+<tr><td>Cookies</td><td>Automatic, persistent across browser sessions</td><td>Can be disabled by user; 4KB size limit per cookie</td><td>Remembering preferences, "Remember Me"</td></tr>
+<tr><td>URL Rewriting</td><td>Works even with cookies disabled; no size limit</td><td>Clutters URLs; must encode every link manually; exposed session ID in URL</td><td>Applications that must work without cookies</td></tr>
+<tr><td>HttpSession</td><td>Server-side; unlimited storage; secure</td><td>Uses cookies or URL rewriting underneath; memory usage on server</td><td>Storing user data, cart items, login state</td></tr>
+<tr><td>Hidden Form Fields</td><td>Works without cookies; simple</td><td>Only works with forms; exposes data in HTML source</td><td>Multi-step forms (wizard patterns)</td></tr>
+</table>
+
+<h3>Session Event Listeners (Advanced)</h3>
+<p>Servlets provide listener interfaces to track session lifecycle events:</p>
+<ul>
+<li><code>HttpSessionListener</code> &mdash; <code>sessionCreated()</code>, <code>sessionDestroyed()</code></li>
+<li><code>HttpSessionAttributeListener</code> &mdash; <code>attributeAdded()</code>, <code>attributeRemoved()</code>, <code>attributeReplaced()</code></li>
+<li><code>HttpSessionBindingListener</code> &mdash; <code>valueBound()</code>, <code>valueUnbound()</code></li>
+</ul>
+
+<h3>Important Configurations in web.xml</h3>
+<table>
+<tr><th>Configuration</th><th>XML Element</th><th>Description</th></tr>
+<tr><td>Session Timeout</td><td><code>&lt;session-timeout&gt;30&lt;/session-timeout&gt;</code></td><td>Minutes of inactivity before session expires</td></tr>
+<tr><td>Cookie Config</td><td><code>&lt;cookie-config&gt;</code></td><td>Set cookie name, domain, path, max-age, http-only, secure</td></tr>
+<tr><td>Tracking Mode</td><td><code>&lt;tracking-mode&gt;COOKIE&lt;/tracking-mode&gt;</code></td><td>Force cookie, URL, or SSL session tracking</td></tr>
+</table>
+
+<h3>Session Tracking with Hidden Form Fields (Alternative)</h3>
+<pre>&lt;!-- Hidden field in HTML form --&gt;
+&lt;form action="NextServlet" method="post"&gt;
+    &lt;input type="hidden" name="sessionId"
+           value="&lt;%= request.getSession().getId() %&gt;" /&gt;
+    &lt;input type="submit" value="Next" /&gt;
+&lt;/form&gt;</pre>
+</div>
+
+<div class="section">
+<h2><span class="num">3</span>Program Code</h2>
+<h3>Complete Project Structure</h3>
+<pre>Exp9/
+|-- src/
+|   |-- CookieServlet.java
+|-- WebContent/
+|   |-- WEB-INF/
+|   |   |-- web.xml
+|   |-- index.html
+|   |-- login.html
+|   |-- dashboard.html</pre>
+
+<h3>CookieServlet.java &mdash; Session Handling with Cookies + URL Rewriting</h3>
+<pre>import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+
+public class CookieServlet extends HttpServlet {
+    protected void doGet(HttpServletRequest req, HttpServletResponse res)
+            throws ServletException, IOException {
+        res.setContentType("text/html");
+        PrintWriter out = res.getWriter();
+
+        String action = req.getParameter("action");
+
+        // -- Cookie Operations --
+        if ("add".equals(action)) {
+            Cookie c = new Cookie("username", req.getParameter("name"));
+            c.setMaxAge(60 * 60 * 24); // 1 day
+            res.addCookie(c);
+            out.println("&lt;h3&gt;Cookie set successfully!&lt;/h3&gt;");
+            out.println("&lt;a href='" + res.encodeURL("CookieServlet?action=read") + "'&gt;Read Cookie&lt;/a&gt;");
+        } else if ("read".equals(action)) {
+            Cookie[] cookies = req.getCookies();
+            if (cookies != null) {
+                for (Cookie c : cookies) {
+                    if ("username".equals(c.getName())) {
+                        out.println("&lt;h3&gt;Welcome back, " + c.getValue() + "!&lt;/h3&gt;");
+                    }
+                }
+            } else {
+                out.println("&lt;h3&gt;No cookies found.&lt;/h3&gt;");
+            }
+        } else if ("delete".equals(action)) {
+            Cookie c = new Cookie("username", "");
+            c.setMaxAge(0);
+            res.addCookie(c);
+            out.println("&lt;h3&gt;Cookie deleted.&lt;/h3&gt;");
+        }
+
+        // -- Session Tracking via URL Rewriting --
+        HttpSession session = req.getSession();
+        Integer visitCount = (Integer) session.getAttribute("visitCount");
+        if (visitCount == null) visitCount = 0;
+        session.setAttribute("visitCount", ++visitCount);
+
+        out.println("&lt;p&gt;Session ID: " + session.getId() + "&lt;/p&gt;");
+        out.println("&lt;p&gt;Visit #" + visitCount + " (URL: "
+                + res.encodeURL("CookieServlet") + ")&lt;/p&gt;");
+
+        // Navigation links with URL rewriting
+        out.println("&lt;a href='" + res.encodeURL("CookieServlet?action=add&name=John")
+                + "'&gt;Set Cookie&lt;/a&gt; | ");
+        out.println("&lt;a href='" + res.encodeURL("CookieServlet?action=read")
+                + "'&gt;Read Cookie&lt;/a&gt; | ");
+        out.println("&lt;a href='" + res.encodeURL("CookieServlet?action=delete")
+                + "'&gt;Delete Cookie&lt;/a&gt;");
+    }
+}</pre>
+<h3>login.html &mdash; Sample Login Page</h3>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;Login - Session Demo&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+    &lt;h2&gt;Login&lt;/h2&gt;
+    &lt;form action="CookieServlet?action=add" method="get"&gt;
+        Username: &lt;input type="text" name="name" required&gt;&lt;br&gt;
+        &lt;input type="submit" value="Login"&gt;
+    &lt;/form&gt;
+    &lt;hr&gt;
+    &lt;p&gt;Current Session ID (via URL rewrite): &lt;/p&gt;
+    &lt;a href="CookieServlet?action=read"&gt;Check My Cookie&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+
+<h3>web.xml Configuration</h3>
+<pre>&lt;servlet&gt;
+    &lt;servlet-name&gt;CookieServlet&lt;/servlet-name&gt;
+    &lt;servlet-class&gt;CookieServlet&lt;/servlet-class&gt;
+&lt;/servlet&gt;
+&lt;servlet-mapping&gt;
+    &lt;servlet-name&gt;CookieServlet&lt;/servlet-name&gt;
+    &lt;url-pattern&gt;/CookieServlet&lt;/url-pattern&gt;
+&lt;/servlet-mapping&gt;</pre>
+</div>
+
+<div class="section">
+<h2><span class="num">4</span>Output</h2>
+<div class="example">
+<strong>Expected Output:</strong><br>
+&bull; Visit http://localhost:8080/Exp9/CookieServlet?action=add&amp;name=John<br>
+&bull; <em>"Cookie set successfully!"</em> &mdash; opens link to read cookie<br>
+&bull; Click "Read Cookie" &rarr; <em>"Welcome back, John!"</em><br>
+&bull; Session ID printed each time with incremented visit count<br>
+&bull; URL rewriting appends <code>;jsessionid=XXX</code> to all encoded links
+</div>
+</div>
+
+<div class="section">
+<h2><span class="num">5</span>Real-Life Applications</h2>
+<ul>
+<li><strong>E-commerce shopping carts</strong> &mdash; tracking items across browsing sessions</li>
+<li><strong>Banking portals</strong> &mdash; maintaining secure authenticated sessions</li>
+<li><strong>Social media</strong> &mdash; remembering login state and preferences</li>
+<li><strong>Personalization</strong> &mdash; storing user theme or language preferences via cookies</li>
+</ul>
+</div>
+
+<div class="section">
+<h2><span class="num">6</span>Viva Questions &amp; Answers</h2>
+<div class="qa"><strong>Q1.</strong> <span class="q">What is a cookie in web development?</span><br><span class="a">A cookie is a small text file stored on the client-side by the browser, used to remember stateful information across HTTP requests.</span></div>
+<div class="qa"><strong>Q2.</strong> <span class="q">What is the difference between cookies and URL rewriting?</span><br><span class="a">Cookies store data on the client-side automatically; URL rewriting manually appends the session ID to every URL. URL rewriting works even when cookies are disabled.</span></div>
+<div class="qa"><strong>Q3.</strong> <span class="q">Explain the <code>setMaxAge()</code> method.</span><br><span class="a">It sets the maximum age of a cookie in seconds. Negative value = session cookie (deleted on browser close), 0 = immediately delete the cookie, positive = lifetime in seconds.</span></div>
+<div class="qa"><strong>Q4.</strong> <span class="q">What does <code>response.encodeURL()</code> do?</span><br><span class="a">It encodes a URL by appending the session ID (<code>;jsessionid=XXX</code>) if cookies are disabled, ensuring session tracking still works.</span></div>
+<div class="qa"><strong>Q5.</strong> <span class="q">How do you retrieve all cookies from a request?</span><br><span class="a">Using <code>request.getCookies()</code> which returns an array of <code>Cookie</code> objects, or <code>null</code> if no cookies exist.</span></div>
+<div class="qa"><strong>Q6.</strong> <span class="q">What is <code>HttpSession</code> and how is it different from a cookie?</span><br><span class="a"><code>HttpSession</code> is a server-side object that stores session data; cookies are client-side. Sessions are more secure and have no size limit, but require a session ID sent via cookie or URL.</span></div>
+<div class="qa"><strong>Q7.</strong> <span class="q">What happens when cookies are disabled in the browser?</span><br><span class="a">The server cannot send <code>JSESSIONID</code> via cookies. URL rewriting or hidden form fields must be used to maintain session tracking.</span></div>
+<div class="qa"><strong>Q8.</strong> <span class="q">List the four session tracking techniques in Servlets.</span><br><span class="a">1. Cookies 2. URL Rewriting 3. Hidden Form Fields 4. HttpSession API (which internally uses cookies or URL rewriting).</span></div>
+<div class="qa"><strong>Q9.</strong> <span class="q">What is the default cookie that Tomcat uses for session tracking?</span><br><span class="a">Tomcat uses a cookie named <code>JSESSIONID</code> by default. The session ID is a unique, random, long string generated by the container.</span></div>
+<div class="qa"><strong>Q10.</strong> <span class="q">Can we change the name of the session tracking cookie?</span><br><span class="a">Yes. Use <code>session-config</code> in <code>web.xml</code>: <code>&lt;session-config&gt;&lt;cookie-config&gt;&lt;name&gt;MYAPPID&lt;/name&gt;&lt;/cookie-config&gt;&lt;/session-config&gt;</code></span></div>
+</div>
+
+<div class="section">
+<h2><span class="num">7</span>YouTube References</h2>
+<p>
+<a class="video-link" href="https://youtu.be/1O6o7H5sDxY" target="_blank">&#9654; Cookies in Servlets</a>
+<a class="video-link" href="https://youtu.be/1ji2rQ9vD5g" target="_blank">&#9654; URL Rewriting</a>
+<a class="video-link" href="https://youtu.be/2uDkI8CdkJ0" target="_blank">&#9654; HttpSession Tutorial</a>
+<a class="video-link hindi" href="https://youtu.be/8I-YfqXm5F0" target="_blank">&#9654; Session Tracking (Hindi)</a>
+</p>
+</div>
+
+<div class="section">
+<h2><span class="num">8</span>Important Tricks &amp; Notes</h2>
+<div class="trick-box">
+<strong>Trick 1 &mdash; Cookie vs URL Rewriting Priority:</strong>
+<ul><li>Containers always try cookies first. If the browser sends no <code>JSESSIONID</code> cookie, the container falls back to URL rewriting if you used <code>encodeURL()</code>.</li></ul>
+</div>
+<div class="trick-box">
+<strong>Trick 2 &mdash; Secure Cookies:</strong>
+<ul><li>Use <code>cookie.setHttpOnly(true)</code> to prevent JavaScript access (XSS protection) and <code>cookie.setSecure(true)</code> for HTTPS-only transmission.</li></ul>
+</div>
+<div class="trick-box">
+<strong>Trick 3 &mdash; Deleting a Cookie:</strong>
+<ul><li>Create a cookie with the same name, set its value to empty string, call <code>setMaxAge(0)</code>, and add it to the response. The browser will immediately expire it.</li></ul>
+</div>
+<div class="trick-box">
+<strong>Trick 4 &mdash; Session Timeout Configuration:</strong>
+<ul><li>Set session timeout in <code>web.xml</code>: <code>&lt;session-config&gt;&lt;session-timeout&gt;30&lt;/session-timeout&gt;&lt;/session-config&gt;</code> (in minutes). Or programmatically: <code>session.setMaxInactiveInterval(1800);</code> (in seconds).</li></ul>
+</div>
+<div class="trick-box">
+<strong>Trick 5 &mdash; Invalidating Session on Logout:</strong>
+<ul><li>Always call <code>session.invalidate()</code> on logout to clear all session attributes and generate a new session ID for the next request, preventing session fixation attacks.</li></ul>
+</div>
+</div>
+
+<div class="section">
+<h2><span class="num">9</span>Troubleshooting Common Issues</h2>
+<div class="highlight">
+<strong>Issue: Cookies not being set in browser</strong><br>
+Check: <code>setMaxAge()</code> is set to a positive value (if 0 or negative, cookie won't persist). Ensure <code>response.addCookie()</code> is called before any <code>out.println()</code>.
+</div>
+<div class="highlight">
+<strong>Issue: Session ID changing on every request</strong><br>
+Check: You must use <code>response.encodeURL()</code> for all links. If cookies are disabled and you don't encode URLs, the container creates a new session each time.
+</div>
+<div class="highlight">
+<strong>Issue: "getSession()" returning null</strong><br>
+Use <code>request.getSession(true)</code> to create a new session if one doesn't exist. The no-arg version <code>getSession()</code> defaults to <code>getSession(true)</code>.
+</div>
+</div>
+
+<div class="section">
+<h2><span class="num">10</span>Conclusion</h2>
+<p>This experiment demonstrated how to implement session tracking in Java Servlets using <strong>Cookies</strong> and <strong>URL Rewriting</strong>. We learned to create, read, and delete cookies with <code>setMaxAge()</code>, and to encode URLs for session persistence when cookies are disabled. Understanding these session management techniques is fundamental for building stateful web applications like e-commerce sites, banking portals, and authenticated dashboards.</p>
+</div>
+</div>
+</body>
+</html>

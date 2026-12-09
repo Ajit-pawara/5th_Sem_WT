@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Success illustration">
+  <circle cx="60" cy="60" r="44" fill="#ecfdf5"/>
+  <path d="M42 62l12 13 26-30" stroke="#10b981" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#f59e0b"><circle cx="20" cy="26" r="4"/><circle cx="102" cy="34" r="5"/><circle cx="98" cy="96" r="4"/></g>
+  <g fill="#8b5cf6"><rect x="14" y="88" width="7" height="7" rx="2" transform="rotate(20 17 91)"/><rect x="100" y="70" width="7" height="7" rx="2" transform="rotate(-25 103 73)"/></g>
+</svg>

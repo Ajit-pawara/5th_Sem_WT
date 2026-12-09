@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Exp 4 - HTML5 Form with Validation</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI',sans-serif; background: linear-gradient(135deg,#0f172a,#1e293b); color: #e2e8f0; min-height: 100vh; padding: 20px; }
+.container { max-width: 1100px; margin: 0 auto; }
+.header { background: #1e293b; border:1px solid #334155; border-radius:16px; padding:30px 35px; margin-bottom:25px; text-align:center; }
+.header h1 { font-size:2rem; background:linear-gradient(135deg,#60a5fa,#a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:8px; }
+.header .sub { color:#94a3b8; font-size:0.95rem; }
+.co-badge { display:inline-block; background:linear-gradient(135deg,#1e40af,#7c3aed); color:#fff; padding:4px 16px; border-radius:20px; font-size:0.85rem; margin-top:8px; }
+.section { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:25px 30px; margin-bottom:20px; }
+.section:hover { box-shadow:0 8px 32px rgba(0,0,0,0.3); }
+.section h2 { font-size:1.4rem; font-weight:700; color:#60a5fa; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+.section h2 .num { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; background:#1e40af; border-radius:8px; font-size:14px; color:#fff; flex-shrink:0; }
+.section h3 { font-size:1.1rem; font-weight:600; color:#c7d2fe; margin:18px 0 10px; }
+.section p { color:#cbd5e1; margin-bottom:10px; }
+.section ul, .section ol { color:#cbd5e1; margin:8px 0 12px 20px; }
+table { width:100%; border-collapse:collapse; margin:14px 0; border-radius:10px; overflow:hidden; font-size:14px; }
+th { background:#1e40af; color:#bfdbfe; font-weight:600; padding:10px 14px; text-align:left; }
+td { padding:9px 14px; border-bottom:1px solid #334155; color:#cbd5e1; }
+tr:last-child td { border-bottom:none; }
+tr:hover td { background:#1a2a42; }
+tr:nth-child(even) td { background:#1a2538; }
+pre { background:#0f172a; padding:15px; border-radius:10px; overflow-x:auto; font-size:13px; color:#e2e8f0; border:1px solid #334155; margin:10px 0; }
+code { background:#1e293b; color:#a5b4fc; padding:2px 6px; border-radius:4px; font-size:0.9em; }
+.example { background:linear-gradient(135deg,#0f2e1a,#0a1f12); border-left:4px solid #22c55e; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.example strong { color:#86efac; }
+.highlight { background:linear-gradient(135deg,#2e1f0a,#1f1508); border-left:4px solid #f59e0b; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.highlight strong { color:#fcd34d; }
+.qa { background:linear-gradient(135deg,#1a1a2e,#16213e); border-left:4px solid #818cf8; padding:14px 18px; border-radius:0 10px 10px 0; margin:10px 0; }
+.qa strong { color:#a5b4fc; }
+.qa .q { color:#fbbf24; font-weight:600; }
+.qa .a { color:#86efac; }
+.trick-box { background:linear-gradient(135deg,#1e1b4b,#172554); border:1px solid #4338ca; padding:16px 20px; border-radius:10px; margin:14px 0; }
+.trick-box strong { color:#a5b4fc; }
+.trick-box ul { margin:6px 0 0 16px; }
+.video-link { display:inline-flex; align-items:center; gap:6px; background:#312e81; color:#a5b4fc; padding:6px 14px; border-radius:8px; font-size:13px; font-weight:600; text-decoration:none; margin:4px; transition:background 0.2s; }
+.video-link:hover { background:#4338ca; color:#e0e7ff; }
+.video-link.hindi { background:#7c3aed; color:#ddd6fe; }
+@media (max-width:600px) { .container { padding:16px; } .section { padding:20px; } table { font-size:12px; } th,td { padding:6px 8px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>HTML5 Form with Validation</h1>
+    <div class="sub">IT3510 - Web Technology Lab | Experiment 4</div>
+    <div class="co-badge">CO4: Implement HTML5 Forms with Client-Side Validation</div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">1</span> Objective</h2>
+    <p>To understand and implement HTML5 form input types — text, email, password, number, radio, checkbox, select — along with built-in validation attributes (required, minlength, maxlength, pattern, type) to create a client-side validated registration form without JavaScript.</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">2</span> Theory</h2>
+    <table>
+      <tr><th>Input Type</th><th>Code</th><th>Validation</th></tr>
+      <tr><td>Text</td><td><code>&lt;input type="text"&gt;</code></td><td><code>required</code>, <code>minlength</code>, <code>maxlength</code>, <code>pattern</code></td></tr>
+      <tr><td>Email</td><td><code>&lt;input type="email"&gt;</code></td><td>Auto-validates email format (<code>user@domain.com</code>)</td></tr>
+      <tr><td>Password</td><td><code>&lt;input type="password"&gt;</code></td><td><code>required</code>, <code>minlength</code>, <code>pattern</code> for complexity</td></tr>
+      <tr><td>Number</td><td><code>&lt;input type="number"&gt;</code></td><td><code>min</code>, <code>max</code>, <code>step</code> attributes</td></tr>
+      <tr><td>Radio</td><td><code>&lt;input type="radio"&gt;</code></td><td>Same <code>name</code> groups options; <code>required</code> on one</td></tr>
+      <tr><td>Checkbox</td><td><code>&lt;input type="checkbox"&gt;</code></td><td><code>required</code> for single (e.g., T&amp;C agreement)</td></tr>
+      <tr><td>Select</td><td><code>&lt;select&gt;</code> + <code>&lt;option&gt;</code></td><td><code>required</code> prevents default empty selection</td></tr>
+      <tr><td>URL</td><td><code>&lt;input type="url"&gt;</code></td><td>Auto-validates URL format (must start with <code>http://</code> or <code>https://</code>)</td></tr>
+      <tr><td>Tel</td><td><code>&lt;input type="tel"&gt;</code></td><td>Validated via <code>pattern</code> for phone number format</td></tr>
+      <tr><td>Date</td><td><code>&lt;input type="date"&gt;</code></td><td>Date picker with min/max constraints</td></tr>
+      <tr><td>Range</td><td><code>&lt;input type="range"&gt;</code></td><td>Slider for numeric values with min/max/step</td></tr>
+      <tr><td>Color</td><td><code>&lt;input type="color"&gt;</code></td><td>Color picker returning hex value</td></tr>
+      <tr><td>File</td><td><code>&lt;input type="file"&gt;</code></td><td>File upload with accept attribute for type filtering</td></tr>
+      <tr><td>Search</td><td><code>&lt;input type="search"&gt;</code></td><td>Search field with clear button on some browsers</td></tr>
+      <tr><td>Hidden</td><td><code>&lt;input type="hidden"&gt;</code></td><td>Stores data invisible to the user, submitted with form</td></tr>
+    </table>
+    <h3>Key Validation Attributes</h3>
+    <ul>
+      <li><code>required</code> — field must not be empty</li>
+      <li><code>minlength</code> / <code>maxlength</code> — string length constraints</li>
+      <li><code>min</code> / <code>max</code> — numeric range constraints</li>
+      <li><code>pattern</code> — regex pattern match (e.g., <code>[A-Za-z]{3,}</code>)</li>
+      <li><code>type</code> — built-in format validation (email, url, tel, number)</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">3</span> Program Code</h2>
+    <pre>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width,initial-scale=1.0"&gt;
+  &lt;title&gt;Registration Form - HTML5 Validation&lt;/title&gt;
+  &lt;style&gt;
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; padding: 40px; }
+    form { max-width: 600px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 2px 16px rgba(0,0,0,0.1); }
+    h2 { text-align: center; color: #1a1a2e; margin-bottom: 24px; }
+    label { display: block; font-weight: 600; color: #333; margin: 12px 0 4px; }
+    input:not([type="radio"]):not([type="checkbox"]), select, textarea {
+      width: 100%; padding: 10px 14px; border: 2px solid #ddd; border-radius: 8px;
+      font-size: 15px; transition: border-color 0.2s;
+    }
+    input:focus, select:focus { border-color: #6366f1; outline: none; }
+    input:valid { border-color: #22c55e; }
+    input:invalid { border-color: #ef4444; }
+    input[type="radio"], input[type="checkbox"] { width: auto; margin-right: 6px; }
+    .radio-group, .checkbox-group { margin: 8px 0; }
+    .radio-group label, .checkbox-group label { display: inline; font-weight: 400; margin: 0 16px 0 0; }
+    button { padding: 12px 28px; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; margin: 16px 8px 0 0; }
+    button[type="submit"] { background: #6366f1; color: #fff; }
+    button[type="submit"]:hover { background: #4f46e5; }
+    button[type="reset"] { background: #e5e7eb; color: #333; }
+    button[type="reset"]:hover { background: #d1d5db; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;h2&gt;Create Your Account&lt;/h2&gt;
+
+  &lt;form action="#" method="post" novalidate&gt;
+
+    &lt;!-- Full Name --&gt;
+    &lt;label for="fullname"&gt;Full Name *&lt;/label&gt;
+    &lt;input type="text" id="fullname" name="fullname"
+           required minlength="3" maxlength="50"
+           pattern="[A-Za-z\s]+"
+           title="Only letters and spaces allowed (3-50 characters)"&gt;
+
+    &lt;!-- Email --&gt;
+    &lt;label for="email"&gt;Email Address *&lt;/label&gt;
+    &lt;input type="email" id="email" name="email"
+           required title="Enter a valid email address"&gt;
+
+    &lt;!-- Password --&gt;
+    &lt;label for="password"&gt;Password *&lt;/label&gt;
+    &lt;input type="password" id="password" name="password"
+           required minlength="8" maxlength="20"
+           pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+           title="At least 8 chars, one uppercase, one lowercase, one number"&gt;
+
+    &lt;!-- Phone --&gt;
+    &lt;label for="phone"&gt;Phone Number&lt;/label&gt;
+    &lt;input type="tel" id="phone" name="phone"
+           pattern="[0-9]{10}"
+           title="Enter a 10-digit phone number"&gt;
+
+    &lt;!-- Age --&gt;
+    &lt;label for="age"&gt;Age&lt;/label&gt;
+    &lt;input type="number" id="age" name="age"
+           min="1" max="120" step="1"&gt;
+
+    &lt;!-- Gender (Radio) --&gt;
+    &lt;label&gt;Gender *&lt;/label&gt;
+    &lt;input type="radio" id="male" name="gender" value="male" required&gt;
+    &lt;label for="male"&gt;Male&lt;/label&gt;
+    &lt;input type="radio" id="female" name="gender" value="female"&gt;
+    &lt;label for="female"&gt;Female&lt;/label&gt;
+    &lt;input type="radio" id="other" name="gender" value="other"&gt;
+    &lt;label for="other"&gt;Other&lt;/label&gt;
+
+    &lt;!-- Country (Select) --&gt;
+    &lt;label for="country"&gt;Country *&lt;/label&gt;
+    &lt;select id="country" name="country" required&gt;
+      &lt;option value=""&gt;-- Select --&lt;/option&gt;
+      &lt;option value="IN"&gt;India&lt;/option&gt;
+      &lt;option value="US"&gt;United States&lt;/option&gt;
+      &lt;option value="UK"&gt;United Kingdom&lt;/option&gt;
+      &lt;option value="CA"&gt;Canada&lt;/option&gt;
+      &lt;option value="AU"&gt;Australia&lt;/option&gt;
+    &lt;/select&gt;
+
+    &lt;!-- Interests (Checkbox) --&gt;
+    &lt;label&gt;Interests&lt;/label&gt;
+    &lt;input type="checkbox" id="web" name="interests" value="web"&gt;
+    &lt;label for="web"&gt;Web Development&lt;/label&gt;
+    &lt;input type="checkbox" id="mobile" name="interests" value="mobile"&gt;
+    &lt;label for="mobile"&gt;Mobile Apps&lt;/label&gt;
+    &lt;input type="checkbox" id="ai" name="interests" value="ai"&gt;
+    &lt;label for="ai"&gt;AI / ML&lt;/label&gt;
+
+    &lt;!-- Website --&gt;
+    &lt;label for="website"&gt;Portfolio URL&lt;/label&gt;
+    &lt;input type="url" id="website" name="website"
+           placeholder="https://example.com"&gt;
+
+    &lt;!-- Agreement --&gt;
+    &lt;input type="checkbox" id="agree" name="agree" required&gt;
+    &lt;label for="agree"&gt;I agree to the Terms &amp; Conditions *&lt;/label&gt;
+
+    &lt;button type="submit"&gt;Register&lt;/button&gt;
+    &lt;button type="reset"&gt;Reset&lt;/button&gt;
+
+  &lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">4</span> Output</h2>
+    <p>The rendered form displays all fields with labels and placeholders. When the user tries to submit with invalid data, the browser highlights invalid fields, shows validation error messages (e.g., "Please fill out this field", "Please match the requested format"), and prevents submission. Valid data submits normally.</p>
+    <div class="example"><strong>What the user sees:</strong> A complete registration form with text fields, email auto-validation, password pattern enforcement, numeric age range, radio buttons for gender, a country dropdown, checkbox interests, a URL field, and a required agreement checkbox. All validation happens natively in the browser without any JavaScript.</div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">4a</span> Code Walkthrough</h2>
+    <p><strong>Form Element:</strong> <code>&lt;form action="#" method="post" novalidate&gt;</code> — the <code>novalidate</code> attribute is used here to disable HTML5 validation for demo; remove it to enable native validation in your own projects.</p>
+    <p><strong>Name Field:</strong> <code>type="text"</code> with <code>pattern="[A-Za-z\s]+"</code> and <code>minlength="3"</code> ensures only letters and spaces, at least 3 characters. The <code>title</code> attribute provides the error hint.</p>
+    <p><strong>Email Field:</strong> <code>type="email"</code> automatically validates the email format. No <code>pattern</code> needed — the browser's built-in email validator handles it.</p>
+    <p><strong>Password Field:</strong> <code>pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"</code> enforces: at least one digit, one lowercase, one uppercase letter, minimum 8 characters. This uses regex lookahead assertions.</p>
+    <p><strong>Phone &amp; Age:</strong> <code>type="tel"</code> with <code>pattern="[0-9]{10}"</code> for a 10-digit phone. <code>type="number"</code> with <code>min="1" max="120"</code> restricts age to a valid range.</p>
+    <p><strong>Radio &amp; Checkbox:</strong> Radio buttons share <code>name="gender"</code> (only one selectable). <code>required</code> on the first radio enforces selection. Checkboxes are independent; the T&amp;C checkbox has <code>required</code> to force acceptance.</p>
+    <p><strong>Select Dropdown:</strong> <code>&lt;select required&gt;</code> with the first option having <code>value=""</code> (empty). The browser rejects submission if the user hasn't changed from the default "-- Select --" option.</p>
+    <p><strong>CSS Validation Styles:</strong> <code>input:valid { border-color: #22c55e; }</code> shows green borders for valid fields. <code>input:invalid { border-color: #ef4444; }</code> shows red borders for invalid fields — instant visual feedback.</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">5</span> Browser Output Visualization</h2>
+    <p>When opened in a browser, the registration form renders as follows:</p>
+    <ul>
+      <li><strong>Form Container:</strong> A white card with rounded corners and box shadow, centered on a light gray background, containing the heading "Create Your Account".</li>
+      <li><strong>Full Name:</strong> Text input with a placeholder hint. If the user types numbers or fewer than 3 letters, a red border appears and submission is blocked with a tooltip: "Please match the requested format."</li>
+      <li><strong>Email:</strong> When an invalid email (e.g., "abc") is entered, the browser shows "Please enter an email address" on submission attempt.</li>
+      <li><strong>Password:</strong> If the password is too short or lacks uppercase/digit, the pattern validation triggers an error. On valid input, the border turns green.</li>
+      <li><strong>Gender (Radio):</strong> Three circular radio buttons for Male / Female / Other. At least one must be selected.</li>
+      <li><strong>Country (Select):</strong> Dropdown with "-- Select --" as default. If submitted unchanged, the browser blocks with "Please select an item in the list."</li>
+      <li><strong>Agreement:</strong> A required checkbox labeled "I agree to the Terms &amp; Conditions". The form cannot submit unless checked.</li>
+      <li><strong>Buttons:</strong> Purple "Register" submit button and gray "Reset" button to clear all fields.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">6</span> Use in Real Life</h2>
+    <table>
+      <tr><th>Field Type</th><th>Real-World Example</th></tr>
+      <tr><td>Text + Pattern</td><td>Username fields (alphanumeric only), postal codes</td></tr>
+      <tr><td>Email</td><td>Signup / login forms, newsletter subscriptions</td></tr>
+      <tr><td>Password</td><td>Registration pages, change password forms</td></tr>
+      <tr><td>Number</td><td>Age, quantity, price range inputs</td></tr>
+      <tr><td>Radio</td><td>Gender, payment method selection, plan choice</td></tr>
+      <tr><td>Checkbox</td><td>Terms &amp; conditions, newsletter opt-in, feature selection</td></tr>
+      <tr><td>Select</td><td>Country / state / city dropdowns, category selection</td></tr>
+      <tr><td>URL</td><td>Social media links, portfolio URLs, website fields</td></tr>
+      <tr><td>Tel</td><td>Phone number inputs with pattern validation</td></tr>
+    </table>
+    <p>HTML5 form validation is used by virtually every website with user input — Gmail signup, Amazon checkout, Twitter registration, LinkedIn profile forms — all leverage these native browser validation features.</p>
+    <div class="highlight"><strong>Why Native Validation Matters:</strong> Browsers implement validation consistently across platforms. A <code>pattern</code> attribute instantly validates on blur (when the user leaves the field). Combined with CSS pseudo-classes like <code>:valid</code> and <code>:invalid</code>, developers can provide real-time visual feedback (green borders for valid, red for invalid) without writing a single validation function.</div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">7</span> Viva Questions &amp; Answers</h2>
+    <div class="qa"><strong>Q1:</strong> <span class="q">What is HTML5 form validation and how does it differ from JavaScript validation?</span><br><span class="a">HTML5 validation uses built-in attributes (<code>required</code>, <code>pattern</code>, <code>minlength</code>, <code>type</code>) enforced natively by the browser without any JavaScript. JS validation offers fully custom error messages, async checks (like username availability), and works across older browsers. HTML5 validation is faster, lighter, and works even when JavaScript is disabled, but should always be complemented with server-side validation for security.</span></div>
+    <div class="qa"><strong>Q2:</strong> <span class="q">What does the <code>pattern</code> attribute do?</span><br><span class="a">It specifies a JavaScript regex pattern that the input value must match for the form to submit. Example: <code>pattern="[A-Za-z\s]{3,50}"</code> accepts only letters and spaces, 3-50 characters long. The <code>title</code> attribute provides the error message shown to the user.</span></div>
+    <div class="qa"><strong>Q3:</strong> <span class="q">What is the difference between <code>type="email"</code> and <code>type="text"</code>?</span><br><span class="a"><code>type="email"</code> automatically validates that the input follows email format (<code>user@domain.tld</code>) and shows an email-optimized keyboard on mobile (with @ and .com keys). <code>type="text"</code> accepts any string without format validation. For email fields, always use <code>type="email"</code> for better UX and validation.</span></div>
+    <div class="qa"><strong>Q4:</strong> <span class="q">How does the <code>required</code> attribute work?</span><br><span class="a">It prevents form submission if the field is empty. The browser automatically shows a tooltip saying "Please fill out this field", focuses the first invalid field, and applies the <code>:invalid</code> CSS pseudo-class for visual feedback. It works on text inputs, selects, checkboxes, and radio groups.</span></div>
+    <div class="qa"><strong>Q5:</strong> <span class="q">What are the validation attributes for numeric input?</span><br><span class="a"><code>min</code> (minimum acceptable value), <code>max</code> (maximum acceptable value), and <code>step</code> (increment/decrement step, default is 1). The browser shows an error popup if the value is out of range. For decimal numbers, set <code>step="0.01"</code> or <code>step="any"</code>.</span></div>
+    <div class="qa"><strong>Q6:</strong> <span class="q">What is the <code>novalidate</code> attribute on the <code>&lt;form&gt;</code> tag?</span><br><span class="a">It disables HTML5 validation for the entire form, allowing submission even when fields fail validation. Useful when you want full control via JavaScript or perform server-side only validation. Additionally, <code>formnovalidate</code> on a specific submit button bypasses validation for that button only.</span></div>
+    <div class="qa"><strong>Q7:</strong> <span class="q">How do you validate radio buttons and checkboxes with HTML5?</span><br><span class="a">Add <code>required</code> to any one radio button in a group (same <code>name</code>) to enforce that at least one option is selected. For checkboxes, add <code>required</code> to a single mandatory checkbox (e.g., "I agree to Terms &amp; Conditions") to force it to be checked before submission. Multi-checkbox groups cannot be collectively required with HTML5 alone.</span></div>
+    <div class="qa"><strong>Q8:</strong> <span class="q">What is the <code>placeholder</code> attribute? How is it different from <code>value</code>?</span><br><span class="a"><code>placeholder</code> shows a short hint or example text inside the input field that automatically disappears when the user starts typing. It is not submitted with the form. <code>value</code> sets the actual default data of the input that is sent to the server on submission. Never use placeholders as substitutes for proper labels.</span></div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">7</span> YouTube Links</h2>
+    <a class="video-link" href="https://youtu.be/2O8pkybH6po" target="_blank">&#9654; HTML5 Form Validation Tutorial</a>
+    <a class="video-link" href="https://youtu.be/3I9_uQq_z3s" target="_blank">&#9654; HTML Forms &amp; Input Types</a>
+    <a class="video-link hindi" href="https://youtu.be/z2L1n0Eelrw" target="_blank">&#9654; HTML5 Form Validation (Hindi)</a>
+    <a class="video-link" href="https://youtu.be/YxRxb7oWpXw" target="_blank">&#9654; Advanced HTML5 Forms &amp; Validation</a>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">8</span> Tricks &amp; Tips</h2>
+    <div class="trick-box">
+      <strong>&#128161; User-Friendly Error Messages</strong>
+      <ul>
+        <li>Use the <code>title</code> attribute on inputs to provide custom error hints — browsers show it in the validation popup.</li>
+        <li>Pair <code>pattern</code> with a descriptive <code>title</code> so users know the expected format.</li>
+      </ul>
+    </div>
+    <div class="trick-box">
+      <strong>&#128161; Disable Browser Validation When Needed</strong>
+      <ul>
+        <li>Add <code>novalidate</code> to the <code>&lt;form&gt;</code> to skip HTML5 validation (for custom JS validation).</li>
+        <li>Use <code>formnovalidate</code> on a specific submit button for conditional validation bypass.</li>
+      </ul>
+    </div>
+    <div class="trick-box">
+      <strong>&#128161; Mobile-Friendly Inputs</strong>
+      <ul>
+        <li><code>type="tel"</code> shows a numeric keypad on mobile. <code>type="email"</code> shows a keyboard with @ and .com keys.</li>
+        <li><code>type="number"</code> shows a numeric keypad and prevents non-numeric input on mobile browsers.</li>
+        <li>Always set <code>inputmode</code> for further keyboard customization (e.g., <code>inputmode="numeric"</code>).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">9</span> Conclusion</h2>
+    <p>This experiment demonstrated HTML5's powerful built-in form validation capabilities. By using input types like email, url, tel, and number alongside attributes such as required, pattern, minlength, min/max, we built a fully validated registration form that works without a single line of JavaScript. HTML5 validation improves user experience with instant feedback, reduces server load, and serves as a first line of defense against malformed data — though server-side validation remains essential for security.</p>
+  </div>
+</div>
+</body>
+</html>

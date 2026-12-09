@@ -1,0 +1,2635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Faculty Leave Management System — a Web Technology Lab mini project built with HTML5, CSS3, Bootstrap 5 and vanilla JavaScript.">
+  <meta name="author" content="IT3510 - Web Technology Lab">
+  <title>FLMS | Faculty Leave Management System</title>
+
+  <!-- ==================================================================
+       EXP 3 — BOOTSTRAP 5 (loaded from CDN, must come first so that our
+       own external stylesheet can override it using the cascade)
+       ================================================================== -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+        crossorigin="anonymous">
+
+  <!-- ==================================================================
+       EXP 2 — EXTERNAL STYLESHEET  (separate .css file, linked with <link>)
+       Contains font / color / background / margin / padding / border /
+       border-radius / box-shadow / display / text-align properties.
+       ================================================================== -->
+  <link rel="stylesheet" href="flms.css">
+
+  <!-- EXP 2 — INTERNAL STYLESHEET.
+       These few rules are intentionally placed AFTER the external file.
+       Because they use a MORE SPECIFIC selector (element + class) they
+       win over the external rule for the same element — this demonstrates
+       the CASCADE and CSS SPECIFICITY rules. -->
+  <style>
+    /* Specificity (0,1,1) beats the external ".flms-btn" (0,1,0) rule. */
+    a.flms-btn { text-decoration: none; }
+
+    /* Overriding the external h1 rule for the dashboard only. */
+    #viewDashboard .flms-hero h2 { letter-spacing: .5px; }
+
+    /* Utility created on the fly for print-friendly tables. */
+    .flms-table tbody tr { break-inside: avoid; }
+  </style>
+</head>
+
+<body>
+
+<!-- ====================================================================
+     SCREEN 1 : LOGIN  (EXP 9 — session tracking begins only after
+     successful authentication)
+     ==================================================================== -->
+<div class="flms-login" id="loginScreen">
+  <div class="flms-login__card">
+
+    <!-- EXP 1 : <img> element with alt text (accessibility) -->
+    <img
+      class="flms-login__logo"
+      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Cpath d='M32 15 53 25 32 35 11 25z' fill='%23ffffff'/%3E%3Cpath d='M20 30v11c0 4.2 5.4 7.5 12 7.5s12-3.3 12-7.5V30l-12 6z' fill='%23c7d2fe'/%3E%3C/svg%3E"
+      alt="Institute logo representing the Faculty Leave Management System"
+      width="74" height="74">
+
+    <h1>Faculty Leave<br>Management System</h1>
+    <p class="flms-login__sub">Sign in to apply for leave and track approvals</p>
+
+    <!-- EXP 8 : form submit event handled with addEventListener()   -->
+    <!-- EXP 4 : HTML5 validation (required / minlength / type)        -->
+    <form class="flms-login__form" id="loginForm" method="post" action="#" novalidate>
+
+      <div class="flms-field">
+        <label class="flms-label" for="loginUser">
+          Faculty ID / Username <span class="req">*</span>
+        </label>
+        <input class="flms-input" type="text" id="loginUser" name="username"
+               placeholder="e.g. hod" required minlength="3" maxlength="30"
+               autocomplete="username" autofocus>
+      </div>
+
+      <div class="flms-field">
+        <label class="flms-label" for="loginPass">
+          Password <span class="req">*</span>
+        </label>
+        <input class="flms-input" type="password" id="loginPass" name="password"
+               placeholder="Enter your password" required minlength="6"
+               autocomplete="current-password">
+      </div>
+
+      <div class="flms-field">
+        <label class="flms-check">
+          <input type="checkbox" id="rememberMe" name="remember" checked>
+          <span>Remember me on this device
+            <span class="flms-hint">Stores the session id in a cookie with
+            <code>max-age</code>, exactly like <code>Cookie.setMaxAge()</code> in Servlets.</span>
+          </span>
+        </label>
+      </div>
+
+      <div class="flms-alert flms-alert--error" id="loginMsg"></div>
+
+      <button class="flms-btn" type="submit" id="loginBtn" style="width:100%">
+        Sign In &nbsp;&rarr;
+      </button>
+    </form>
+
+    <hr>
+
+    <!-- EXP 1 : ordered list describing the login procedure -->
+    <p class="flms-muted" style="font-size:.8rem;margin-bottom:6px;"><b>Demo accounts</b> — click to fill:</p>
+    <div class="flms-center">
+      <span class="flms-chip" data-user="faculty"   data-pass="faculty@123">Faculty</span>
+      <span class="flms-chip" data-user="hod"        data-pass="hod@123">Head of Dept.</span>
+      <span class="flms-chip" data-user="principal"  data-pass="principal@123">Principal</span>
+    </div>
+
+    <p class="flms-muted" style="font-size:.74rem;margin-top:14px;">
+      A valid <code>HttpSession</code> is created on the server, an
+      <code>FLMSJSESSIONID</code> cookie is issued, and every subsequent
+      request is re-associated with that session.
+    </p>
+  </div>
+</div>
+
+
+<!-- ====================================================================
+     SCREEN 2 : APPLICATION SHELL  (visible only when a session exists)
+     ==================================================================== -->
+<div id="appShell" class="flms-hidden">
+
+  <!-- ---------------- TOP NAVIGATION (EXP 3 .navbar) ---------------- -->
+  <nav class="flms-nav navbar" aria-label="Main navigation">
+    <div class="flms-nav__inner">
+
+      <a class="flms-nav__brand navbar-brand" href="#dashboard" data-view="dashboard">
+        <span class="flms-nav__mark">&#127891;</span>
+        <span>FLMS &mdash; LeaveDesk</span>
+      </a>
+
+      <div class="flms-nav__links" id="navLinks">
+        <button class="flms-nav__link nav-link is-active" data-view="dashboard">Dashboard</button>
+        <button class="flms-nav__link nav-link" data-view="apply">Apply Leave</button>
+        <button class="flms-nav__link nav-link" data-view="requests">My Requests</button>
+        <button class="flms-nav__link nav-link" data-view="approvals">Approvals</button>
+        <button class="flms-nav__link nav-link" data-view="faculty">Faculty</button>
+        <button class="flms-nav__link nav-link" data-view="reports">Reports</button>
+        <button class="flms-nav__link nav-link" data-view="coverage">Concepts</button>
+      </div>
+
+      <div class="flms-nav__right">
+        <span class="flms-session" title="HttpSession identifier">
+          SID: <b id="sessionIdChip">—</b>
+        </span>
+        <span class="flms-session" title="Auto-logout timer (autoCommit)">
+          ⏱ <b id="sessionTimer">--:--</b>
+        </span>
+        <button class="flms-btn flms-btn--sm flms-btn--ghost" id="logoutBtn"
+                type="button">Logout</button>
+      </div>
+
+    </div>
+  </nav>
+
+
+  <main class="flms-container" style="padding-top:20px;padding-bottom:10px;">
+
+    <!-- ============================================================
+         VIEW 1 : DASHBOARD
+         ============================================================ -->
+    <section class="flms-section is-active" id="viewDashboard">
+
+      <div class="flms-hero">
+        <h2>Welcome, <span id="greetName">Faculty</span> <span id="greetRole"></span></h2>
+        <p id="greetMeta">Department of Computer Science &amp; Engineering</p>
+        <div class="flms-quick">
+          <button class="flms-btn flms-btn--sm" data-view="apply">+ Apply for Leave</button>
+          <button class="flms-btn flms-btn--sm flms-btn--ghost" data-view="requests">View My Requests</button>
+          <button class="flms-btn flms-btn--sm flms-btn--ghost" id="resetDataBtn" type="button">
+            Reset Demo Data
+          </button>
+        </div>
+      </div>
+
+      <!-- EXP 3 : Bootstrap grid  .row  +  .col-*  (12 column system)
+           .col + .col-auto splitting lets 5 cards share one row evenly. -->
+      <div class="row g-3 mb-3">
+        <div class="col-6 col-lg">
+          <div class="flms-stat">
+            <div class="flms-stat__label">Total Requests</div>
+            <div class="flms-stat__value" id="statTotal">0</div>
+            <div class="flms-stat__foot" id="statTotalFoot">all time</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg">
+          <div class="flms-stat flms-stat--amber">
+            <div class="flms-stat__label">Pending</div>
+            <div class="flms-stat__value" id="statPending">0</div>
+            <div class="flms-stat__foot">awaiting HOD action</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg">
+          <div class="flms-stat flms-stat--green">
+            <div class="flms-stat__label">Approved</div>
+            <div class="flms-stat__value" id="statApproved">0</div>
+            <div class="flms-stat__foot" id="statApprovedFoot">0 days sanctioned</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg">
+          <div class="flms-stat flms-stat--red">
+            <div class="flms-stat__label">Rejected</div>
+            <div class="flms-stat__value" id="statRejected">0</div>
+            <div class="flms-stat__foot">declined / returned</div>
+          </div>
+        </div>
+        <div class="col-12 col-lg">
+          <div class="flms-stat flms-stat--cyan">
+            <div class="flms-stat__label">Leave Left</div>
+            <div class="flms-stat__value" id="statBalance">0</div>
+            <div class="flms-stat__foot" id="statBalanceFoot">CL + EL + ML</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3">
+
+        <!-- Leave balance (EXP 5 arithmetic + EXP 6 functions) -->
+        <div class="col-12 col-lg-5">
+          <div class="flms-card">
+            <div class="flms-card__head">
+              <h3>Leave Balance</h3>
+              <span class="flms-badge flms-badge--cl" id="balanceYear">2026</span>
+            </div>
+            <div id="balanceList"><p class="flms-empty">No data…</p></div>
+            <hr>
+            <div class="flms-kv"><span>On-Duty credits earned</span><b id="kvOD">0 days</b></div>
+            <div class="flms-kv"><span>Loss-of-pay days taken</span><b id="kvLOP">0 days</b></div>
+            <div class="flms-kv"><span>Total leave days consumed</span><b id="kvConsumed">0 days</b></div>
+            <div class="flms-kv"><span>% of quota used</span><b id="kvPct">0%</b></div>
+          </div>
+        </div>
+
+        <!-- Recent activity (EXP 7 : DOM built at runtime) -->
+        <div class="col-12 col-lg-7">
+          <div class="flms-card">
+            <div class="flms-card__head">
+              <h3>Recent Activity</h3>
+              <button class="flms-btn flms-btn--sm flms-btn--ghost" data-view="requests" type="button">
+                See all
+              </button>
+            </div>
+            <div id="activityList"><p class="flms-empty">No activity yet.</p></div>
+          </div>
+        </div>
+
+        <!-- EXP 8 : mouseover / mouseout / click demonstration -->
+        <div class="col-12 col-lg-6">
+          <div class="flms-card">
+            <div class="flms-card__head"><h3>Event Playground</h3>
+              <span class="flms-badge flms-badge--od">EXP 8</span>
+            </div>
+            <p class="flms-muted" style="font-size:.83rem;">
+              <code>mouseover</code>, <code>mouseout</code>, <code>click</code> and
+              <code>dblclick</code> listeners are attached to this box. Every event is
+              written to the activity log below using <code>createElement()</code>.
+            </p>
+            <div class="flms-playground" id="playground">Hover, click or double-click me</div>
+          </div>
+        </div>
+
+        <!-- EXP 8 : live event log -->
+        <div class="col-12 col-lg-6" id="eventLogCard">
+          <div class="flms-card">
+            <div class="flms-card__head">
+              <h3>Live Event Log</h3>
+              <button class="flms-btn flms-btn--sm flms-btn--red" id="clearLogBtn" type="button">Clear</button>
+            </div>
+            <div class="flms-log" id="eventLog"></div>
+            <p class="flms-muted" style="font-size:.74rem;margin-top:8px;">
+              Press <code>Esc</code> to log a keyboard event.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         VIEW 2 : APPLY FOR LEAVE   (EXP 4 — HTML5 form + validation)
+         ============================================================ -->
+    <section class="flms-section" id="viewApply">
+      <div class="row g-3">
+
+        <div class="col-12 col-lg-8">
+          <div class="flms-card">
+            <div class="flms-card__head">
+              <h2>Leave Application Form</h2>
+              <span class="flms-badge flms-badge--cl">EXP 4</span>
+            </div>
+
+            <!-- novalidate lets our JavaScript handler run first; we then
+                 call checkValidity()/reportValidity() ourselves. -->
+            <form id="applyForm" method="post" action="#" novalidate>
+
+              <fieldset class="flms-fieldset">
+                <legend class="flms-legend">1. Leave Particulars</legend>
+
+                <div class="row g-3">
+                  <div class="col-12 col-md-6">
+                    <div class="flms-field">
+                      <label class="flms-label" for="fType">Leave Type <span class="req">*</span></label>
+                      <select class="flms-select" id="fType" name="type" required>
+                        <option value="">-- Select leave type --</option>
+                        <option value="CL">CL &mdash; Casual Leave</option>
+                        <option value="EL">EL &mdash; Earned Leave</option>
+                        <option value="ML">ML &mdash; Medical Leave</option>
+                        <option value="OD">OD &mdash; On Duty (credit)</option>
+                        <option value="LOP">LOP &mdash; Loss of Pay</option>
+                      </select>
+                      <span class="flms-hint">On Duty earns half-day credit; LOP does not deduct balance.</span>
+                      <span class="flms-error" id="errType">Please choose a leave type.</span>
+                    </div>
+                  </div>
+
+                  <div class="col-6 col-md-3">
+                    <div class="flms-field">
+                      <label class="flms-label" for="fFrom">From Date <span class="req">*</span></label>
+                      <input class="flms-input" type="date" id="fFrom" name="from" required>
+                      <span class="flms-error" id="errFrom">From date is required.</span>
+                    </div>
+                  </div>
+
+                  <div class="col-6 col-md-3">
+                    <div class="flms-field">
+                      <label class="flms-label" for="fTo">To Date <span class="req">*</span></label>
+                      <input class="flms-input" type="date" id="fTo" name="to" required>
+                      <span class="flms-error" id="errTo">To date must be on or after the from date.</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row g-3">
+                  <div class="col-12 col-md-6">
+                    <div class="flms-field">
+                      <span class="flms-label">Calendar Duration <span class="req">*</span></span>
+                      <!-- readonly numeric input: value injected by arithmetic -->
+                      <input class="flms-input" type="number" id="fDays" name="days"
+                             min="0.5" max="30" step="0.5" value="0" readonly>
+                      <span class="flms-hint">
+                        Auto-filled as <code>(to &minus; from) + 1</code>. Only the
+                        <b>working days</b> (Sat/Sun skipped) are charged against your
+                        leave quota &mdash; see the live breakdown below.
+                      </span>
+                      <span class="flms-error" id="errDays">A single application cannot exceed 30 working days.</span>
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <div class="flms-field">
+                      <span class="flms-label">Half / Full Day <span class="req">*</span></span>
+                      <div class="flms-radio-row">
+                        <label class="flms-radio">
+                          <input type="radio" name="half" value="full" checked> Full Day
+                        </label>
+                        <label class="flms-radio">
+                          <input type="radio" name="half" value="first"> First Half
+                        </label>
+                        <label class="flms-radio">
+                          <input type="radio" name="half" value="second"> Second Half
+                        </label>
+                      </div>
+                      <span class="flms-hint">Half-day is allowed for a single-day application only.</span>
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="flms-fieldset">
+                <legend class="flms-legend">2. Reason &amp; Substitute</legend>
+
+                <div class="flms-field">
+                  <label class="flms-label" for="fReason">Reason <span class="req">*</span></label>
+                  <textarea class="flms-textarea" id="fReason" name="reason" required
+                            minlength="20" maxlength="300"
+                            placeholder="Explain the reason in at least 20 characters…"></textarea>
+                  <span class="flms-hint"><b id="reasonCount">0</b> / 300 characters (minimum 20)</span>
+                  <span class="flms-error" id="errReason">Reason must be at least 20 characters long.</span>
+                </div>
+
+                <div class="row g-3">
+                  <div class="col-12 col-md-6">
+                    <div class="flms-field">
+                      <label class="flms-label" for="fSubstitute">Substitute Faculty <span class="req">*</span></label>
+                      <select class="flms-select" id="fSubstitute" name="substitute" required>
+                        <option value="">-- Select substitute --</option>
+                      </select>
+                      <span class="flms-hint">Substitute cannot be the applicant.</span>
+                      <span class="flms-error" id="errSubstitute">Please select a substitute faculty member.</span>
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <div class="flms-field">
+                      <label class="flms-label" for="fContact">Emergency Contact <span class="req">*</span></label>
+                      <input class="flms-input" type="tel" id="fContact" name="contact"
+                             required pattern="[0-9]{10}" maxlength="10"
+                             placeholder="10 digit mobile number"
+                             title="Enter exactly 10 digits, e.g. 9876543210">
+                      <span class="flms-error" id="errContact">Enter a valid 10-digit mobile number.</span>
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="flms-fieldset">
+                <legend class="flms-legend">3. Supporting Details</legend>
+
+                <span class="flms-label">Category <span class="req">*</span></span>
+                <label class="flms-check">
+                  <input type="checkbox" name="category" value="Academic">
+                  <span>Academic — classes, labs, examinations</span>
+                </label>
+                <label class="flms-check">
+                  <input type="checkbox" name="category" value="Research">
+                  <span>Research — paper review, project work, conference</span>
+                </label>
+                <label class="flms-check">
+                  <input type="checkbox" name="category" value="Personal">
+                  <span>Personal — family function, travel</span>
+                </label>
+                <label class="flms-check">
+                  <input type="checkbox" name="category" value="Medical">
+                  <span>Medical — attach supporting document</span>
+                </label>
+                <span class="flms-error" id="errCategory">Select at least one category.</span>
+
+                <div class="row g-3" style="margin-top:12px;">
+                  <div class="col-12 col-md-6">
+                    <div class="flms-field">
+                      <label class="flms-label" for="fDoc">Medical Certificate (optional)</label>
+                      <input class="flms-input" type="file" id="fDoc" name="doc" accept=".pdf,.png,.jpg,.jpeg">
+                      <span class="flms-hint">Only PDF / PNG / JPG files are accepted.</span>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <div class="flms-field">
+                      <label class="flms-label" for="fNotify">
+                        Notify HOD by email
+                        <span class="flms-hint" style="display:inline">(simulated)</span>
+                      </label>
+                      <select class="flms-select" id="fNotify" name="notify">
+                        <option value="yes">Yes — send an email notification</option>
+                        <option value="no">No — do not notify</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <label class="flms-check">
+                <input type="checkbox" id="fAgree" name="agree" required>
+                <span>I declare that the information supplied above is true, and I shall
+                  complete the pending syllabus and handover before leaving.
+                  <span class="req">*</span></span>
+              </label>
+              <span class="flms-error" id="errAgree">You must accept the declaration.</span>
+
+              <div class="flms-alert flms-alert--ok" id="applyOk"></div>
+
+              <div class="flms-flex" style="margin-top:18px;">
+                <button class="flms-btn" type="submit">Submit Application</button>
+                <button class="flms-btn flms-btn--grey"  type="reset"  id="applyResetBtn">Reset Form</button>
+                <button class="flms-btn flms-btn--ghost" type="button" data-view="dashboard">Cancel</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Live arithmetic preview (EXP 5 + EXP 6) -->
+        <div class="col-12 col-lg-4">
+          <div class="flms-card" style="position:sticky;top:78px;">
+            <div class="flms-card__head"><h3>Live Calculation</h3>
+              <span class="flms-badge flms-badge--el">EXP 5 / 6</span>
+            </div>
+            <div id="previewBox">
+              <p class="flms-empty">Choose dates and a leave type to see the calculation.</p>
+            </div>
+            <hr>
+            <h4 style="margin-bottom:6px;">Leave Type Rules</h4>
+            <!-- EXP 1 : unordered list -->
+            <ul class="flms-list-pad">
+              <li><b>CL</b> — 12 days / year, 1 calendar day = 1 credit</li>
+              <li><b>EL</b> — 15 days / year, 1 calendar day = 1 credit</li>
+              <li><b>ML</b> — 10 days / year, reason must be detailed</li>
+              <li><b>OD</b> — credits half a day back (factor &times; 0.5)</li>
+              <li><b>LOP</b> — factor &times; 0, no deduction from balance</li>
+              <li>Half-day applications are multiplied by 0.5</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         VIEW 3 : MY REQUESTS  (EXP 7 — rows created with createElement)
+         ============================================================ -->
+    <section class="flms-section" id="viewRequests">
+      <div class="flms-card">
+        <div class="flms-card__head">
+          <h2>My Leave Requests</h2>
+          <div class="flms-flex">
+            <input class="flms-input" type="search" id="searchBox"
+                   placeholder="Search by type or reason…" style="width:220px">
+            <select class="flms-select" id="filterStatus" style="width:160px">
+              <option value="">All statuses</option>
+              <option value="pending">Pending</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+            </select>
+            <select class="flms-select" id="filterType" style="width:150px">
+              <option value="">All types</option>
+              <option value="CL">CL</option>
+              <option value="EL">EL</option>
+              <option value="ML">ML</option>
+              <option value="OD">OD</option>
+              <option value="LOP">LOP</option>
+            </select>
+            <button class="flms-btn flms-btn--sm flms-btn--cyan" id="refreshBtn" type="button">Refresh</button>
+          </div>
+        </div>
+
+        <div class="flms-table-wrap">
+          <table class="flms-table">
+            <thead>
+              <tr>
+                <th>Request ID</th>
+                <th>Type</th>
+                <th>Period</th>
+                <th>Calendar Days</th>
+                <th>Effective<br><small class="flms-hint">working × type × half</small></th>
+                <th>Substitute</th>
+                <th>Applied On</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="requestTbody"></tbody>
+          </table>
+        </div>
+        <p class="flms-muted" style="font-size:.78rem;margin-top:10px;">
+          Rows in this table are generated at run time with
+          <code>document.createElement()</code> and appended inside a
+          <code>DocumentFragment</code> (EXP 7). Buttons work through
+          <b>event delegation</b> (EXP 8).
+        </p>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         VIEW 4 : APPROVALS  (visible only to HOD / Principal)
+         ============================================================ -->
+    <section class="flms-section" id="viewApprovals">
+      <div class="flms-card">
+        <div class="flms-card__head">
+          <h2>Pending Approval Queue</h2>
+          <span class="flms-badge flms-badge--pending" id="queueCount">0 pending</span>
+        </div>
+        <div id="noQueue" class="flms-empty">There are no pending requests right now.</div>
+        <div class="flms-table-wrap">
+          <table class="flms-table">
+            <thead>
+              <tr>
+                <th>Request ID</th>
+                <th>Applicant</th>
+                <th>Type</th>
+                <th>Period</th>
+                <th>Effective Days</th>
+                <th>Balance Left</th>
+                <th>Reason</th>
+                <th>Decision</th>
+              </tr>
+            </thead>
+            <tbody id="approvalTbody"></tbody>
+          </table>
+        </div>
+        <div class="flms-alert flms-alert--info" id="approverInfo" style="margin-top:14px;"></div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         VIEW 5 : FACULTY DIRECTORY  (EXP 1 — table, lists, links, image)
+         ============================================================ -->
+    <section class="flms-section" id="viewFaculty">
+      <div class="row g-3">
+        <div class="col-12 col-lg-8">
+          <div class="flms-card">
+            <div class="flms-card__head"><h2>Faculty Directory</h2>
+              <span class="flms-badge flms-badge--od" id="facultyCount">0 members</span>
+            </div>
+            <div class="flms-table-wrap">
+              <table class="flms-table">
+                <thead>
+                  <tr>
+                    <th>Faculty</th>
+                    <th>Code</th>
+                    <th>Designation</th>
+                    <th>Contact</th>
+                    <th>CL Left</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="facultyTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-4">
+          <div class="flms-card">
+            <div class="flms-card__head"><h3>Departments</h3></div>
+            <ul class="flms-list-pad" id="deptList"></ul>
+            <hr>
+            <h4 style="margin-bottom:6px;">Leave Policy (ordered steps)</h4>
+            <ol class="flms-list-num">
+              <li>Submit the leave form at least 3 working days in advance.</li>
+              <li>The substitute faculty must accept the handover.</li>
+              <li>The HOD may approve, reject or ask for clarification.</li>
+              <li>Approved leave is deducted from the annual quota immediately.</li>
+              <li>Loss of pay leave requires approval from the Principal.</li>
+            </ol>
+            <hr>
+            <h4 style="margin-bottom:6px;">Quick Links</h4>
+            <!-- EXP 1 : hyperlinks with target and rel -->
+            <p>
+              <a href="https://www.w3.org/" target="_blank" rel="noopener noreferrer">MDN Web Docs</a> &nbsp;|&nbsp;
+              <a href="https://getbootstrap.com/docs/5.3/" target="_blank" rel="noopener noreferrer">Bootstrap 5</a> &nbsp;|&nbsp;
+              <a href="https://www.iana.org/help/example-domains" target="_blank" rel="noopener noreferrer">HTML Spec</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         VIEW 6 : REPORTS  (EXP 5 — arithmetic, operators, toFixed)
+         ============================================================ -->
+    <section class="flms-section" id="viewReports">
+
+      <div class="row g-3 mb-3" id="reportSummary"></div>
+
+      <div class="row g-3">
+        <div class="col-12 col-lg-6">
+          <div class="flms-card">
+            <div class="flms-card__head"><h3>Days Consumed by Leave Type</h3></div>
+            <div id="reportBars"><p class="flms-empty">No approved leaves yet.</p></div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <div class="flms-card">
+            <div class="flms-card__head"><h3>Arithmetic Summary</h3>
+              <span class="flms-badge flms-badge--ml">EXP 5</span>
+            </div>
+            <div class="flms-table-wrap" style="border:0">
+              <table class="flms-table" style="min-width:0">
+                <tbody id="reportMath"></tbody>
+              </table>
+            </div>
+            <p class="flms-muted" style="font-size:.76rem;margin-top:10px;">
+              Every value above is produced with arithmetic operators
+              (<code>+ &minus; &times; &divide; %</code>), the modulus
+              operator, <code>Math.round()</code>, <code>Math.max()</code>,
+              <code>isNaN()</code> and <code>toFixed(2)</code>.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-12">
+          <div class="flms-card">
+            <div class="flms-card__head"><h3>Faculty-wise Statistics</h3></div>
+            <div class="flms-table-wrap">
+              <table class="flms-table">
+                <thead>
+                  <tr>
+                    <th>Faculty</th><th>Requests</th><th>Approved</th><th>Pending</th>
+                    <th>Rejected</th><th>Days Taken</th><th>Avg Days</th><th>Utilisation</th>
+                  </tr>
+                </thead>
+                <tbody id="reportTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         VIEW 7 : CONCEPT COVERAGE  (practical-to-feature mapping)
+         ============================================================ -->
+    <section class="flms-section" id="viewCoverage">
+      <div class="flms-card">
+        <div class="flms-card__head">
+          <h2>Experiment&nbsp;&rarr;&nbsp;Feature Mapping</h2>
+          <span class="flms-badge flms-badge--approved">IT3510</span>
+        </div>
+        <div class="flms-table-wrap">
+          <table class="flms-table">
+            <thead>
+              <tr><th>Exp</th><th>Topic</th><th>Where it is used in this project</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>1</b></td>
+                <td>Basic HTML Elements</td>
+                <td>Headings <code>h1&ndash;h4</code>, paragraphs, ordered/unordered lists,
+                    tables, hyperlinks, <code>&lt;img&gt;</code> with <code>alt</code>,
+                    semantic <code>&lt;header&gt; &lt;nav&gt; &lt;main&gt; &lt;fieldset&gt; &lt;legend&gt;</code>.</td>
+              </tr>
+              <tr>
+                <td><b>2</b></td>
+                <td>CSS Properties + External Sheet</td>
+                <td><code>flms.css</code> stylesheet uses font, color, background
+                    gradients, margin, padding, border, border-radius, box-shadow,
+                    display (block/inline/flex/grid), text-align, opacity,
+                    hover pseudo-classes, media queries, specificity and cascade.</td>
+              </tr>
+              <tr>
+                <td><b>3</b></td>
+                <td>Responsive Design with Bootstrap</td>
+                <td>Navbar, <code>.row</code>/<code>.col-*</code> 12-column grid,
+                    cards, badges, alerts, tables, modals, utilities
+                    (<code>g-3</code>, <code>col-lg-5</code>, <code>mb-3</code>).</td>
+              </tr>
+              <tr>
+                <td><b>4</b></td>
+                <td>HTML5 Form + Validation</td>
+                <td>Login and leave forms use <code>required</code>,
+                    <code>minlength</code>, <code>maxlength</code>, <code>min</code>,
+                    <code>max</code>, <code>step</code>, <code>pattern</code>,
+                    <code>type=date/tel/email/number/file</code>, radio, checkbox,
+                    select, textarea, plus <code>:valid</code>/<code>:invalid</code> styling.</td>
+              </tr>
+              <tr>
+                <td><b>5</b></td>
+                <td>JavaScript Arithmetic</td>
+                <td>Day counting, <code>+</code> <code>&minus;</code> <code>&times;</code>
+                    <code>&divide;</code> <code>%</code>, exponentiation, <code>parseInt</code>/<code>parseFloat</code>,
+                    <code>isNaN</code>, <code>typeof</code>, <code>toFixed</code>, division-by-zero guards.</td>
+              </tr>
+              <tr>
+                <td><b>6</b></td>
+                <td>JavaScript Functions</td>
+                <td>Named functions, function expressions, arrow functions,
+                    default parameters, returned objects, nested helpers, closures and
+                    scope for <code>Calc</code>, <code>Balance</code> and <code>Store</code>.</td>
+              </tr>
+              <tr>
+                <td><b>7</b></td>
+                <td>Dynamic Content / DOM</td>
+                <td><code>createElement</code>, <code>appendChild</code>,
+                    <code>removeChild</code>, <code>insertBefore</code>,
+                    <code>replaceChild</code>, <code>DocumentFragment</code>,
+                    <code>textContent</code>, <code>dataset</code>,
+                    <code>classList</code>, <code>querySelectorAll</code>, <code>cloneNode</code>.</td>
+              </tr>
+              <tr>
+                <td><b>8</b></td>
+                <td>Event Handling</td>
+                <td><code>addEventListener</code> for submit/click/change/input/
+                    focus/blur/keydown/mouseover/mouseout/dblclick,
+                    <code>event.target</code>, <code>preventDefault()</code>,
+                    <code>stopPropagation()</code>, bubbling and event delegation.</td>
+              </tr>
+              <tr>
+                <td><b>9</b></td>
+                <td>Session Handling</td>
+                <td>Login creates a session id, stored in a cookie with
+                    <code>max-age</code> plus <code>sessionStorage</code>; idle timeout,
+                    auto-logout, session guard on load, visit counter and
+                    <code>invalidate()</code> on logout. Server-side Servlet code is
+                    provided in the <code>servlet/</code> folder.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- EXP 1 : semantic footer -->
+  <footer class="flms-footer">
+    <p style="margin:0;">
+      <strong>Faculty Leave Management System</strong> &mdash; Web Technology Lab (IT3510) Mini Project<br>
+      Built with HTML5 &middot; CSS3 &middot; Bootstrap 5 &middot; Vanilla JavaScript &middot; Java Servlets<br>
+      Practicals 1&ndash;9 combined &nbsp;|&nbsp; <span id="footerYear">2026</span>
+    </p>
+  </footer>
+</div><!-- /#appShell -->
+
+
+<!-- ====================================================================
+     MODAL (EXP 3 : Bootstrap modal component) — leave request details
+     ==================================================================== -->
+<div class="modal fade flms-modal" id="leaveModal" tabindex="-1"
+     aria-labelledby="leaveModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="leaveModalTitle">Leave Request</h5>
+        <button type="button" class="btn-close btn-close-white"
+                data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="leaveModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="flms-btn flms-btn--grey" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Toast container for transient messages -->
+<div class="flms-toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+
+<!-- ====================================================================
+     EXP 3 : Bootstrap JS bundle (needed for the modal component)
+     ==================================================================== -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+
+
+<!-- ====================================================================
+     APPLICATION JAVASCRIPT
+     ==================================================================== -->
+<script>
+"use strict";
+
+/* ======================================================================
+   PART A  —  DATA MODEL
+   ====================================================================== */
+
+/* EXP 1 : <a> with target/rel ; EXP 6 : plain configuration objects ---- */
+
+const LEAVE_TYPES = {
+  CL:  { label: "Casual Leave",     full: "CL",  key: "cl",  factor: 1,   badge: "flms-badge--cl",  colour: "#4f46e5" },
+  EL:  { label: "Earned Leave",     full: "EL",  key: "el",  factor: 1,   badge: "flms-badge--el",  colour: "#06b6d4" },
+  ML:  { label: "Medical Leave",    full: "ML",  key: "ml",  factor: 1,   badge: "flms-badge--ml",  colour: "#be185d" },
+  OD:  { label: "On Duty",          full: "OD",  key: "od",  factor: 0.5, badge: "flms-badge--od",  colour: "#6d28d9" },
+  LOP: { label: "Loss of Pay",      full: "LOP", key: "lop", factor: 0,   badge: "flms-badge--lop", colour: "#dc2626" }
+};
+
+const USERS = {
+  faculty:   { password: "faculty@123",   facultyId: "F101", role: "Faculty Member" },
+  hod:        { password: "hod@123",      facultyId: "F201", role: "Head of Department" },
+  principal:  { password: "principal@123",facultyId: "F301", role: "Principal" }
+};
+
+const FACULTY = [
+  { id:"F101", name:"Dr. Anjali Desai",    code:"CSE-101", dept:"Computer Science & Engineering", desig:"Assistant Professor",   email:"anjali.desai@college.edu",   phone:"+91 98200 11223", joined:"2016-07-01", a:"#4f46e5", b:"#06b6d4", alloc:{ cl:12, el:15, ml:10 } },
+  { id:"F102", name:"Prof. Vikram Rao",     code:"CSE-102", dept:"Computer Science & Engineering", desig:"Assistant Professor",   email:"vikram.rao@college.edu",     phone:"+91 98200 11224", joined:"2018-06-15", a:"#0891b2", b:"#4f46e5", alloc:{ cl:12, el:15, ml:10 } },
+  { id:"F103", name:"Dr. Meera Krishnan",  code:"CSE-103", dept:"Computer Science & Engineering", desig:"Associate Professor",   email:"meera.k@college.edu",        phone:"+91 98200 11225", joined:"2014-08-01", a:"#7c3aed", b:"#ec4899", alloc:{ cl:12, el:15, ml:10 } },
+  { id:"F201", name:"Dr. Ramesh Iyer",     code:"CSE-201", dept:"Computer Science & Engineering", desig:"Head of Department",    email:"ramesh.iyer@college.edu",    phone:"+91 98200 11230", joined:"2011-07-11", a:"#1e1b4b", b:"#4338ca", alloc:{ cl:12, el:15, ml:10 } },
+  { id:"F202", name:"Prof. Sneha Patil",    code:"CSE-202", dept:"Computer Science & Engineering", desig:"Assistant Professor",   email:"sneha.patil@college.edu",    phone:"+91 98200 11231", joined:"2019-01-07", a:"#059669", b:"#84cc16", alloc:{ cl:12, el:15, ml:10 } },
+  { id:"F203", name:"Dr. Arjun Menon",     code:"CSE-203", dept:"Computer Science & Engineering", desig:"Associate Professor",   email:"arjun.menon@college.edu",    phone:"+91 98200 11232", joined:"2013-03-18", a:"#dc2626", b:"#f97316", alloc:{ cl:12, el:15, ml:10 } },
+  { id:"F301", name:"Dr. Suresh Nair",     code:"ADM-301", dept:"Administration",                  desig:"Principal",              email:"suresh.nair@college.edu",    phone:"+91 98200 11000", joined:"2009-06-01", a:"#0f766e", b:"#0ea5e9", alloc:{ cl:12, el:15, ml:10 } },
+  { id:"F302", name:"Dr. Kavita Joshi",    code:"CSE-302", dept:"Computer Science & Engineering", desig:"Assistant Professor",   email:"kavita.joshi@college.edu",  phone:"+91 98200 11233", joined:"2020-08-24", a:"#be185d", b:"#f59e0b", alloc:{ cl:12, el:15, ml:10 } }
+];
+
+/* ---------------------------------------------------------------------
+   Session configuration (EXP 9)
+   --------------------------------------------------------------------- */
+const SESSION = {
+  COOKIE_NAME : "FLMSJSESSIONID",   // plays the role of Tomcat's JSESSIONID
+  STORE_KEY   : "flms.session.v1",  // plays the role of the HttpSession object
+  TIMEOUT_MS  : 5 * 60 * 1000,     // 5 minutes of inactivity -> auto logout
+  REMEMBER_S  : 24 * 60 * 60        // cookie max-age when "remember me" is on
+};
+
+
+/* ======================================================================
+   PART B  —  SESSION MANAGER  (EXP 9 — cookies, session id, timeout)
+   ----------------------------------------------------------------------
+   A small facade over document.cookie + sessionStorage that behaves the
+   same way as an HttpSession managed by a servlet container.
+   ====================================================================== */
+const SessionManager = (function () {
+  "use strict";
+
+  let tickHandle   = null;
+  let lastActivity = Date.now();
+  let onExpire     = null;
+
+  /* --- cookie helpers (mirror Cookie / setMaxAge / addCookie) ------- */
+  function setCookie(name, value, maxAgeSeconds) {
+    let cookie = name + "=" + encodeURIComponent(value) + "; path=/; SameSite=Lax";
+    if (typeof maxAgeSeconds === "number") cookie += "; max-age=" + maxAgeSeconds;
+    document.cookie = cookie;
+  }
+
+  function getCookie(name) {
+    const parts = document.cookie.split(";");
+    for (let i = 0; i < parts.length; i++) {
+      const pair = parts[i].trim();
+      if (pair.indexOf(name + "=") === 0) {
+        return decodeURIComponent(pair.substring(name.length + 1));
+      }
+    }
+    return null;                       // null == cookie not found
+  }
+
+  /* max-age=0 expires the cookie immediately (setMaxAge(0) in Servlets) */
+  function deleteCookie(name) { setCookie(name, "", 0); }
+
+  /* random session id — Math.random() is enough for a lab demonstration */
+  function newSessionId() {
+    return "FLMS-" +
+           Math.random().toString(36).slice(2, 10).toUpperCase() +
+           "-" + Date.now().toString(36).toUpperCase();
+  }
+
+  /* create the session, exactly like request.getSession(true) */
+  function create(data, rememberMe) {
+    const now = new Date();
+    const session = {
+      id       : newSessionId(),
+      username : data.username,
+      facultyId: data.facultyId,
+      role     : data.role,
+      loginTime: now.toLocaleString(),
+      lastSeen : now.getTime(),
+      visits   : 0,          // like the visitCount attribute of Exp 9
+      theme    : "default"
+    };
+    store(session);
+    setCookie(SESSION.COOKIE_NAME, session.id,
+              rememberMe ? SESSION.REMEMBER_S : undefined);   // undefined -> session cookie
+    return session;
+  }
+
+  function store(session) {
+    session.lastSeen = Date.now();
+    try {
+      sessionStorage.setItem(SESSION.STORE_KEY, JSON.stringify(session));
+    } catch (e) {
+      /* storage disabled (private mode) — the app still works, session
+         simply lives in memory for this page load */
+    }
+  }
+
+  function read() {
+    try {
+      return JSON.parse(sessionStorage.getItem(SESSION.STORE_KEY));
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function update(patch) {
+    const s = read();
+    if (!s) return null;
+    const merged = Object.assign({}, s, patch);     // Object.assign -> shallow merge
+    store(merged);
+    return merged;
+  }
+
+  function touch() { lastActivity = Date.now(); }
+
+  function remainingMs() {
+    const s = read();
+    if (!s) return 0;
+    const base = Math.max(lastActivity, s.lastSeen || 0);
+    return Math.max(0, SESSION.TIMEOUT_MS - (Date.now() - base));
+  }
+
+  /* start the auto-commit / auto-logout timer */
+  function startTimer(onTick, onTimeout) {
+    stopTimer();
+    onExpire = onTimeout;
+    lastActivity = Date.now();
+    tickHandle = setInterval(function () {
+      if (remainingMs() <= 0) {
+        stopTimer();
+        if (typeof onExpire === "function") onExpire();
+      } else if (typeof onTick === "function") {
+        onTick(remainingMs());
+      }
+    }, 1000);
+  }
+
+  function stopTimer() {
+    if (tickHandle !== null) { clearInterval(tickHandle); tickHandle = null; }
+  }
+
+  /* session.invalidate() — clears every attribute and drops the cookie */
+  function destroy() {
+    stopTimer();
+    try { sessionStorage.removeItem(SESSION.STORE_KEY); } catch (e) { /* ignore */ }
+    deleteCookie(SESSION.COOKIE_NAME);
+  }
+
+  /* cookie survives a refresh, sessionStorage does not -> re-issue it */
+  function restoreFromCookie() {
+    const sid = getCookie(SESSION.COOKIE_NAME);
+    return sid ? sid : null;
+  }
+
+  return {
+    create: create,
+    read: read,
+    update: update,
+    touch: touch,
+    remainingMs: remainingMs,
+    startTimer: startTimer,
+    stopTimer: stopTimer,
+    destroy: destroy,
+    restoreFromCookie: restoreFromCookie,
+    getCookie: getCookie,
+    deleteCookie: deleteCookie
+  };
+})();
+
+
+/* ======================================================================
+   PART C  —  ARITHMETIC HELPERS  (EXP 5)
+   ====================================================================== */
+const Calc = {
+  /* "2026-03-14" -> Date.UTC(2026, 2, 14) : avoids local-time surprises */
+  toUTC(dateString) {
+    const parts = String(dateString).split("-").map(Number);
+    return Date.UTC(parts[0], parts[1] - 1, parts[2]);
+  },
+
+  /* inclusive day count : (to - from) / 86400000 + 1   (arithmetic) */
+  daysBetween(from, to) {
+    if (!from || !to) return 0;
+    return Math.round((this.toUTC(to) - this.toUTC(from)) / 86400000) + 1;
+  },
+
+  isWeekend(dateString) {
+    const day = new Date(this.toUTC(dateString)).getUTCDay();   // 0 = Sunday
+    return day === 0 || day === 6;
+  },
+
+  /* count only Monday..Friday using the modulus-like day test */
+  workingDays(from, to) {
+    if (!from || !to) return 0;
+    let count = 0;
+    const start = this.toUTC(from);
+    const end   = this.toUTC(to);
+    for (let t = start; t <= end; t = t + 86400000) {
+      const day = new Date(t).getUTCDay();
+      if (day !== 0 && day !== 6) count = count + 1;
+    }
+    return count;
+  },
+
+  weekendDays(from, to) {
+    return this.daysBetween(from, to) - this.workingDays(from, to);   // subtraction
+  },
+
+  halfFactor(half) { return half === "full" ? 1 : 0.5; },
+
+  typeFactor(type) {
+    return LEAVE_TYPES[type] ? LEAVE_TYPES[type].factor : 0;
+  },
+
+  /* billable (chargeable) length of a record : working days only.
+     Falls back to calendar days for records saved before workingDays existed. */
+  billable(record) {
+    const w = Number(record.workingDays);
+    if (w > 0) return w;
+    if (record.from && record.to) return this.workingDays(record.from, record.to);
+    return parseFloat(record.days) || 0;
+  },
+
+  /* billable days * halfFactor * typeFactor  ->  rounded to 2 decimals */
+  effectiveDays(record) {
+    const base = this.billable(record);
+    const value = base * this.halfFactor(record.half) * this.typeFactor(record.type);
+    return parseFloat(value.toFixed(2));
+  },
+
+  sum(array, mapper) {
+    let total = 0;
+    for (let i = 0; i < array.length; i++) total = total + mapper(array[i]);
+    return parseFloat(total.toFixed(2));
+  },
+
+  average(total, count) {
+    /* guard against division by zero -> Infinity / NaN */
+    if (!count) return 0;
+    return parseFloat((total / count).toFixed(2));
+  },
+
+  percentage(part, whole) {
+    if (!whole) return 0;
+    return parseFloat(((part / whole) * 100).toFixed(1));     // * / operators
+  },
+
+  longest(records) {
+    let max = 0;
+    records.forEach((r) => {
+      const len = this.billable(r);                      // comparison, not Math.max
+      if (len > max) max = len;
+    });
+    return max;
+  },
+
+  initials(name) {
+    return name
+      .replace(/^Dr\.?\s+/i, "").replace(/^Prof\.?\s+/i, "")
+      .split(/\s+/)
+      .slice(0, 2)
+      .map(function (w) { return w.charAt(0).toUpperCase(); })
+      .join("");
+  },
+
+  shortDate(iso) {
+    if (!iso) return "—";
+    const d = new Date(this.toUTC(iso));
+    return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+  }
+};
+
+
+/* ======================================================================
+   PART D  —  FUNCTIONS  (EXP 6 — declaration / expression / arrow)
+   ====================================================================== */
+
+/* 6.1 Function DECLARATION — hoisted, reusable --------------------- */
+function findFaculty(id) {
+  for (let i = 0; i < FACULTY.length; i++) {
+    if (FACULTY[i].id === id) return FACULTY[i];
+  }
+  return null;                                   // explicit null return
+}
+
+function facultyName(id) {
+  const f = findFaculty(id);
+  return f ? f.name : "Unknown Faculty";
+}
+
+/* 6.2 Arrow functions — compact, no own `this` --------------------- */
+const approvedRecords = (facultyId) =>
+  Store.all().filter(r => r.facultyId === facultyId && r.status === "approved");
+
+const countBy = (list, key) =>
+  list.reduce((acc, item) => { acc[item[key]] = (acc[item[key]] || 0) + 1; return acc; }, {});
+
+/* 6.3 Function with DEFAULT PARAMETERS ---------------------------- */
+function makeRecord(formData, defaults) {
+  const base = defaults || {};
+  return Object.assign({
+    id: "FL-" + Date.now().toString(36).toUpperCase(),
+    facultyId: "",
+    type: "",
+    from: "",
+    to: "",
+    days: 0,          // calendar days  = (to - from) + 1
+    workingDays: 0,   // Mon-Fri only, this is what the quota is charged against
+    half: "full",
+    reason: "",
+    substitute: "",
+    categories: [],
+    contact: "",
+    document: "",
+    notify: "yes",
+    status: "pending",
+    appliedOn: new Date().toISOString().slice(0, 10),
+    decidedOn: "",
+    decidedBy: "",
+    remarks: ""
+  }, base, formData);
+}
+
+/* 6.4 Function returning an OBJECT (instead of many return values) */
+function balanceOf(facultyId) {
+  const fac = findFaculty(facultyId);
+  if (!fac) return null;
+
+  const approved = approvedRecords(facultyId);
+  const used = { cl: 0, el: 0, ml: 0 };
+  let odCredit = 0, lopDays = 0;
+
+  approved.forEach(function (r) {
+    const effective = Calc.effectiveDays(r);
+    if (r.type === "OD")      odCredit = Calc.sum([odCredit, effective], v => v);
+    else if (r.type === "LOP") lopDays  = Calc.sum([lopDays, effective], v => v);
+    else used[Calc.typeKey(r.type)] = Calc.sum([used[Calc.typeKey(r.type)], effective], v => v);
+  });
+
+  const out = {};
+  ["cl", "el", "ml"].forEach(function (k) {
+    const alloc = fac.alloc[k];
+    const u = used[k];
+    out[k] = {
+      allocated: alloc,
+      used: u,
+      left: parseFloat((alloc - u).toFixed(2)),
+      pct: Calc.percentage(u, alloc)
+    };
+  });
+
+  out.od  = { credit: parseFloat(odCredit.toFixed(2)) };
+  out.lop = { taken:  parseFloat(lopDays.toFixed(2)) };
+  out.totalAllocated = out.cl.allocated + out.el.allocated + out.ml.allocated;  // addition
+  out.totalLeft      = Calc.sum([out.cl.left, out.el.left, out.ml.left], v => v);
+  out.totalUsed      = Calc.sum([out.cl.used,  out.el.used,  out.ml.used ], v => v);
+  out.overallPct     = Calc.percentage(out.totalUsed, out.totalAllocated);
+  return out;
+}
+Calc.typeKey = function (type) {
+  return LEAVE_TYPES[type] ? LEAVE_TYPES[type].key : "cl";
+};
+
+
+/* ======================================================================
+   PART E  —  DATA STORE  (EXP 7 data handling + localStorage)
+   ====================================================================== */
+const Store = {
+  KEY: "flms.leaves.v1",
+
+  all() {
+    try {
+      const raw = localStorage.getItem(this.KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) {
+      return [];
+    }
+  },
+
+  save(list) {
+    try { localStorage.setItem(this.KEY, JSON.stringify(list)); }
+    catch (e) { /* quota or private mode — data stays in memory */ }
+  },
+
+  add(record) {
+    const list = this.all();
+    list.unshift(record);
+    this.save(list);
+    return record;
+  },
+
+  setStatus(id, status, decidedBy) {
+    const list = this.all();
+    let touched = null;
+    list.forEach(function (r) {
+      if (r.id === id) {
+        r.status = status;
+        r.decidedOn = new Date().toISOString().slice(0, 10);
+        r.decidedBy = decidedBy || "";
+        touched = r;
+      }
+    });
+    this.save(list);
+    return touched;
+  },
+
+  remove(id) {
+    const list = this.all().filter(function (r) { return r.id !== id; });
+    this.save(list);
+  },
+
+  /* Demo data so the dashboards are not empty on the first run.
+
+     The demo records are anchored to "today", so the raw offsets would drift
+     onto Saturdays and Sundays as the days pass — a one-day OD that lands on a
+     Sunday would credit nothing and look like a bug. span() therefore snaps the
+     start date forward to a Monday and then walks forward until it has counted
+     exactly the requested number of WORKING days. The seed data therefore
+     always shows the intended day counts, on any day of the week. */
+  seed() {
+    const today = new Date();
+
+    /* raw offset -> "YYYY-MM-DD", no weekday guarantee (used for appliedOn) */
+    const iso = function (offset) {
+      const d = new Date(today.getTime() + offset * 86400000);
+      return d.toISOString().slice(0, 10);
+    };
+
+    /* startOffset + a working-day count -> { from, to } with exactly `work` Mon-Fri days */
+    const span = function (startOffset, work) {
+      let start = new Date(today.getTime() + startOffset * 86400000);
+      const wd = start.getUTCDay();
+      if (wd === 0) start = new Date(start.getTime() + 1 * 86400000);   // Sun -> Mon
+      else if (wd === 6) start = new Date(start.getTime() + 2 * 86400000); // Sat -> Mon
+
+      let end = new Date(start.getTime());
+      let counted = 1;
+      while (counted < work) {
+        end = new Date(end.getTime() + 86400000);
+        const d = end.getUTCDay();
+        if (d !== 0 && d !== 6) counted = counted + 1;
+      }
+      return { from: start.toISOString().slice(0, 10), to: end.toISOString().slice(0, 10) };
+    };
+
+    /* shorthand: span(-8, 1) for a single working day */
+    const s = span;
+
+    const seedData = [
+      { facultyId:"F101", type:"CL",  r: s(-46, 3), half:"full",  reason:"Family function out of station; classes handled by Prof. Rao.",        substitute:"F102", status:"approved", appliedOn: iso(-52) },
+      { facultyId:"F101", type:"ML",  r: s(-20, 3), half:"full",  reason:"Down with viral fever; advised rest by the college physician.",        substitute:"F202", status:"approved", appliedOn: iso(-24) },
+      { facultyId:"F101", type:"OD",  r: s(-8, 1),  half:"full",  reason:"Attended the NAAC peer-team meeting at the city university.",       substitute:"F103", status:"approved", appliedOn: iso(-12) },
+      { facultyId:"F101", type:"EL",  r: s(14, 4),  half:"full",  reason:"Self funded research paper presentation at an international conf.",substitute:"F102", status:"pending",  appliedOn: iso(-2)  },
+      { facultyId:"F101", type:"CL",  r: s(30, 1),  half:"first", reason:"Medical appointment in the afternoon, will return after two hours.",substitute:"F202", status:"pending",  appliedOn: iso(-1)  },
+
+      { facultyId:"F102", type:"EL",  r: s(-70, 5), half:"full",  reason:"Annual faculty development programme on cloud architecture.",        substitute:"F101", status:"approved", appliedOn: iso(-78) },
+      { facultyId:"F102", type:"CL",  r: s(-12, 2), half:"full",  reason:"Relocation to a new city owing to a transfer order.",               substitute:"F103", status:"approved", appliedOn: iso(-16) },
+      { facultyId:"F102", type:"LOP", r: s(6, 4),   half:"full",  reason:"Unpaid personal trip; classes will be handled by the HOD.",          substitute:"F201", status:"pending",  appliedOn: iso(-3)  },
+
+      { facultyId:"F103", type:"ML",  r: s(-34, 5), half:"full",  reason:"Post-operative recovery following a minor surgical procedure.",    substitute:"F202", status:"approved", appliedOn: iso(-38) },
+      { facultyId:"F103", type:"OD",  r: s(-5, 2),  half:"full",  reason:"Expert review panel for the UG project evaluation session.",       substitute:"F101", status:"approved", appliedOn: iso(-9)  },
+
+      { facultyId:"F201", type:"CL",  r: s(-26, 2), half:"full",  reason:"Attended a board of studies meeting for the CSE curriculum.",        substitute:"F101", status:"approved", appliedOn: iso(-30) },
+      { facultyId:"F201", type:"EL",  r: s(20, 5),  half:"full",  reason:"Visit to a partner university for the research collaboration MoU.",  substitute:"F203", status:"pending",  appliedOn: iso(-4)  },
+
+      { facultyId:"F202", type:"CL",  r: s(-15, 1), half:"full",  reason:"Personal commitment that could not be rescheduled.",                 substitute:"F101", status:"rejected", appliedOn: iso(-19) },
+      { facultyId:"F203", type:"EL",  r: s(-60, 4), half:"full",  reason:"Sabbatical approved for one semester of research work.",            substitute:"F103", status:"approved", appliedOn: iso(-66) },
+      { facultyId:"F302", type:"OD",  r: s(-3, 1),  half:"full",  reason:"Orientation programme for the newly joined laboratory assistants.", substitute:"F101", status:"pending",  appliedOn: iso(-6)  }
+    ];
+
+    const categories = [["Academic","Research"], ["Medical"], ["Personal"], ["Research"], ["Personal"]];
+    const list = seedData.map(function (row, index) {
+      const from = row.r.from, to = row.r.to;
+      return makeRecord({
+        facultyId : row.facultyId,
+        type      : row.type,
+        from      : from,
+        to        : to,
+        days      : Calc.daysBetween(from, to),
+        workingDays: Calc.workingDays(from, to),
+        half      : row.half,
+        reason    : row.reason,
+        substitute: row.substitute,
+        categories: categories[index % categories.length],
+        contact   : "9876543210",
+        status    : row.status,
+        appliedOn : row.appliedOn,
+        decidedOn : row.status === "pending" ? "" : row.appliedOn,
+        decidedBy : row.status === "pending" ? "" : "Dr. Ramesh Iyer",
+        id        : "FL-SEED" + String(index + 1).padStart(3, "0")
+      });
+    });
+
+    this.save(list);
+    return list;
+  },
+
+  isSeeded() {
+    try { return localStorage.getItem(this.KEY + ".seeded") === "1"; } catch (e) { return false; }
+  },
+  markSeeded() {
+    try { localStorage.setItem(this.KEY + ".seeded", "1"); } catch (e) { /* ignore */ }
+  }
+};
+
+
+/* ======================================================================
+   PART F  —  UI HELPERS  (EXP 7 — building DOM with createElement)
+   ====================================================================== */
+
+/* F.1 create an element with class, text and dataset in one call ---- */
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined && text !== null) node.textContent = text;   // safe: no HTML parsing
+  return node;
+}
+
+/* F.2 clear a container (removeChild in a loop) -------------------- */
+function clear(node) {
+  while (node && node.firstChild) node.removeChild(node.firstChild);
+}
+
+/* F.3 small status / type pill -------------------------------------- */
+function statusPill(status) {
+  return el("span", "flms-badge flms-badge--" + status,
+            status.charAt(0).toUpperCase() + status.slice(1));
+}
+
+function typePill(type) {
+  const t = LEAVE_TYPES[type] || LEAVE_TYPES.CL;
+  return el("span", "flms-badge " + t.badge, t.full);
+}
+
+function avatar(fac, large) {
+  const node = el("span", "flms-avatar" + (large ? " flms-avatar--lg" : ""),
+                  Calc.initials(fac.name));
+  node.style.setProperty("--a", fac.a);
+  node.style.setProperty("--b", fac.b);
+  return node;
+}
+
+function personCell(fac) {
+  const wrap = el("div", "flms-person");
+  wrap.appendChild(avatar(fac));
+  const box = el("div");
+  box.appendChild(el("div", "flms-person__name", fac.name));
+  box.appendChild(el("div", "flms-person__meta", fac.code + " · " + fac.desig));
+  wrap.appendChild(box);
+  return wrap;
+}
+
+/* F.4 toast notification (createElement + setTimeout removal) ------ */
+function toast(title, message, kind) {
+  const wrap = document.getElementById("toastWrap");
+  const node = el("div", "flms-toast" + (kind ? " is-" + kind : ""));
+  node.appendChild(el("strong", null, title));
+  node.appendChild(document.createTextNode(message));
+  wrap.appendChild(node);
+  logEvent("toast", title + " — " + message);
+
+  setTimeout(function () {
+    if (node.parentNode) node.parentNode.removeChild(node);   // removeChild
+  }, 4200);
+}
+
+/* F.5 live event log ------------------------------------------------- */
+function logEvent(type, message) {
+  const log = document.getElementById("eventLog");
+  if (!log) return;
+
+  const row = el("div", "flms-log__row");
+  row.appendChild(el("span", "flms-log__time", new Date().toLocaleTimeString()));
+  row.appendChild(el("span", "flms-log__type ev-" + type, type));
+  row.appendChild(el("span", null, message));
+  log.appendChild(row);
+
+  while (log.children.length > 60) log.removeChild(log.firstChild);
+  log.scrollTop = log.scrollHeight;
+}
+
+/* F.6 modal helpers with a fallback when Bootstrap JS is missing ---- */
+let bsModal = null;
+function getModal() {
+  if (bsModal !== null) return bsModal;
+  bsModal = (typeof window.bootstrap !== "undefined")
+    ? new window.bootstrap.Modal(document.getElementById("leaveModal"))
+    : false;
+  return bsModal;
+}
+function openLeaveModal(record) {
+  const body = document.getElementById("leaveModalBody");
+  clear(body);
+
+  const fac = findFaculty(record.facultyId);
+  const list = el("dl", "flms-dl");
+  const rows = [
+    ["Request ID",   record.id],
+    ["Applicant",    fac ? fac.name + " (" + fac.code + ")" : record.facultyId],
+    ["Designation",  fac ? fac.desig : "—"],
+    ["Department",   fac ? fac.dept : "—"],
+    ["Leave Type",   LEAVE_TYPES[record.type] ? LEAVE_TYPES[record.type].label : record.type],
+    ["Period",       Calc.shortDate(record.from) + "  →  " + Calc.shortDate(record.to)],
+    ["Calendar Days", record.days + " day(s)"],
+    ["Half / Full",  record.half === "full" ? "Full day" : (record.half === "first" ? "First half" : "Second half")],
+    ["Effective",    Calc.effectiveDays(record) + " day(s) deducted"],
+    ["Substitute",   facultyName(record.substitute)],
+    ["Categories",   (record.categories || []).join(", ") || "—"],
+    ["Contact",      record.contact],
+    ["Document",     record.document || "Not attached"],
+    ["Reason",       record.reason],
+    ["Status",       record.status.toUpperCase()],
+    ["Applied On",   Calc.shortDate(record.appliedOn)],
+    ["Decided On",   record.decidedOn ? Calc.shortDate(record.decidedOn) + " by " + record.decidedBy : "Not yet decided"]
+  ];
+  rows.forEach(function (pair) {
+    list.appendChild(el("dt", null, pair[0]));
+    list.appendChild(el("dd", null, String(pair[1])));
+  });
+  body.appendChild(list);
+
+  document.getElementById("leaveModalTitle").textContent =
+    "Leave Request " + record.id;
+
+  const m = getModal();
+  if (m) { m.show(); }
+  else {                                   // plain CSS fallback
+    document.getElementById("leaveModal").style.display = "block";
+    document.getElementById("leaveModal").classList.add("show");
+    document.body.style.overflow = "hidden";
+  }
+}
+
+
+/* ======================================================================
+   PART G  —  RENDERING  (EXP 7 — dynamic content)
+   ====================================================================== */
+const UI = {
+  currentUser() {
+    const s = SessionManager.read();
+    return s ? s : null;
+  },
+
+  canApprove() {
+    const s = this.currentUser();
+    if (!s) return false;
+    return s.role === "Head of Department" || s.role === "Principal";
+  },
+
+  /* ---- G.1 dashboard ------------------------------------------------ */
+  renderDashboard() {
+    const session = this.currentUser();
+    if (!session) return;
+
+    const fac = findFaculty(session.facultyId);
+    const mine = Store.all().filter(r => r.facultyId === session.facultyId);
+    const counts = countBy(mine, "status");
+    const bal = balanceOf(session.facultyId);
+
+    document.getElementById("greetName").textContent = fac ? fac.name : session.username;
+    document.getElementById("greetRole").textContent =
+      "(" + session.role + ")";
+    document.getElementById("greetMeta").textContent =
+      (fac ? fac.dept + " · " + fac.code + " · Joined " + Calc.shortDate(fac.joined) : "");
+
+    document.getElementById("statTotal").textContent = mine.length;
+    document.getElementById("statTotalFoot").textContent =
+      "since " + (mine.length ? Calc.shortDate(mine[mine.length - 1].appliedOn) : "—");
+    document.getElementById("statPending").textContent = counts.pending || 0;
+
+    const approvedDays = Calc.sum(
+      mine.filter(r => r.status === "approved"),
+      r => Calc.effectiveDays(r)
+    );
+    document.getElementById("statApproved").textContent = counts.approved || 0;
+    document.getElementById("statApprovedFoot").textContent = approvedDays + " days sanctioned";
+    document.getElementById("statRejected").textContent = counts.rejected || 0;
+    document.getElementById("statBalance").textContent = bal ? bal.totalLeft : 0;
+    document.getElementById("statBalanceFoot").textContent =
+      bal ? "of " + bal.totalAllocated + " allocated (" + bal.overallPct + "% used)" : "—";
+
+    document.getElementById("balanceYear").textContent =
+      new Date().getFullYear();
+
+    this.renderBalance(bal);
+    this.renderActivity(mine.slice(0, 6));
+  },
+
+  renderBalance(bal) {
+    const host = document.getElementById("balanceList");
+    clear(host);
+    if (!bal) { host.appendChild(el("p", "flms-empty", "No profile.")); return; }
+
+    const rows = [
+      { key: "cl", name: "Casual Leave",  data: bal.cl },
+      { key: "el", name: "Earned Leave",  data: bal.el },
+      { key: "ml", name: "Medical Leave", data: bal.ml }
+    ];
+
+    rows.forEach(function (row) {
+      const block = el("div");
+      block.style.marginBottom = "14px";
+
+      const head = el("div", "flms-between");
+      head.appendChild(el("span", null, row.name));
+      head.appendChild(el("b", "flms-mono", row.data.left + " / " + row.data.allocated + " left"));
+      block.appendChild(head);
+
+      const track = el("div", "flms-progress");
+      const bar = el("div", "flms-progress__bar " +
+        (row.data.pct >= 80 ? "is-danger" : row.data.pct >= 50 ? "is-warn" : "is-safe"));
+      /* width set on the next frame so the CSS transition actually runs */
+      requestAnimationFrame(function () { bar.style.width = Math.min(100, row.data.pct) + "%"; });
+      track.appendChild(bar);
+      block.appendChild(track);
+
+      block.appendChild(el("div", "flms-muted", "used " + row.data.used +
+        " day(s) · " + row.data.pct + "% of quota"));
+      host.appendChild(block);
+    });
+
+    document.getElementById("kvOD").textContent = bal.od.credit + " days";
+    document.getElementById("kvLOP").textContent = bal.lop.taken + " days";
+    document.getElementById("kvConsumed").textContent = bal.totalUsed + " days";
+    document.getElementById("kvPct").textContent = bal.overallPct + "%";
+  },
+
+  renderActivity(records) {
+    const host = document.getElementById("activityList");
+    clear(host);
+
+    if (!records.length) {
+      host.appendChild(el("p", "flms-empty", "No leave activity yet — apply for your first leave!"));
+      return;
+    }
+
+    const list = el("ul");
+    list.style.listStyle = "none";
+    list.style.margin = "0";
+    list.style.padding = "0";
+
+    records.forEach(function (r) {
+      const item = el("li");
+      item.className = "flms-flex";
+      item.style.justifyContent = "space-between";
+      item.style.padding = "9px 0";
+      item.style.borderBottom = "1px dashed #e2e8f0";
+      item.dataset.id = r.id;                     // dataset (EXP 7)
+
+      const left = el("div", "flms-flex");
+      left.appendChild(typePill(r.type));
+      left.appendChild(el("span", null,
+        Calc.shortDate(r.from) + " → " + Calc.shortDate(r.to)));
+      left.appendChild(el("span", "flms-muted flms-mono", "(" + Calc.effectiveDays(r) + " eff. days)"));
+      item.appendChild(left);
+      item.appendChild(statusPill(r.status));
+      list.appendChild(item);
+    });
+
+    host.appendChild(list);
+  },
+
+  /* ---- G.2 my requests table --------------------------------------- */
+  renderRequests() {
+    const session = this.currentUser();
+    if (!session) return;
+
+    const body = document.getElementById("requestTbody");
+    clear(body);
+
+    const term  = document.getElementById("searchBox").value.trim().toLowerCase();
+    const stat  = document.getElementById("filterStatus").value;
+    const type  = document.getElementById("filterType").value;
+
+    const rows = Store.all().filter(function (r) {
+      if (r.facultyId !== session.facultyId) return false;
+      if (stat && r.status !== stat) return false;
+      if (type && r.type !== type) return false;
+      if (term) {
+        const hay = (r.id + " " + r.type + " " + r.reason).toLowerCase();
+        if (hay.indexOf(term) === -1) return false;   // string search
+      }
+      return true;
+    });
+
+    if (!rows.length) {
+      const tr = el("tr");
+      const td = el("td", "flms-empty", "No leave requests match the current filters.");
+      td.colSpan = 9;
+      tr.appendChild(td);
+      body.appendChild(tr);
+      return;
+    }
+
+    /* DocumentFragment batches the inserts into a single reflow (EXP 7) */
+    const frag = document.createDocumentFragment();
+
+    rows.forEach(function (r) {
+      const tr = el("tr");
+      tr.dataset.id = r.id;
+      tr.appendChild(el("td", "flms-mono", r.id));
+      tr.appendChild(el("td", null, "")).appendChild(typePill(r.type));
+
+      const period = el("td", "flms-nowrap");
+      period.appendChild(document.createTextNode(
+        Calc.shortDate(r.from) + " → " + Calc.shortDate(r.to)));
+      tr.appendChild(period);
+
+      tr.appendChild(el("td", "flms-mono", String(r.days)));
+      tr.appendChild(el("td", "flms-mono", String(Calc.effectiveDays(r))));
+      tr.appendChild(el("td", null, facultyName(r.substitute)));
+      tr.appendChild(el("td", "flms-nowrap", Calc.shortDate(r.appliedOn)));
+      tr.appendChild(el("td", null, "")).appendChild(statusPill(r.status));
+
+      const actions = el("td");
+      const group = el("div", "flms-flex");
+      group.style.gap = "5px";
+
+      const view = el("button", "flms-btn flms-btn--sm flms-btn--cyan", "View");
+      view.type = "button";
+      view.dataset.act = "view";
+      view.dataset.id = r.id;
+      group.appendChild(view);
+
+      if (r.status === "pending" && this_owns(r, session)) {
+        const del = el("button", "flms-btn flms-btn--sm flms-btn--red", "Delete");
+        del.type = "button";
+        del.dataset.act = "delete";
+        del.dataset.id = r.id;
+        group.appendChild(del);
+      }
+      actions.appendChild(group);
+      tr.appendChild(actions);
+
+      frag.appendChild(tr);
+    });
+
+    body.appendChild(frag);
+
+    /* helper kept outside the loop for clarity */
+    function this_owns(r, s) { return r.facultyId === s.facultyId; }
+  },
+
+  /* ---- G.3 approval queue ------------------------------------------ */
+  renderApprovals() {
+    const section = document.getElementById("viewApprovals");
+    if (!this.canApprove()) {
+      section.classList.remove("is-active");
+      document.querySelectorAll('[data-view="approvals"]').forEach(function (b) {
+        b.classList.add("flms-hidden");
+      });
+      return;
+    }
+    document.querySelectorAll('[data-view="approvals"]').forEach(function (b) {
+      b.classList.remove("flms-hidden");
+    });
+
+    const session = this.currentUser();
+    const body = document.getElementById("approvalTbody");
+    clear(body);
+
+    const pending = Store.all().filter(function (r) { return r.status === "pending"; });
+
+    document.getElementById("queueCount").textContent = pending.length + " pending";
+    document.getElementById("noQueue").style.display = pending.length ? "none" : "block";
+
+    const info = document.getElementById("approverInfo");
+    info.classList.add("is-shown");
+    info.textContent = "Logged in as " + session.role +
+      ". Approving a request immediately deducts the effective days from the applicant's " +
+      "annual quota. Loss-of-Pay requests are auto-flagged for the Principal.";
+
+    const frag = document.createDocumentFragment();
+
+    pending.forEach(function (r) {
+      const fac = findFaculty(r.facultyId);
+      const bal = balanceOf(r.facultyId);
+      const key = Calc.typeKey(r.type);
+      const left = (r.type === "LOP" || r.type === "OD") ? "n/a" : (bal ? bal[key].left : 0);
+      const eff = Calc.effectiveDays(r);
+
+      const tr = el("tr");
+      tr.appendChild(el("td", "flms-mono", r.id));
+      tr.appendChild(el("td", null, "")).appendChild(fac ? personCell(fac) : document.createTextNode("—"));
+      tr.appendChild(el("td", null, "")).appendChild(typePill(r.type));
+      tr.appendChild(el("td", "flms-nowrap", Calc.shortDate(r.from) + " → " + Calc.shortDate(r.to)));
+      tr.appendChild(el("td", "flms-mono", eff + ""));
+
+      const leftCell = el("td", "flms-mono");
+      if (left === "n/a") leftCell.textContent = "n/a";
+      else {
+        leftCell.textContent = String(left);
+        if (left < eff) { leftCell.style.color = "#dc2626"; leftCell.style.fontWeight = "700"; }
+      }
+      tr.appendChild(leftCell);
+
+      const reason = el("td", null, r.reason);
+      reason.style.maxWidth = "240px";
+      tr.appendChild(reason);
+
+      const actions = el("td");
+      const group = el("div", "flms-flex");
+      group.style.gap = "5px";
+
+      const ok = el("button", "flms-btn flms-btn--sm flms-btn--green", "Approve");
+      ok.type = "button";
+      ok.dataset.act = "approve";
+      ok.dataset.id = r.id;
+      group.appendChild(ok);
+
+      const no = el("button", "flms-btn flms-btn--sm flms-btn--red", "Reject");
+      no.type = "button";
+      no.dataset.act = "reject";
+      no.dataset.id = r.id;
+      group.appendChild(no);
+
+      const view = el("button", "flms-btn flms-btn--sm flms-btn--ghost", "View");
+      view.type = "button";
+      view.dataset.act = "view";
+      view.dataset.id = r.id;
+      group.appendChild(view);
+
+      actions.appendChild(group);
+      tr.appendChild(actions);
+      frag.appendChild(tr);
+    });
+
+    body.appendChild(frag);
+  },
+
+  /* ---- G.4 faculty directory --------------------------------------- */
+  renderFaculty() {
+    const body = document.getElementById("facultyTbody");
+    clear(body);
+    document.getElementById("facultyCount").textContent = FACULTY.length + " members";
+
+    const frag = document.createDocumentFragment();
+
+    FACULTY.forEach(function (f) {
+      const bal = balanceOf(f.id);
+      const tr = el("tr");
+
+      tr.appendChild(el("td", null, "")).appendChild(personCell(f));
+      tr.appendChild(el("td", "flms-mono", f.code));
+      tr.appendChild(el("td", null, f.desig));
+
+      const contact = el("td");
+      const mail = el("a", null, f.email);
+      mail.href = "mailto:" + f.email;
+      contact.appendChild(mail);
+      contact.appendChild(el("br"));
+      const tel = el("a", null, f.phone);
+      tel.href = "tel:" + f.phone.replace(/\s/g, "");
+      contact.appendChild(tel);
+      tr.appendChild(contact);
+
+      tr.appendChild(el("td", "flms-mono", bal ? bal.cl.left + " d" : "0 d"));
+
+      const actions = el("td");
+      const group = el("div", "flms-flex");
+      group.style.gap = "5px";
+
+      const email = el("button", "flms-btn flms-btn--sm flms-btn--ghost", "Email");
+      email.type = "button";
+      email.dataset.act = "email";
+      email.dataset.id = f.id;
+      group.appendChild(email);
+
+      const open = el("button", "flms-btn flms-btn--sm flms-btn--amber", "Apply for them");
+      open.type = "button";
+      open.dataset.act = "applyfor";
+      open.dataset.id = f.id;
+      group.appendChild(open);
+
+      actions.appendChild(group);
+      tr.appendChild(actions);
+      frag.appendChild(tr);
+    });
+
+    body.appendChild(frag);
+
+    /* department list built from the faculty array using a <ul> */
+    const depts = {};
+    FACULTY.forEach(function (f) { depts[f.dept] = (depts[f.dept] || 0) + 1; });
+    const list = document.getElementById("deptList");
+    clear(list);
+    Object.keys(depts).forEach(function (name) {
+      const li = el("li");
+      li.appendChild(document.createTextNode(name + " — " + depts[name] + " member(s)"));
+      list.appendChild(li);
+    });
+  },
+
+  /* ---- G.5 reports -------------------------------------------------- */
+  renderReports() {
+    const all = Store.all();
+    const approved = all.filter(r => r.status === "approved");
+    const pending  = all.filter(r => r.status === "pending");
+    const rejected = all.filter(r => r.status === "rejected");
+
+    const totalDays = Calc.sum(approved, r => Calc.effectiveDays(r));
+    const weekend   = Calc.sum(approved, r => Calc.weekendDays(r.from, r.to));
+    const longest   = Calc.longest(approved);
+    const avg       = Calc.average(totalDays, approved.length);
+    const maxDay    = Math.max.apply(null, [0].concat(approved.map(r => Calc.billable(r))));
+    const rate      = Calc.percentage(approved.length, all.length);
+
+    /* summary cards */
+    const summary = document.getElementById("reportSummary");
+    clear(summary);
+    const cards = [
+      { label: "Applications", value: all.length,        foot: all.length + " total submissions", mod: "" },
+      { label: "Approval Rate", value: rate + "%",       foot: approved.length + " approved / " + rejected.length + " rejected", mod: "flms-stat--green" },
+      { label: "Total Days",   value: totalDays,         foot: "net of half-day & OD factors", mod: "flms-stat--cyan" },
+      { label: "Average",      value: avg,               foot: "days per approved request", mod: "flms-stat--amber" },
+      { label: "Longest",      value: longest,           foot: "max " + maxDay + " days in one request", mod: "flms-stat--red" },
+      { label: "Weekend Days", value: weekend,           foot: "auto-skipped Sat/Sun", mod: "flms-stat--amber" }
+    ];
+    cards.forEach(function (c) {
+      const col = el("div", "col-12 col-sm-6 col-lg-4");
+      const card = el("div", "flms-stat " + c.mod);
+      card.appendChild(el("div", "flms-stat__label", c.label));
+      card.appendChild(el("div", "flms-stat__value", String(c.value)));
+      card.appendChild(el("div", "flms-stat__foot", c.foot));
+      col.appendChild(card);
+      summary.appendChild(col);
+    });
+
+    /* bar chart per leave type */
+    const bars = document.getElementById("reportBars");
+    clear(bars);
+    const perType = {};
+    approved.forEach(function (r) {
+      perType[r.type] = Calc.sum([perType[r.type] || 0, Calc.effectiveDays(r)], v => v);
+    });
+    const maxType = Math.max.apply(null, [1].concat(Object.keys(perType).map(t => perType[t])));
+
+    if (!Object.keys(perType).length) {
+      bars.appendChild(el("p", "flms-empty", "No approved leaves yet."));
+    } else {
+      Object.keys(LEAVE_TYPES).forEach(function (code) {
+        const value = perType[code] || 0;
+        const row = el("div", "flms-bar-row");
+        row.appendChild(el("div", "flms-bar-row__name", LEAVE_TYPES[code].label));
+        const track = el("div", "flms-bar-row__track");
+        const fill = el("div", "flms-bar-row__fill");
+        fill.style.backgroundImage =
+          "linear-gradient(90deg, " + LEAVE_TYPES[code].colour + ", " + LEAVE_TYPES[code].colour + "99)";
+        requestAnimationFrame(function () {
+          fill.style.width = Calc.percentage(value, maxType) + "%";
+        });
+        track.appendChild(fill);
+        row.appendChild(track);
+        row.appendChild(el("div", "flms-bar-row__val", value + " d"));
+        bars.appendChild(row);
+      });
+    }
+
+    /* arithmetic breakdown table */
+    const math = document.getElementById("reportMath");
+    clear(math);
+    const maths = [
+      ["Total approved requests", approved.length],
+      ["Pending in queue", pending.length],
+      ["Rejected requests", rejected.length],
+      ["Sum of calendar days", Calc.sum(approved, r => r.days)],
+      ["Sum of effective days", totalDays],
+      ["Difference (full &minus; effective)", Calc.sum(approved, r => r.days) - totalDays],
+      ["Weekend days excluded", weekend],
+      ["Average days / request", avg],
+      ["Longest single request", longest],
+      ["Shortest single request", approved.length ? Math.min.apply(null, approved.map(r => r.days)) : 0],
+      ["Approval rate (%)", rate],
+      ["Approved ÷ all × 100", approved.length + " ÷ " + all.length + " × 100 = " + rate + "%"],
+      ["LOP days taken", Calc.sum(approved.filter(r => r.type === "LOP"), r => Calc.effectiveDays(r))],
+      ["On-duty credits", Calc.sum(approved.filter(r => r.type === "OD"), r => Calc.effectiveDays(r))]
+    ];
+    maths.forEach(function (pair) {
+      const tr = el("tr");
+      tr.appendChild(el("td", null, pair[0]));
+      tr.appendChild(el("td", "flms-mono flms-right", String(pair[1])));
+      math.appendChild(tr);
+    });
+
+    /* faculty-wise table */
+    const body = document.getElementById("reportTbody");
+    clear(body);
+    const frag = document.createDocumentFragment();
+
+    FACULTY.forEach(function (f) {
+      const mine = all.filter(r => r.facultyId === f.id);
+      if (!mine.length) return;
+      const c = countBy(mine, "status");
+      const days = Calc.sum(mine.filter(r => r.status === "approved"), r => Calc.effectiveDays(r));
+      const bal = balanceOf(f.id);
+      const alloc = bal ? bal.totalAllocated : 1;
+
+      const tr = el("tr");
+      tr.appendChild(el("td", null, "")).appendChild(personCell(f));
+      tr.appendChild(el("td", "flms-mono", String(mine.length)));
+      tr.appendChild(el("td", "flms-mono", String(c.approved || 0)));
+      tr.appendChild(el("td", "flms-mono", String(c.pending || 0)));
+      tr.appendChild(el("td", "flms-mono", String(c.rejected || 0)));
+      tr.appendChild(el("td", "flms-mono", String(days)));
+
+      const avgCell = el("td", "flms-mono",
+        Calc.average(days, c.approved || 0).toFixed(2));
+      tr.appendChild(avgCell);
+
+      const util = el("td", "flms-mono");
+      const pct = Calc.percentage(days, alloc);
+      util.textContent = pct + "%";
+      if (pct >= 60) util.style.color = "#d97706";
+      tr.appendChild(util);
+
+      frag.appendChild(tr);
+    });
+
+    body.appendChild(frag);
+  },
+
+  /* ---- G.6 render everything --------------------------------------- */
+  renderAll() {
+    this.renderDashboard();
+    this.renderRequests();
+    this.renderApprovals();
+    this.renderFaculty();
+    this.renderReports();
+  }
+};
+
+
+/* ======================================================================
+   PART H  —  VALIDATION  (EXP 4 + EXP 8)
+   ====================================================================== */
+function showError(id, message) {
+  const node = document.getElementById(id);
+  if (!node) return;
+  node.classList.add("is-shown");
+  if (message) node.textContent = message;
+}
+function clearErrors() {
+  document.querySelectorAll(".flms-error").forEach(function (n) { n.classList.remove("is-shown"); });
+  document.getElementById("applyOk").classList.remove("is-shown");
+}
+
+/* Custom business rules, on top of the native HTML5 rules. */
+function validateLeaveForm() {
+  clearErrors();
+  const errors = [];
+
+  const type = document.getElementById("fType").value;
+  const from = document.getElementById("fFrom").value;
+  const to   = document.getElementById("fTo").value;
+  const half = document.querySelector('input[name="half"]:checked').value;
+  const reason = document.getElementById("fReason").value.trim();
+  const sub  = document.getElementById("fSubstitute").value;
+  const contact = document.getElementById("fContact").value.trim();
+  const cats = document.querySelectorAll('input[name="category"]:checked');
+  const agree = document.getElementById("fAgree").checked;
+  const session = UI.currentUser();
+
+  if (!type) { errors.push("type"); showError("errType"); }
+  if (!from) { errors.push("from"); showError("errFrom"); }
+
+  if (from && to && Calc.toUTC(to) < Calc.toUTC(from)) {
+    errors.push("to"); showError("errTo", "To date must be on or after the from date.");
+  }
+
+  const days = from && to ? Calc.daysBetween(from, to) : 0;
+  const working = from && to ? Calc.workingDays(from, to) : 0;
+
+  if (from && to && days > 30) {
+    errors.push("days");
+    showError("errDays", "A single application cannot exceed 30 days (requested " + days + ").");
+  }
+
+  if (working === 0 && from && to) {
+    errors.push("days");
+    showError("errTo", "The selected period contains only Sundays and Saturdays.");
+  }
+
+  if (half !== "full" && days > 1) {
+    errors.push("half");
+    showError("errDays", "A half day can only be applied for a single day.");
+  }
+
+  if (reason.length < 20) { errors.push("reason"); showError("errReason"); }
+  if (type === "ML" && reason.length < 25) {
+    showError("errReason", "Medical leave requires a detailed reason (minimum 25 characters).");
+  }
+
+  if (!sub) { errors.push("sub"); showError("errSubstitute"); }
+  else if (session && sub === session.facultyId) {
+    errors.push("sub");
+    showError("errSubstitute", "You cannot be your own substitute faculty.");
+  } else {
+    const subFac = findFaculty(sub);
+    if (!subFac) showError("errSubstitute", "Unknown substitute selected.");
+  }
+
+  if (!/^[0-9]{10}$/.test(contact)) { errors.push("contact"); showError("errContact"); }
+
+  if (cats.length === 0) { errors.push("cat"); showError("errCategory"); }
+  if (!agree) { errors.push("agree"); showError("errAgree"); }
+
+  /* balance rule — only for leave types that actually consume quota.
+     Charged against WORKING days (Sat/Sun are auto-skipped), then halved
+     if the applicant marked it as a half day. */
+  if (type && working > 0 && session && ["CL", "EL", "ML"].indexOf(type) !== -1) {
+    const bal = balanceOf(session.facultyId);
+    const need = Calc.effectiveDays({ type: type, days: working, half: half });
+    const key = Calc.typeKey(type);
+    if (bal && bal[key].left < need) {
+      errors.push("balance");
+      showError("errDays",
+        "Insufficient " + LEAVE_TYPES[type].full + " balance. Requested " + need +
+        " working day(s) but only " + bal[key].left + " left.");
+    }
+  }
+
+  return { ok: errors.length === 0, errors: errors, days: days, working: working };
+}
+
+
+/* ======================================================================
+   PART I  —  EVENTS  (EXP 8)
+   ====================================================================== */
+function switchView(name) {
+  const target = document.getElementById("view" + name.charAt(0).toUpperCase() + name.slice(1));
+  if (!target) return;
+
+  document.querySelectorAll(".flms-section").forEach(function (s) {
+    s.classList.remove("is-active");
+  });
+  target.classList.add("is-active");
+
+  document.querySelectorAll("#navLinks [data-view]").forEach(function (b) {
+    b.classList.toggle("is-active", b.dataset.view === name);
+  });
+
+  if (name === "requests")  UI.renderRequests();
+  if (name === "approvals") UI.renderApprovals();
+  if (name === "reports")   UI.renderReports();
+  if (name === "dashboard") UI.renderDashboard();
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  logEvent("click", "Navigated to #" + name);
+}
+
+function populateSubstitutes() {
+  const session = UI.currentUser();
+  const select = document.getElementById("fSubstitute");
+  const keep = select.value;
+  clear(select);
+  select.appendChild(new Option("-- Select substitute --", ""));
+  FACULTY.forEach(function (f) {
+    if (session && f.id === session.facultyId) return;     // cannot substitute yourself
+    select.appendChild(new Option(f.name + " (" + f.code + ")", f.id));
+  });
+  if (keep) select.value = keep;
+}
+
+/* Live arithmetic preview ------------------------------------------- */
+function updatePreview() {
+  const host = document.getElementById("previewBox");
+  const from = document.getElementById("fFrom").value;
+  const to   = document.getElementById("fTo").value;
+  const type = document.getElementById("fType").value;
+  const half = document.querySelector('input[name="half"]:checked').value;
+  const daysInput = document.getElementById("fDays");
+
+  clear(host);
+
+  if (!from || !to) {
+    daysInput.value = 0;
+    host.appendChild(el("p", "flms-empty", "Choose dates and a leave type to see the calculation."));
+    return;
+  }
+
+  if (Calc.toUTC(to) < Calc.toUTC(from)) {
+    daysInput.value = 0;
+    host.appendChild(el("p", "flms-alert flms-alert--error is-shown",
+      "The to-date cannot be earlier than the from-date."));
+    return;
+  }
+
+  const calendar = Calc.daysBetween(from, to);
+  const working  = Calc.workingDays(from, to);
+  const weekend  = Calc.weekendDays(from, to);
+  const factor   = Calc.typeFactor(type) || 0;
+  const hf       = Calc.halfFactor(half);
+  const effective = parseFloat((working * factor * hf).toFixed(2));
+
+  daysInput.value = calendar;
+
+  const lines = [
+    ["Calendar days", "(to − from) + 1", calendar],
+    ["Working days", "Mon–Fri count", working],
+    ["Weekend days", "calendar − working", weekend],
+    ["Type factor", type ? LEAVE_TYPES[type].full + " × " + factor : "—", factor],
+    ["Half-day factor", hf + "×", hf],
+    ["Effective deduction", "working × type × half", effective]
+  ];
+
+  const table = el("div", "flms-kv");
+  lines.forEach(function (row) {
+    const line = el("div", "flms-kv");
+    const left = el("span");
+    left.appendChild(document.createTextNode(row[0]));
+    left.appendChild(el("span", "flms-hint", "  " + row[1]));
+    line.appendChild(left);
+    line.appendChild(el("b", "flms-mono", String(row[2])));
+    table.appendChild(line);
+  });
+  host.appendChild(table);
+
+  if (type === "OD") {
+    host.appendChild(el("p", "flms-alert flms-alert--ok is-shown",
+      "On Duty leave credits " + effective + " day(s) back to your quota instead of deducting it."));
+  }
+  if (type === "LOP") {
+    host.appendChild(el("p", "flms-alert flms-alert--warn is-shown",
+      "Loss of Pay does not consume leave balance but is subject to Principal's approval."));
+  }
+  if (working === 0) {
+    host.appendChild(el("p", "flms-alert flms-alert--warn is-shown",
+      "The selected period contains only weekends — no working day will be credited."));
+  }
+}
+
+
+/* ---- I.1 login ------------------------------------------------------ */
+document.getElementById("loginForm").addEventListener("submit", function (event) {
+  event.preventDefault();                      // EXP 8 : stop the page reload
+
+  const form = event.currentTarget;
+  const msg = document.getElementById("loginMsg");
+
+  if (!form.checkValidity()) {                 // EXP 4 : native validation
+    form.reportValidity();
+    return;
+  }
+
+  const username = document.getElementById("loginUser").value.trim().toLowerCase();
+  const password = document.getElementById("loginPass").value;
+  const remember = document.getElementById("rememberMe").checked;
+
+  const user = USERS[username];                // object lookup
+  const type = typeof USERS[username];         // EXP 5 : typeof
+
+  if (!user) {
+    msg.textContent = "Invalid username. Try faculty, hod or principal.";
+    msg.classList.add("is-shown");
+    return;
+  }
+  if (user.password !== password) {
+    msg.textContent = "Password mismatch for user '" + username + "' (type: " + type + ").";
+    msg.classList.add("is-shown");
+    return;
+  }
+
+  /* EXP 9 : create the session and issue the cookie */
+  const session = SessionManager.create(
+    { username: username, facultyId: user.facultyId, role: user.role },
+    remember
+  );
+
+  msg.classList.remove("is-shown");
+  logEvent("session", "Authenticated as " + username + " (" + user.role + ")");
+  enterApplication(session);
+});
+
+/* demo-account chips */
+document.querySelectorAll(".flms-chip").forEach(function (chip) {
+  chip.addEventListener("click", function (e) {
+    e.stopPropagation();
+    document.getElementById("loginUser").value = chip.dataset.user;
+    document.getElementById("loginPass").value = chip.dataset.pass;
+    logEvent("click", "Auto-filled demo credentials for " + chip.dataset.user);
+  });
+});
+
+
+/* ---- I.2 logout ----------------------------------------------------- */
+
+/* Shared by the Logout button AND the 5-minute idle auto-logout, so both
+   paths tear the session down identically. `ask` is false for the timeout,
+   where there is nobody left to ask. */
+function logout(ask) {
+  const session = SessionManager.read();
+  if (ask !== false && session && !confirm("Log out of FLMS? Your session will be invalidated.")) {
+    return false;
+  }
+
+  SessionManager.destroy();                    // session.invalidate()
+  document.getElementById("appShell").classList.add("flms-hidden");
+  document.getElementById("loginScreen").classList.remove("flms-hidden");
+  document.getElementById("loginForm").reset();
+  document.getElementById("loginUser").focus();
+  logEvent("session", "Session invalidated for " + (session ? session.username : "?"));
+  return true;
+}
+
+document.getElementById("logoutBtn").addEventListener("click", function () {
+  logout(true);
+});
+
+
+/* ---- I.3 navigation (event delegation on the whole document) ------- */
+document.addEventListener("click", function (event) {
+  const trigger = event.target.closest("[data-view]");
+  if (!trigger) return;
+  event.preventDefault();
+  switchView(trigger.dataset.view);
+});
+
+
+/* ---- I.4 leave application form ------------------------------------ */
+const applyForm = document.getElementById("applyForm");
+
+applyForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+  logEvent("submit", "Leave form submitted — validating…");
+
+  const result = validateLeaveForm();
+
+  /* native HTML5 validity check on top of the business rules */
+  if (!applyForm.checkValidity()) {
+    applyForm.reportValidity();
+    logEvent("error", "Native HTML5 validation blocked the submission");
+    return;
+  }
+
+  if (!result.ok) {
+    const okBox = document.getElementById("applyOk");
+    okBox.className = "flms-alert flms-alert--error is-shown";
+    okBox.textContent = "Please correct " + result.errors.length +
+      " highlighted field(s) before submitting.";
+    logEvent("error", "Validation failed for: " + result.errors.join(", "));
+    toast("Validation failed", result.errors.length + " field(s) need attention.", "error");
+    return;
+  }
+
+  const session = UI.currentUser();
+  const cats = Array.prototype.map.call(
+    document.querySelectorAll('input[name="category"]:checked'),
+    function (c) { return c.value; }
+  );
+  const fileInput = document.getElementById("fDoc");
+  const half = document.querySelector('input[name="half"]:checked').value;
+
+  const record = makeRecord({
+    facultyId : session.facultyId,
+    type      : document.getElementById("fType").value,
+    from      : document.getElementById("fFrom").value,
+    to        : document.getElementById("fTo").value,
+    days      : result.days,
+    workingDays: result.working,
+    half      : half,
+    reason    : document.getElementById("fReason").value.trim(),
+    substitute: document.getElementById("fSubstitute").value,
+    categories: cats,
+    contact   : document.getElementById("fContact").value.trim(),
+    document  : fileInput.files && fileInput.files[0] ? fileInput.files[0].name : "",
+    notify    : document.getElementById("fNotify").value
+  });
+
+  Store.add(record);
+
+  const okBox = document.getElementById("applyOk");
+  okBox.className = "flms-alert flms-alert--ok is-shown";
+  okBox.textContent = "Application " + record.id + " submitted successfully with " +
+    result.days + " day(s) (" + Calc.effectiveDays(record) + " effective).";
+
+  logEvent("submit", "Leave " + record.id + " created for " + result.days + " day(s)");
+  toast("Leave applied", "Request " + record.id + " is now pending approval.", "ok");
+
+  if (record.notify === "yes") {
+    logEvent("submit", "Email notification queued to " +
+      (findFaculty(session.facultyId) || {}).email);
+  }
+
+  applyForm.reset();
+  clearErrors();
+  populateSubstitutes();
+  updatePreview();
+  UI.renderAll();
+  switchView("requests");
+});
+
+applyForm.addEventListener("reset", function () {
+  setTimeout(function () {
+    clearErrors();
+    populateSubstitutes();
+    updatePreview();
+    logEvent("click", "Leave application form was reset");
+  }, 0);
+});
+
+/* change + input events keep the preview live (EXP 8) */
+["fFrom", "fTo", "fType", "fNotify"].forEach(function (id) {
+  const node = document.getElementById(id);
+  const recalc = function () { updatePreview(); };
+  node.addEventListener("change", function () {
+    logEvent("change", id + " changed → recalculating");
+    recalc();
+  });
+  node.addEventListener("input", recalc);          // fires while the date picker is open
+});
+
+document.querySelectorAll('input[name="half"]').forEach(function (radio) {
+  radio.addEventListener("change", function () {
+    logEvent("change", "Duration set to " + radio.value);
+    updatePreview();
+  });
+});
+
+/* reason counter */
+const reasonBox = document.getElementById("fReason");
+reasonBox.addEventListener("input", function () {
+  const len = reasonBox.value.length;                 // EXP 5 : string .length
+  document.getElementById("reasonCount").textContent = len;
+  if (len >= 20) document.getElementById("errReason").classList.remove("is-shown");
+});
+reasonBox.addEventListener("focus", function () {
+  logEvent("focus", "Reason textarea focused");
+});
+reasonBox.addEventListener("blur", function () {
+  logEvent("focus", "Reason textarea blurred (" + reasonBox.value.length + " chars)");
+});
+
+/* focus / blur events on the login form */
+document.getElementById("loginUser").addEventListener("focus", function () {
+  this.style.borderColor = "#6366f1";
+});
+document.getElementById("loginUser").addEventListener("blur", function () {
+  this.style.borderColor = "";
+});
+
+
+/* ---- I.5 event delegation for the request tables -------------------- */
+document.getElementById("requestTbody").addEventListener("click", function (event) {
+  const button = event.target.closest("button[data-act]");
+  if (!button) return;                                   // click did not hit a button
+  event.stopPropagation();
+
+  const id = button.dataset.id;
+  const record = Store.all().find(function (r) { return r.id === id; });
+  if (!record) return;
+
+  if (button.dataset.act === "view") {
+    openLeaveModal(record);
+    logEvent("click", "Opened details of " + id);
+  }
+
+  if (button.dataset.act === "delete") {
+    if (!confirm("Delete request " + id + "? This cannot be undone.")) {
+      logEvent("error", "Delete cancelled for " + id);
+      return;
+    }
+    Store.remove(id);
+    toast("Deleted", "Request " + id + " was removed.", "warn");
+    logEvent("click", "Deleted request " + id);
+    UI.renderAll();
+  }
+});
+
+document.getElementById("approvalTbody").addEventListener("click", function (event) {
+  const button = event.target.closest("button[data-act]");
+  if (!button) return;
+  event.stopPropagation();
+
+  const id = button.dataset.id;
+  const record = Store.all().find(function (r) { return r.id === id; });
+  if (!record) return;
+  const session = UI.currentUser();
+
+  if (button.dataset.act === "view") {
+    openLeaveModal(record);
+    return;
+  }
+
+  if (button.dataset.act === "approve" || button.dataset.act === "reject") {
+    const approve = button.dataset.act === "approve";
+    const verb = approve ? "APPROVE" : "REJECT";
+
+    if (!confirm(verb + " request " + id + " for " + facultyName(record.facultyId) + "?")) {
+      logEvent("error", verb + " cancelled for " + id);
+      return;
+    }
+
+    /* business rule: never let the balance go negative */
+    if (approve && ["CL", "EL", "ML"].indexOf(record.type) !== -1) {
+      const bal = balanceOf(record.facultyId);
+      const key = Calc.typeKey(record.type);
+      const need = Calc.effectiveDays(record);
+      if (bal && bal[key].left < need) {
+        toast("Cannot approve", "Insufficient " + LEAVE_TYPES[record.type].full +
+              " balance for " + facultyName(record.facultyId) + ".", "error");
+        logEvent("error", "Approval blocked for " + id + " — insufficient balance");
+        return;
+      }
+    }
+
+    /* another rule: LOP needs the Principal */
+    if (approve && record.type === "LOP" && session.role !== "Principal") {
+      toast("Needs escalation", "Loss-of-Pay leave can only be approved by the Principal.", "warn");
+      logEvent("error", "LOP approval blocked for " + id + " — requires Principal");
+      return;
+    }
+
+    Store.setStatus(id, approve ? "approved" : "rejected", facultyName(session.facultyId));
+    toast(approve ? "Approved" : "Rejected",
+          "Request " + id + " has been " + (approve ? "approved" : "rejected") + ".",
+          approve ? "ok" : "error");
+    logEvent("click", verb + " request " + id);
+    UI.renderAll();
+  }
+});
+
+
+/* ---- I.6 faculty directory actions --------------------------------- */
+document.getElementById("facultyTbody").addEventListener("click", function (event) {
+  const button = event.target.closest("button[data-act]");
+  if (!button) return;
+  const fac = findFaculty(button.dataset.id);
+  if (!fac) return;
+
+  if (button.dataset.act === "email") {
+    window.location.href = "mailto:" + fac.email;
+    logEvent("click", "Composing email to " + fac.email);
+  }
+  if (button.dataset.act === "applyfor") {
+    const substitute = document.getElementById("fSubstitute");
+    if (substitute) substitute.value = fac.id;      // insertBefore style value set
+    switchView("apply");
+    updatePreview();
+    logEvent("click", "Pre-selected " + fac.name + " as substitute");
+  }
+});
+
+
+/* ---- I.7 filters --------------------------------------------------- */
+["searchBox", "filterStatus", "filterType"].forEach(function (id) {
+  const node = document.getElementById(id);
+  node.addEventListener("input", function () { UI.renderRequests(); });
+  node.addEventListener("change", function () {
+    logEvent("change", id + " filter applied");
+    UI.renderRequests();
+  });
+});
+document.getElementById("refreshBtn").addEventListener("click", function () {
+  UI.renderAll();
+  toast("Refreshed", "All views have been re-rendered from the store.", "ok");
+  logEvent("click", "Manual refresh of every view");
+});
+
+
+/* ---- I.8 event playground (mouseover / mouseout / click / dblclick) - */
+const playground = document.getElementById("playground");
+playground.addEventListener("mouseover", function () {
+  this.classList.add("is-hot");
+  this.textContent = "mouseover fired!";
+  logEvent("mouse", "mouseover on #playground");
+});
+playground.addEventListener("mouseout", function () {
+  this.classList.remove("is-hot");
+  this.textContent = "Hover, click or double-click me";
+  logEvent("mouse", "mouseout on #playground");
+});
+playground.addEventListener("click", function (e) {
+  this.textContent = "click fired at (" + e.clientX + ", " + e.clientY + ")";
+  logEvent("click", "click on #playground at (" + e.clientX + "," + e.clientY + ")");
+});
+playground.addEventListener("dblclick", function (e) {
+  e.stopPropagation();
+  this.textContent = "dblclick fired!";
+  logEvent("click", "dblclick on #playground");
+});
+
+
+/* ---- I.9 keyboard events ------------------------------------------- */
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") {
+    logEvent("key", "Escape key pressed (keyboard event)");
+  }
+  if (e.key === "Enter" && e.target.id === "searchBox") {
+    e.preventDefault();
+    UI.renderRequests();
+    logEvent("key", "Enter in search box — table refreshed");
+  }
+});
+
+/* any user interaction resets the idle timer (EXP 9) */
+["click", "keydown", "mousemove"].forEach(function (evt) {
+  document.addEventListener(evt, function () { SessionManager.touch(); }, { passive: true });
+});
+
+
+/* ---- I.10 demo data reset ------------------------------------------ */
+document.getElementById("resetDataBtn").addEventListener("click", function () {
+  if (!confirm("Reset all leave records back to the demo data set?")) return;
+  Store.seed();
+  Store.markSeeded();
+  UI.renderAll();
+  toast("Reset", "Demo data restored.", "warn");
+  logEvent("click", "Demo data re-seeded");
+});
+
+
+/* ======================================================================
+   PART J  —  BOOTSTRAP
+   ====================================================================== */
+function enterApplication(session) {
+  document.getElementById("loginScreen").classList.add("flms-hidden");
+  document.getElementById("appShell").classList.remove("flms-hidden");
+
+  document.getElementById("sessionIdChip").textContent = session.id.slice(0, 12) + "…";
+  document.getElementById("footerYear").textContent = new Date().getFullYear();
+
+  /* Exp 9: the visit counter is a session attribute, incremented per page */
+  const visits = (session.visits || 0) + 1;
+  SessionManager.update({ visits: visits });
+  logEvent("session", "Visit #" + visits + " in this session (cookie: " +
+    (SessionManager.getCookie(SESSION.COOKIE_NAME) || "none") + ")");
+
+  populateSubstitutes();
+  updatePreview();
+  UI.renderAll();
+  switchView("dashboard");
+
+  /* start the idle / auto-logout timer */
+  SessionManager.startTimer(function (remaining) {
+    const total = Math.ceil(remaining / 1000);
+    const mm = String(Math.floor(total / 60)).padStart(2, "0");
+    const ss = String(total % 60).padStart(2, "0");
+    document.getElementById("sessionTimer").textContent = mm + ":" + ss;
+  }, function () {
+    /* idle timeout — same teardown as the Logout button, minus the confirm() */
+    logout(false);
+    toast("Session expired", "You were logged out after 5 minutes of inactivity.", "warn");
+    logEvent("session", "Session timed out and was invalidated");
+  });
+}
+
+/* ---------------------------------------------------------------------
+   Initialisation — session guard on page load (EXP 9)
+   --------------------------------------------------------------------- */
+(function init() {
+  document.getElementById("footerYear").textContent = new Date().getFullYear();
+
+  /* seed the demo dataset the very first time */
+  if (!Store.all().length || !Store.isSeeded()) {
+    Store.seed();
+    Store.markSeeded();
+  }
+
+  /* session guard: is there a live session? */
+  const session = SessionManager.read();
+  const cookieSid = SessionManager.restoreFromCookie();
+
+  if (session && cookieSid === session.id) {
+    logEvent("session", "Existing session restored from cookie " + cookieSid.slice(0, 12) + "…");
+    enterApplication(session);
+  } else {
+    /* stale cookie without a matching server-side session -> clean up */
+    if (cookieSid) {
+      SessionManager.deleteCookie(SESSION.COOKIE_NAME);
+      logEvent("session", "Stale cookie found without a matching HttpSession — discarded");
+    }
+    document.getElementById("loginScreen").classList.remove("flms-hidden");
+    document.getElementById("loginUser").focus();
+  }
+})();
+</script>
+
+</body>
+</html>

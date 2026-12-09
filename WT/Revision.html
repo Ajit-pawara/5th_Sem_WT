@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WT — Complete Revision Guide</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Segoe UI',system-ui,-apple-system,sans-serif; background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%); color:#e2e8f0;line-height:1.7;min-height:100vh; }
+  .container { max-width:960px; margin:0 auto; padding:40px 24px 80px; }
+  .header { text-align:center; padding:48px 0 32px; border-bottom:1px solid #334155; margin-bottom:40px; }
+  .header h1 { font-size:28px; font-weight:800; background:linear-gradient(135deg,#60a5fa,#a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  .header p { color:#94a3b8; margin-top:8px; }
+  .header .badge { display:inline-block; background:#1e40af; color:#93c5fd; padding:4px 16px; border-radius:20px; font-size:13px; font-weight:600; margin-top:12px; }
+  .section { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:28px; margin-bottom:24px; transition:box-shadow 0.2s; }
+  .section:hover { box-shadow:0 8px 32px rgba(0,0,0,0.3); }
+  .section h2 { font-size:22px; font-weight:700; color:#60a5fa; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+  .section h2 .num { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; background:#1e40af; border-radius:8px; font-size:14px; color:#fff; flex-shrink:0; }
+  .section h3 { font-size:17px; font-weight:600; color:#c7d2fe; margin:16px 0 10px; }
+  .section p { color:#cbd5e1; margin-bottom:8px; }
+  .section ul,.section ol { color:#cbd5e1; margin:6px 0 10px 20px; }
+  .section li { margin:3px 0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; border-radius:10px; overflow:hidden; font-size:13px; }
+  th { background:#1e40af; color:#bfdbfe; font-weight:600; padding:8px 12px; text-align:left; }
+  td { padding:7px 12px; border-bottom:1px solid #334155; color:#cbd5e1; }
+  tr:last-child td { border-bottom:none; }
+  tr:nth-child(even) td { background:#1a2538; }
+  .trick-box { background:linear-gradient(135deg,#1e1b4b,#172554); border:1px solid #4338ca; padding:14px 18px; border-radius:10px; margin:10px 0; }
+  .trick-box strong { color:#a5b4fc; }
+  .trick-box ul { margin:4px 0 0 16px; }
+  .trick-box li { color:#c7d2fe; font-size:14px; }
+  .key { color:#fbbf24; font-weight:700; }
+  .def { color:#86efac; }
+  .formula { font-family:'Courier New',monospace; color:#22d3ee; background:#0a0f1a; padding:6px 12px; border-radius:6px; margin:6px 0; font-size:13px; }
+  .mini-table td { font-size:12px; padding:5px 8px; }
+  @media (max-width:600px) {
+    .container { padding:16px; }
+    .section { padding:18px; }
+    table { font-size:11px; }
+    th,td { padding:5px 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Web Technology — Complete Revision Guide</h1>
+    <p>All 6 Units: HTML → Advanced Topics — Concepts + Protocols + Tricks</p>
+    <span class="badge">IT3514 — Last-Minute Revision</span>
+  </div>
+
+  <!-- UNIT 1 -->
+  <div class="section">
+    <h2><span class="num">1</span> Web Essentials, HTML, CSS &amp; Bootstrap</h2>
+    <p><span class="key">Internet vs Web:</span> Internet = network infrastructure (TCP/IP). Web = service on top (HTTP/HTML pages).</p>
+    <p><span class="key">HTTP Methods:</span> GET (read), POST (create), PUT (update), DELETE (remove), PATCH (partial).</p>
+    <p><span class="key">Status Codes:</span> 2xx=Success, 3xx=Redirect, 4xx=Client Error, 5xx=Server Error.</p>
+    <p><span class="key">HTML5 Semantic:</span> header, nav, section, article, aside, footer — improve SEO &amp; accessibility.</p>
+    <p><span class="key">CSS Box Model:</span> Content → Padding → Border → Margin. <span class="def">box-sizing: border-box</span> includes padding in width.</p>
+    <p><span class="key">Flexbox:</span> 1D layout — justify-content (main axis), align-items (cross axis). Grid: 2D layout.</p>
+    <p><span class="key">Bootstrap:</span> 12-column grid — container → row → col-*-*. Components: navbar, card, modal, button.</p>
+    <div class="trick-box">
+      <strong>"HTML = structure; CSS = style; Bootstrap = ready-made style"</strong><br>
+      Media queries: @media (max-width: 768px) for responsive design.
+    </div>
+  </div>
+
+  <!-- UNIT 2 -->
+  <div class="section">
+    <h2><span class="num">2</span> JavaScript, DOM &amp; Client-side Scripting</h2>
+    <p><span class="key">JavaScript:</span> Client-side language for dynamic behavior. var vs let vs const.</p>
+    <p><span class="key">DOM:</span> Tree representation — document.getElementById(), querySelector(), innerHTML.</p>
+    <p><span class="key">Events:</span> click, submit, change, keyup, mouseover. addEventListener("click", fn).</p>
+    <p><span class="key">BOM:</span> window, navigator, screen, history, location, alert/confirm/prompt.</p>
+    <table class="mini-table">
+      <tr><th>Topic</th><th>Key Points</th></tr>
+      <tr><td>jQuery</td><td>$(selector).action() — simplifies DOM &amp; AJAX</td></tr>
+      <tr><td>JSON</td><td>JSON.stringify() / parse() — standard API format</td></tr>
+      <tr><td>ES6+</td><td>Arrow functions, let/const, classes, Promises, async/await</td></tr>
+      <tr><td>Web Storage</td><td>localStorage (persist), sessionStorage (tab-level)</td></tr>
+    </table>
+    <div class="trick-box">
+      <strong>"JS = interactivity; DOM = page tree; BOM = browser controls"</strong><br>
+      Use === over == for strict equality. const by default, let when reassigning.
+    </div>
+  </div>
+
+  <!-- UNIT 3 -->
+  <div class="section">
+    <h2><span class="num">3</span> Server-side Technologies</h2>
+    <table class="mini-table">
+      <tr><th>Technology</th><th>Syntax / Key</th><th>Frameworks</th></tr>
+      <tr><td><span class="def">PHP</span></td><td>&lt;?php ?&gt;, $_GET/$_POST, MySQLi</td><td>Laravel, WordPress</td></tr>
+      <tr><td><span class="def">JSP</span></td><td>&lt;% %&gt; scriptlets, implicit objects</td><td>Spring MVC, Struts</td></tr>
+      <tr><td><span class="def">ASP.NET</span></td><td>C#, MVC, ViewState, Postback</td><td>.NET MVC, Blazor</td></tr>
+      <tr><td><span class="def">Node.js</span></td><td>Event-driven, non-blocking I/O</td><td>Express, Next.js</td></tr>
+    </table>
+    <p><span class="key">Session Mgmt:</span> HttpSession (JSP), $_SESSION (PHP), Cookies, URL rewriting.</p>
+    <div class="trick-box">
+      <strong>"Server-side = logic on server, HTML sent to browser"</strong><br>
+      Sessions store state. Prepared statements prevent SQL injection.
+    </div>
+  </div>
+
+  <!-- UNIT 4 -->
+  <div class="section">
+    <h2><span class="num">4</span> XML, AJAX &amp; Web Services</h2>
+    <p><span class="key">XML:</span> Custom tags for data — well-formed, valid (DTD/Schema), parsed via DOM/SAX.</p>
+    <p><span class="key">AJAX:</span> Async communication — fetch() or XMLHttpRequest. No page reload.</p>
+    <p><span class="key">REST:</span> Resources + HTTP verbs. Stateless. JSON format. Most common API style.</p>
+    <p><span class="key">SOAP:</span> XML envelope protocol. WSDL describes service. WS-Security for enterprise.</p>
+    <p><span class="key">GraphQL:</span> Query language — client asks for exact fields. Single endpoint.</p>
+    <div class="trick-box">
+      <strong>"REST = resources + verbs; SOAP = XML envelopes; GraphQL = ask precisely"</strong><br>
+      XSLT transforms XML to HTML/text. XPath navigates XML nodes.
+    </div>
+  </div>
+
+  <!-- UNIT 5 -->
+  <div class="section">
+    <h2><span class="num">5</span> Web Security &amp; Performance</h2>
+    <p><span class="key">OWASP Top 10:</span> Injection, XSS, Broken Auth, Data Exposure, XXE, Broken Access Control, Misconfiguration, CSRF, Known Vulns, Logging.</p>
+    <p><span class="key">XSS:</span> Stored, Reflected, DOM-based. <span class="def">Fix:</span> Escape output, CSP headers.</p>
+    <p><span class="key">SQLi:</span> Inject SQL via input. <span class="def">Fix:</span> Prepared statements, parameterized queries.</p>
+    <p><span class="key">CSRF:</span> Forged authenticated request. <span class="def">Fix:</span> CSRF tokens, SameSite cookies.</p>
+    <p><span class="key">HTTPS:</span> TLS encryption + CA certificates for identity verification.</p>
+    <p><span class="key">Performance:</span> Caching (CDN), Minification, Lazy loading, gzip, Critical CSS.</p>
+    <div class="trick-box">
+      <strong>"Validate input + escape output + use HTTPS = basic security"</strong><br>
+      Content-Security-Policy header prevents XSS by whitelisting script sources.
+    </div>
+  </div>
+
+  <!-- UNIT 6 -->
+  <div class="section">
+    <h2><span class="num">6</span> Advanced Topics</h2>
+    <p><span class="key">Responsive Design:</span> Fluid grids + flexible images + media queries. Mobile-first approach.</p>
+    <p><span class="key">SPA (Single Page App):</span> One HTML page, JS updates content. Frameworks: React, Angular, Vue.</p>
+    <p><span class="key">PWA:</span> Service workers (offline), manifest (installable), push notifications.</p>
+    <p><span class="key">WebSockets:</span> Full-duplex real-time communication — chat, live updates, gaming.</p>
+    <p><span class="key">Microservices:</span> Decompose app into independent services. Docker + Kubernetes for orchestration.</p>
+    <p><span class="key">JAMstack:</span> JavaScript + APIs + Markup. Static site generators (Next.js, Hugo).</p>
+    <div class="trick-box">
+      <strong>"SPA = one page loads once; PWA = web app like native; WebSocket = real-time"</strong><br>
+      React = component-based UI. Vue = progressive framework. Angular = full-featured.
+    </div>
+  </div>
+
+  <!-- MASTER TABLE -->
+  <div class="section" style="background:linear-gradient(135deg,#0f172a,#1e1b4b);border-color:#4338ca;">
+    <h2><span class="num">★</span> Unit Summary</h2>
+    <table>
+      <tr><th>Unit</th><th>Topic</th><th>Key Points</th></tr>
+      <tr><td>1</td><td>Web Essentials</td><td>HTTP, HTML5, CSS Box Model, Flexbox, Bootstrap grid</td></tr>
+      <tr><td>2</td><td>Client-side JS</td><td>DOM, BOM, Events, jQuery, JSON, Local Storage</td></tr>
+      <tr><td>3</td><td>Server-side</td><td>PHP ($_GET/$_POST), JSP, ASP.NET, Node.js, Sessions</td></tr>
+      <tr><td>4</td><td>XML/AJAX/Services</td><td>REST (JSON), SOAP (XML), GraphQL, AJAX (fetch)</td></tr>
+      <tr><td>5</td><td>Security</td><td>OWASP Top 10, XSS, SQLi, CSRF, HTTPS, CSP</td></tr>
+      <tr><td>6</td><td>Advanced</td><td>SPA (React/Vue/Angular), PWA, WebSocket, JAMstack</td></tr>
+    </table>
+  </div>
+
+  <div style="text-align:center;padding:20px;color:#475569;font-size:13px;">End of Revision Guide — Best of Luck!</div>
+</div>
+</body>
+</html>

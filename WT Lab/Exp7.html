@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Exp 7 - Dynamic Content with JavaScript</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI',sans-serif; background: linear-gradient(135deg,#0f172a,#1e293b); color: #e2e8f0; min-height: 100vh; padding: 20px; }
+.container { max-width: 1100px; margin: 0 auto; }
+.header { background: #1e293b; border:1px solid #334155; border-radius:16px; padding:30px 35px; margin-bottom:25px; text-align:center; }
+.header h1 { font-size:2rem; background:linear-gradient(135deg,#60a5fa,#a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:8px; }
+.header .sub { color:#94a3b8; font-size:0.95rem; }
+.co-badge { display:inline-block; background:linear-gradient(135deg,#1e40af,#7c3aed); color:#fff; padding:4px 16px; border-radius:20px; font-size:0.85rem; margin-top:8px; }
+.section { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:25px 30px; margin-bottom:20px; }
+.section:hover { box-shadow:0 8px 32px rgba(0,0,0,0.3); }
+.section h2 { font-size:1.4rem; font-weight:700; color:#60a5fa; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+.section h2 .num { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; background:#1e40af; border-radius:8px; font-size:14px; color:#fff; flex-shrink:0; }
+.section h3 { font-size:1.1rem; font-weight:600; color:#c7d2fe; margin:18px 0 10px; }
+.section p { color:#cbd5e1; margin-bottom:10px; }
+.section ul, .section ol { color:#cbd5e1; margin:8px 0 12px 20px; }
+table { width:100%; border-collapse:collapse; margin:14px 0; border-radius:10px; overflow:hidden; font-size:14px; }
+th { background:#1e40af; color:#bfdbfe; font-weight:600; padding:10px 14px; text-align:left; }
+td { padding:9px 14px; border-bottom:1px solid #334155; color:#cbd5e1; }
+tr:last-child td { border-bottom:none; }
+tr:hover td { background:#1a2a42; }
+tr:nth-child(even) td { background:#1a2538; }
+pre { background:#0f172a; padding:15px; border-radius:10px; overflow-x:auto; font-size:13px; color:#e2e8f0; border:1px solid #334155; margin:10px 0; }
+code { background:#1e293b; color:#a5b4fc; padding:2px 6px; border-radius:4px; font-size:0.9em; }
+.example { background:linear-gradient(135deg,#0f2e1a,#0a1f12); border-left:4px solid #22c55e; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.example strong { color:#86efac; }
+.highlight { background:linear-gradient(135deg,#2e1f0a,#1f1508); border-left:4px solid #f59e0b; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.highlight strong { color:#fcd34d; }
+.qa { background:linear-gradient(135deg,#1a1a2e,#16213e); border-left:4px solid #818cf8; padding:14px 18px; border-radius:0 10px 10px 0; margin:10px 0; }
+.qa strong { color:#a5b4fc; }
+.qa .q { color:#fbbf24; font-weight:600; }
+.qa .a { color:#86efac; }
+.trick-box { background:linear-gradient(135deg,#1e1b4b,#172554); border:1px solid #4338ca; padding:16px 20px; border-radius:10px; margin:14px 0; }
+.trick-box strong { color:#a5b4fc; }
+.trick-box ul { margin:6px 0 0 16px; }
+.video-link { display:inline-flex; align-items:center; gap:6px; background:#312e81; color:#a5b4fc; padding:6px 14px; border-radius:8px; font-size:13px; font-weight:600; text-decoration:none; margin:4px; transition:background 0.2s; }
+.video-link:hover { background:#4338ca; color:#e0e7ff; }
+.video-link.hindi { background:#7c3aed; color:#ddd6fe; }
+@media (max-width:600px) { .container { padding:16px; } .section { padding:20px; } table { font-size:12px; } th,td { padding:6px 8px; } }
+.todo-input { display:flex;gap:8px;margin:12px 0;flex-wrap:wrap; }
+.todo-input input { flex:1;min-width:200px;background:#0f172a;border:1px solid #334155;color:#e2e8f0;padding:10px 14px;border-radius:8px;font-size:14px; }
+.todo-input button { background:linear-gradient(135deg,#1e40af,#7c3aed);color:#fff;border:none;padding:10px 20px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer; }
+.todo-input button:hover { opacity:0.9; }
+.todo-input button.danger { background:linear-gradient(135deg,#dc2626,#b91c1c); }
+.todo-list { list-style:none;margin-top:10px; }
+.todo-list li { display:flex;align-items:center;justify-content:space-between;background:#0f172a;border:1px solid #334155;border-radius:8px;padding:10px 14px;margin-bottom:6px;transition:all 0.2s; }
+.todo-list li:hover { border-color:#60a5fa; }
+.todo-list li .item-text { flex:1;cursor:pointer;color:#e2e8f0; }
+.todo-list li .item-text.done { text-decoration:line-through;color:#64748b; }
+.todo-list li .actions { display:flex;gap:6px; }
+.todo-list li .actions button { background:#334155;border:none;color:#e2e8f0;padding:4px 10px;border-radius:4px;font-size:12px;cursor:pointer; }
+.todo-list li .actions button.edit-btn { background:#d97706; }
+.todo-list li .actions button.del-btn { background:#dc2626; }
+.todo-list li .actions button.toggle-btn { background:#059669; }
+.todo-stats { display:flex;gap:16px;margin:10px 0;flex-wrap:wrap; }
+.todo-stats span { background:#1e293b;border:1px solid #334155;padding:6px 14px;border-radius:6px;font-size:13px; }
+.todo-stats .count { color:#60a5fa;font-weight:700; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>Experiment 7: Dynamic Content with JavaScript</h1>
+<p class="sub">IT3510 &mdash; Web Technology Lab</p>
+<span class="co-badge">Exp 7 &bull; DOM Manipulation</span>
+</div>
+
+<div class="section">
+<h2><span class="num">1</span>Objective</h2>
+<p>To create a dynamic To-Do List web application using JavaScript DOM manipulation. The page allows users to add new items, remove selected items, mark them as completed, and edit existing content &mdash; all without reloading the page. The goal is to demonstrate <code>createElement</code>, <code>appendChild</code>, <code>removeChild</code>, and <code>innerHTML</code>.</p>
+</div>
+
+<div class="section">
+<h2><span class="num">2</span>Theory</h2>
+<table>
+<tr><th>Concept</th><th>Description</th><th>Code Example</th></tr>
+<tr><td>DOM (Document Object Model)</td><td>Tree representation of HTML elements that JavaScript can manipulate</td><td><code>document.getElementById()</code></td></tr>
+<tr><td><code>document.createElement()</code></td><td>Creates a new HTML element in memory</td><td><code>let li = document.createElement("li")</code></td></tr>
+<tr><td><code>element.appendChild()</code></td><td>Adds a child element to the end of a parent element</td><td><code>list.appendChild(li)</code></td></tr>
+<tr><td><code>element.removeChild()</code></td><td>Removes a child element from a parent</td><td><code>list.removeChild(li)</code></td></tr>
+<tr><td><code>element.insertBefore()</code></td><td>Inserts a node before a reference node</td><td><code>parent.insertBefore(new, ref)</code></td></tr>
+<tr><td><code>element.innerHTML</code></td><td>Gets or sets the HTML content of an element</td><td><code>div.innerHTML = "&lt;p&gt;Hi&lt;/p&gt;"</code></td></tr>
+<tr><td><code>element.textContent</code></td><td>Gets or sets the text content (no HTML parsing)</td><td><code>el.textContent = "Hello"</code></td></tr>
+<tr><td><code>event listeners</code></td><td>Functions that wait for events like click, submit</td><td><code>btn.addEventListener("click", fn)</code></td></tr>
+<tr><td><code>parentNode</code></td><td>Used to navigate to the parent of the current node</td><td><code>elem.parentNode.removeChild(elem)</code></td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2><span class="num">3</span>Program Code (Full HTML)</h2>
+<p>The complete HTML code for the To-Do List application is provided below. It demonstrates key DOM manipulation techniques including creating elements with <code>createElement()</code>, appending them with <code>appendChild()</code>, removing them with <code>removeChild()</code>, and updating statistics using <code>textContent</code>.</p>
+
+<h3>3.1 Core JavaScript Logic (addTask function)</h3>
+<pre>
+function addTask() {
+  let input = document.getElementById("taskInput");
+  let text = input.value.trim();
+  if (text === "") return;
+
+  let li = document.createElement("li");
+  li.dataset.id = taskIdCounter++;
+
+  let span = document.createElement("span");
+  span.className = "item-text";
+  span.textContent = text;
+  span.onclick = function() {
+    this.classList.toggle("done");
+    updateStats();
+  };
+
+  let delBtn = document.createElement("button");
+  delBtn.textContent = "\u2716";
+  delBtn.onclick = function() {
+    li.parentNode.removeChild(li);
+    updateStats();
+  };
+
+  li.appendChild(span);
+  li.appendChild(delBtn);
+  document.getElementById("taskList").appendChild(li);
+  input.value = "";
+  updateStats();
+}
+</pre>
+
+<h3>3.2 Complete Program</h3>
+<pre>
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;Todo List&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;My To-Do List&lt;/h2&gt;
+&lt;div&gt;
+  &lt;input type="text" id="taskInput" placeholder="Enter a task..."&gt;
+  &lt;button onclick="addTask()"&gt;Add Task&lt;/button&gt;
+&lt;/div&gt;
+&lt;ul id="taskList"&gt;&lt;/ul&gt;
+
+&lt;script&gt;
+function addTask() {
+  let input = document.getElementById("taskInput");
+  let text = input.value.trim();
+  if (text === "") return;
+
+  let li = document.createElement("li");
+  li.textContent = text;
+
+  let delBtn = document.createElement("button");
+  delBtn.textContent = "Delete";
+  delBtn.onclick = function() {
+    li.parentNode.removeChild(li);
+  };
+
+  li.appendChild(delBtn);
+  document.getElementById("taskList").appendChild(li);
+  input.value = "";
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+</div>
+
+<div class="section">
+<h2><span class="num">4</span>Output &mdash; Live To-Do List</h2>
+<p>Type a task and click <strong>Add Task</strong>. Click a task to toggle completion, Edit to modify, Delete to remove.</p>
+
+<div class="todo-input">
+<input type="text" id="taskInput" placeholder="Enter a new task..." autocomplete="off">
+<button onclick="addTask()">+ Add Task</button>
+<button class="danger" onclick="clearAllTasks()">Clear All</button>
+</div>
+
+<div class="todo-stats">
+<span>Total: <span class="count" id="totalCount">0</span></span>
+<span>Completed: <span class="count" id="doneCount">0</span></span>
+</div>
+
+<ul class="todo-list" id="taskList"></ul>
+
+<script>
+let taskIdCounter = 0;
+
+function addTask() {
+  let input = document.getElementById("taskInput");
+  let text = input.value.trim();
+  if (text === "") { alert("Please enter a task."); return; }
+
+  let li = document.createElement("li");
+  li.dataset.id = taskIdCounter++;
+
+  let span = document.createElement("span");
+  span.className = "item-text";
+  span.textContent = text;
+  span.onclick = function() { this.classList.toggle("done"); updateStats(); };
+
+  let actions = document.createElement("div");
+  actions.className = "actions";
+
+  let toggleBtn = document.createElement("button");
+  toggleBtn.className = "toggle-btn";
+  toggleBtn.textContent = "\u2713";
+  toggleBtn.onclick = function() { span.classList.toggle("done"); updateStats(); };
+
+  let editBtn = document.createElement("button");
+  editBtn.className = "edit-btn";
+  editBtn.textContent = "Edit";
+  editBtn.onclick = function() {
+    let newText = prompt("Edit task:", span.textContent);
+    if (newText !== null && newText.trim() !== "") {
+      span.textContent = newText.trim();
+    }
+  };
+
+  let delBtn = document.createElement("button");
+  delBtn.className = "del-btn";
+  delBtn.textContent = "\u2716";
+  delBtn.onclick = function() { li.parentNode.removeChild(li); updateStats(); };
+
+  actions.appendChild(toggleBtn);
+  actions.appendChild(editBtn);
+  actions.appendChild(delBtn);
+  li.appendChild(span);
+  li.appendChild(actions);
+  document.getElementById("taskList").appendChild(li);
+  input.value = "";
+  updateStats();
+}
+
+function clearAllTasks() {
+  let list = document.getElementById("taskList");
+  while (list.firstChild) { list.removeChild(list.firstChild); }
+  updateStats();
+}
+
+function updateStats() {
+  let items = document.querySelectorAll("#taskList li");
+  let done = document.querySelectorAll("#taskList li .item-text.done");
+  document.getElementById("totalCount").textContent = items.length;
+  document.getElementById("doneCount").textContent = done.length;
+}
+
+document.getElementById("taskInput").addEventListener("keypress", function(e) {
+  if (e.key === "Enter") addTask();
+});
+</script>
+</div>
+
+<div class="section">
+<h2><span class="num">5</span>Real-Life Applications</h2>
+<ul>
+<li><strong>To-Do &amp; Task Management Apps:</strong> Trello, Todoist, Microsoft To Do all use dynamic add/remove/edit functionality.</li>
+<li><strong>Comment &amp; Review Sections:</strong> Users can add, edit, or delete comments dynamically without a page reload.</li>
+<li><strong>Shopping Carts:</strong> Adding/removing items, updating quantities dynamically before checkout.</li>
+<li><strong>Social Media Feeds:</strong> Infinite scroll, add new posts, delete posts, like/unlike toggle actions.</li>
+<li><strong>Dynamic Forms:</strong> Adding extra fields (e.g., multiple phone numbers, dynamic rows in invoices).</li>
+</ul>
+</div>
+
+<div class="section">
+<h2><span class="num">6</span>Viva Questions &amp; Answers</h2>
+<div class="qa"><p><span class="q">Q1:</span> What is the DOM tree?</p><p><span class="a">A:</span> The DOM (Document Object Model) tree is a hierarchical representation of an HTML document where each HTML element is a node. JavaScript can traverse, add, remove, or modify these nodes.</p></div>
+<div class="qa"><p><span class="q">Q2:</span> What is the difference between <code>createElement</code> and <code>innerHTML</code>?</p><p><span class="a">A:</span> <code>createElement</code> creates a single DOM element node which can be manipulated further. <code>innerHTML</code> parses a string as HTML and replaces all existing content. <code>createElement</code> is safer and faster for individual elements.</p></div>
+<div class="qa"><p><span class="q">Q3:</span> What is event delegation?</p><p><span class="a">A:</span> Event delegation is a technique where a single event listener is attached to a parent element to handle events from its children via event bubbling, improving performance for dynamic lists.</p></div>
+<div class="qa"><p><span class="q">Q4:</span> What does <code>appendChild()</code> do?</p><p><span class="a">A:</span> It adds a node as the last child of a specified parent element. If the node already exists in the DOM, it moves it to the new position.</p></div>
+<div class="qa"><p><span class="q">Q5:</span> How do you remove a DOM element?</p><p><span class="a">A:</span> Using <code>parentNode.removeChild(child)</code> or the newer <code>element.remove()</code> method (ES6).</p></div>
+<div class="qa"><p><span class="q">Q6:</span> What is the difference between <code>textContent</code> and <code>innerHTML</code>?</p><p><span class="a">A:</span> <code>textContent</code> returns or sets the plain text without HTML parsing (XSS-safe). <code>innerHTML</code> parses HTML tags and is vulnerable to XSS if used with untrusted input.</p></div>
+<div class="qa"><p><span class="q">Q7:</span> What is <code>documentFragment</code> and why use it?</p><p><span class="a">A:</span> A lightweight container for DOM nodes. It improves performance when adding multiple elements by reducing reflows and repaints.</p></div>
+<div class="qa"><p><span class="q">Q8:</span> How can you insert an element at a specific position?</p><p><span class="a">A:</span> Using <code>insertBefore(newNode, referenceNode)</code> on the parent, or <code>insertAdjacentElement(position, element)</code> for flexible positioning.</p></div>
+<div class="qa"><p><span class="q">Q9:</span> What is the difference between <code>childNodes</code> and <code>children</code>?</p><p><span class="a">A:</span> <code>childNodes</code> returns a NodeList including text nodes, comments, and elements. <code>children</code> returns an HTMLCollection of only element nodes (no text/comments).</p></div>
+<div class="qa"><p><span class="q">Q10:</span> What is <code>replaceChild()</code> and how is it used?</p><p><span class="a">A:</span> <code>parent.replaceChild(newChild, oldChild)</code> replaces one child node with another. It requires both the new node and the existing node to be specified.</p></div>
+<div class="qa"><p><span class="q">Q11:</span> How does <code>cloneNode()</code> work?</p><p><span class="a">A:</span> <code>element.cloneNode(true)</code> creates a deep copy of the element including all descendants. <code>cloneNode(false)</code> clones only the element itself without children.</p></div>
+</div>
+
+<div class="section">
+<h2><span class="num">7</span>YouTube Videos for Reference</h2>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+<span class="video-link">&#9654; DOM Manipulation Crash Course</span>
+<span class="video-link">&#9654; JavaScript Todo List Project</span>
+<span class="video-link hindi">&#9654; DOM Manipulation Hindi</span>
+<span class="video-link">&#9654; createElement &amp; appendChild</span>
+</div>
+<p style="margin-top:10px;color:#64748b;font-size:0.85rem;">Search YouTube for: <em>"JavaScript DOM manipulation tutorial"</em> or <em>"JS to-do list app"</em></p>
+</div>
+
+<div class="section">
+<h2><span class="num">8</span>Important Tricks &amp; Tips</h2>
+<div class="trick-box">
+<strong>&#9889; Trick 1: Use <code>documentFragment</code> for batch additions</strong>
+<ul><li>When adding many items at once, create a <code>DocumentFragment</code>, append items to it, then append the fragment to the DOM for better performance.</li></ul>
+</div>
+<div class="trick-box">
+<strong>&#9889; Trick 2: Use <code>dataset</code> attributes to store data</strong>
+<ul><li>Store IDs or state information using <code>data-*</code> attributes accessed via <code>element.dataset</code> (e.g., <code>li.dataset.id</code>).</li></ul>
+</div>
+<div class="trick-box">
+<strong>&#9889; Trick 3: Always sanitize user input</strong>
+<ul><li>Never directly set <code>innerHTML</code> with user input (XSS risk). Use <code>textContent</code> to set text safely.</li></ul>
+</div>
+</div>
+
+<div class="section">
+<h2><span class="num">9</span>Conclusion</h2>
+<p>This experiment demonstrated dynamic content manipulation using JavaScript DOM methods. A fully functional To-Do List was created where users can add tasks, mark them as completed (with strikethrough), edit existing tasks, delete individual tasks, and clear all tasks. The core concepts covered include <code>createElement</code>, <code>appendChild</code>, <code>removeChild</code>, <code>textContent</code>, <code>classList.toggle</code>, and event-driven programming. These techniques form the backbone of modern interactive web applications.</p>
+</div>
+
+</div>
+</body>
+</html>

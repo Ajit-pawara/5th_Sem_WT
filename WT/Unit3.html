@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 3 - Java Servlets, XML, AJAX | IT3514</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI',sans-serif; background: linear-gradient(135deg,#0f172a,#1e293b); color: #e2e8f0; min-height: 100vh; padding: 20px; }
+.container { max-width: 1100px; margin: 0 auto; }
+.header { background: #1e293b; border:1px solid #334155; border-radius:16px; padding:30px 35px; margin-bottom:25px; text-align:center; }
+.header h1 { font-size:2rem; background:linear-gradient(135deg,#60a5fa,#a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:8px; }
+.header .sub { color:#94a3b8; font-size:0.95rem; }
+.co-badge { display:inline-block; background:linear-gradient(135deg,#1e40af,#7c3aed); color:#fff; padding:4px 16px; border-radius:20px; font-size:0.85rem; margin-top:8px; }
+.section { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:25px 30px; margin-bottom:20px; }
+.section:hover { box-shadow:0 8px 32px rgba(0,0,0,0.3); }
+.section h2 { font-size:1.4rem; font-weight:700; color:#60a5fa; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+.section h2 .num { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; background:#1e40af; border-radius:8px; font-size:14px; color:#fff; flex-shrink:0; }
+.section h3 { font-size:1.1rem; font-weight:600; color:#c7d2fe; margin:18px 0 10px; }
+.section p { color:#cbd5e1; margin-bottom:10px; }
+.section ul, .section ol { color:#cbd5e1; margin:8px 0 12px 20px; }
+.section li { margin:4px 0; }
+table { width:100%; border-collapse:collapse; margin:14px 0; border-radius:10px; overflow:hidden; font-size:14px; }
+th { background:#1e40af; color:#bfdbfe; font-weight:600; padding:10px 14px; text-align:left; }
+td { padding:9px 14px; border-bottom:1px solid #334155; color:#cbd5e1; }
+tr:last-child td { border-bottom:none; }
+tr:hover td { background:#1a2a42; }
+tr:nth-child(even) td { background:#1a2538; }
+pre { background:#0f172a; padding:15px; border-radius:10px; overflow-x:auto; font-size:13px; color:#e2e8f0; border:1px solid #334155; margin:10px 0; }
+code { background:#1e293b; color:#a5b4fc; padding:2px 6px; border-radius:4px; font-size:0.9em; }
+.example { background:linear-gradient(135deg,#0f2e1a,#0a1f12); border-left:4px solid #22c55e; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.example strong { color:#86efac; }
+.highlight { background:linear-gradient(135deg,#2e1f0a,#1f1508); border-left:4px solid #f59e0b; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.highlight strong { color:#fcd34d; }
+.hack { background:linear-gradient(135deg,#2a0f0f,#1a0808); border-left:4px solid #ef4444; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.hack strong { color:#fca5a5; }
+.qa { background:linear-gradient(135deg,#1a1a2e,#16213e); border-left:4px solid #818cf8; padding:14px 18px; border-radius:0 10px 10px 0; margin:10px 0; }
+.qa strong { color:#a5b4fc; }
+.qa .q { color:#fbbf24; font-weight:600; }
+.qa .a { color:#86efac; }
+.trick-box { background:linear-gradient(135deg,#1e1b4b,#172554); border:1px solid #4338ca; padding:16px 20px; border-radius:10px; margin:14px 0; }
+.trick-box strong { color:#a5b4fc; }
+.trick-box ul { margin:6px 0 0 16px; }
+.trick-box li { color:#c7d2fe; }
+.video-link { display:inline-flex; align-items:center; gap:6px; background:#312e81; color:#a5b4fc; padding:6px 14px; border-radius:8px; font-size:13px; font-weight:600; text-decoration:none; margin:4px 4px 4px 0; transition:background 0.2s; }
+.video-link:hover { background:#4338ca; color:#e0e7ff; }
+.video-link.hindi { background:#7c3aed; color:#ddd6fe; }
+.video-link.hindi:hover { background:#6d28d9; }
+@media (max-width:600px) { .container { padding:16px; } .section { padding:20px; } table { font-size:12px; } th,td { padding:6px 8px; } }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>Unit 3: Java Servlets, XML &amp; AJAX</h1>
+<div class="sub">IT3514 - Web Technology | B.Tech CSE</div>
+<span class="co-badge">CO2: Build dynamic server-side web applications using Servlets &amp; AJAX</span>
+</div>
+
+<div class="section">
+<h2><span class="num">&#9733;</span> Table of Contents</h2>
+<ol>
+<li><a href="#servlet-intro" style="color:#60a5fa;">Servlet Architecture &amp; Introduction</a></li>
+<li><a href="#lifecycle" style="color:#60a5fa;">Servlet Lifecycle</a></li>
+<li><a href="#request-response" style="color:#60a5fa;">HttpServletRequest &amp; HttpServletResponse</a></li>
+<li><a href="#params" style="color:#60a5fa;">Handling Parameter Data</a></li>
+<li><a href="#sessions" style="color:#60a5fa;">Session Management</a></li>
+<li><a href="#database" style="color:#60a5fa;">JDBC with Servlets</a></li>
+<li><a href="#xml" style="color:#60a5fa;">XML: Documents, Namespaces, DTD</a></li>
+<li><a href="#ajax" style="color:#60a5fa;">AJAX with XMLHttpRequest</a></li>
+<li><a href="#real-life" style="color:#60a5fa;">Use in Real Life</a></li>
+<li><a href="#qa" style="color:#60a5fa;">Exam Q&amp;A</a></li>
+<li><a href="#videos" style="color:#60a5fa;">YouTube Links</a></li>
+<li><a href="#tricks" style="color:#60a5fa;">Tricks to Remember</a></li>
+<li><a href="#recap" style="color:#60a5fa;">Quick Recap</a></li>
+</ol>
+</div>
+
+<div class="section" id="servlet-intro">
+<h2><span class="num">1</span> Servlet Architecture &amp; Introduction</h2>
+<p><strong>Java Servlet</strong> is a server-side Java program that extends the capabilities of a web server. Servlets handle HTTP requests, process them, and return HTTP responses.</p>
+<p>Servlets run inside a <strong>Servlet Container</strong> (e.g., Apache Tomcat, Jetty) which manages the servlet lifecycle, request/response marshalling, and concurrency.</p>
+
+<table>
+<tr><th>Component</th><th>Role</th></tr>
+<tr><td>Servlet Container</td><td>Manages servlet lifecycle, maps URLs to servlets, handles multi-threading</td></tr>
+<tr><td>Servlet</td><td>Processes requests and generates dynamic content</td></tr>
+<tr><td>web.xml (DD)</td><td>Deployment Descriptor - configures servlets, URL mappings, init parameters</td></tr>
+<tr><td>JSP</td><td>Java Server Pages - view technology that compiles to servlets</td></tr>
+</table>
+
+<div class="highlight">
+<strong>Servlet vs JSP:</strong> Servlets are Java classes (best for logic/controller). JSP is HTML with embedded Java (best for presentation/view).
+</div>
+
+<h3>Basic Servlet Structure</h3>
+<pre>
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+
+@WebServlet("/hello")  // Annotation-based mapping (Servlet 3.0+)
+public class HelloServlet extends HttpServlet {
+
+  protected void doGet(HttpServletRequest request,
+                       HttpServletResponse response)
+            throws ServletException, IOException {
+    response.setContentType("text/html");
+    PrintWriter out = response.getWriter();
+    out.println("&lt;h1&gt;Hello from Servlet!&lt;/h1&gt;");
+    out.close();
+  }
+}
+</pre>
+
+<p>Without annotations, the <strong>web.xml</strong> deployment descriptor maps servlets:</p>
+<pre>
+&lt;web-app&gt;
+  &lt;servlet&gt;
+    &lt;servlet-name&gt;hello&lt;/servlet-name&gt;
+    &lt;servlet-class&gt;com.example.HelloServlet&lt;/servlet-class&gt;
+  &lt;/servlet&gt;
+  &lt;servlet-mapping&gt;
+    &lt;servlet-name&gt;hello&lt;/servlet-name&gt;
+    &lt;url-pattern&gt;/hello&lt;/url-pattern&gt;
+  &lt;/servlet-mapping&gt;
+&lt;/web-app&gt;
+</pre>
+</div>
+
+<div class="section" id="lifecycle">
+<h2><span class="num">2</span> Servlet Lifecycle</h2>
+<p>The servlet lifecycle is managed by the container. It follows these phases:</p>
+
+<table>
+<tr><th>Phase</th><th>Method</th><th>When Called</th><th>Purpose</th></tr>
+<tr><td>1. Loading</td><td>-</td><td>Container startup or first request</td><td>Servlet class is loaded</td></tr>
+<tr><td>2. Initialization</td><td><code>init()</code></td><td>Once, after loading</td><td>Initialize resources (DB connections, config)</td></tr>
+<tr><td>3. Request Handling</td><td><code>service()</code></td><td>Per request</td><td>Dispatches to doGet/doPost/doPut/doDelete</td></tr>
+<tr><td>4. Destroy</td><td><code>destroy()</code></td><td>Once, before shutdown</td><td>Cleanup resources</td></tr>
+</table>
+
+<div class="example">
+<strong>Lifecycle Code:</strong>
+<pre>
+@WebServlet("/life")
+public class LifecycleServlet extends HttpServlet {
+
+  public void init() throws ServletException {
+    System.out.println("1. init() called - Servlet initialized");
+  }
+
+  protected void doGet(HttpServletRequest req, HttpServletResponse res)
+            throws ServletException, IOException {
+    System.out.println("2. service() / doGet() called");
+    res.getWriter().write("Lifecycle demo");
+  }
+
+  public void destroy() {
+    System.out.println("3. destroy() called - Cleanup done");
+  }
+}
+</pre>
+</div>
+<div class="hack">
+<strong>Concurrency:</strong> Servlets are <strong>single-instance, multi-threaded</strong>. The container creates one servlet instance and spawns threads for concurrent requests. Avoid using instance variables for request-specific data.
+</div>
+</div>
+
+<div class="section" id="request-response">
+<h2><span class="num">3</span> HttpServletRequest &amp; HttpServletResponse</h2>
+<p><strong>HttpServletRequest</strong> provides methods to read client request data.</p>
+<table>
+<tr><th>Method</th><th>Description</th></tr>
+<tr><td><code>getParameter("name")</code></td><td>Get a single request parameter</td></tr>
+<tr><td><code>getParameterValues("hobby")</code></td><td>Get multiple values for a parameter</td></tr>
+<tr><td><code>getParameterMap()</code></td><td>Get all parameters as a Map</td></tr>
+<tr><td><code>getMethod()</code></td><td>HTTP method (GET, POST, etc.)</td></tr>
+<tr><td><code>getRequestURI()</code></td><td>Request URI path</td></tr>
+<tr><td><code>getQueryString()</code></td><td>Query string from URL</td></tr>
+<tr><td><code>getHeader("User-Agent")</code></td><td>Get a specific header</td></tr>
+<tr><td><code>getSession()</code></td><td>Get or create HttpSession</td></tr>
+<tr><td><code>getCookies()</code></td><td>Get all cookies</td></tr>
+<tr><td><code>setAttribute("key", obj)</code></td><td>Set request-scoped attribute</td></tr>
+<tr><td><code>getRequestDispatcher("/page.jsp")</code></td><td>Forward/include to another resource</td></tr>
+</table>
+
+<p><strong>HttpServletResponse</strong> provides methods to send response to client.</p>
+<table>
+<tr><th>Method</th><th>Description</th></tr>
+<tr><td><code>setContentType("text/html")</code></td><td>Set MIME type of response</td></tr>
+<tr><td><code>getWriter()</code></td><td>PrintWriter for text output</td></tr>
+<tr><td><code>getOutputStream()</code></td><td>ServletOutputStream for binary data</td></tr>
+<tr><td><code>sendRedirect("url")</code></td><td>Redirect client to another URL (302)</td></tr>
+<tr><td><code>setHeader("name", "value")</code></td><td>Set response header</td></tr>
+<tr><td><code>addCookie(cookie)</code></td><td>Add a cookie to response</td></tr>
+<tr><td><code>setStatus(404)</code></td><td>Set HTTP status code</td></tr>
+</table>
+
+<div class="example">
+<strong>Reading Parameters &amp; Sending Response:</strong>
+<pre>
+@WebServlet("/greet")
+public class GreetServlet extends HttpServlet {
+  protected void doPost(HttpServletRequest req, HttpServletResponse res)
+            throws ServletException, IOException {
+
+    String name = req.getParameter("username");
+    res.setContentType("text/html");
+    PrintWriter out = res.getWriter();
+    out.println("&lt;h2&gt;Welcome, " + name + "!&lt;/h2&gt;");
+    out.close();
+  }
+}
+</pre>
+</div>
+</div>
+
+<div class="section" id="params">
+<h2><span class="num">4</span> Handling Parameter Data</h2>
+<p>Servlets handle form data from both GET and POST requests using <code>getParameter()</code>.</p>
+
+<h3>GET Request (form with method="GET")</h3>
+<pre>
+// URL: http://localhost:8080/app/search?q=java&amp;page=1
+String query = request.getParameter("q");
+String page  = request.getParameter("page");
+</pre>
+
+<h3>POST Request (form with method="POST")</h3>
+<pre>
+// Data sent in request body
+String email = request.getParameter("email");
+String pass  = request.getParameter("password");
+
+// Multiple values (checkboxes)
+String[] hobbies = request.getParameterValues("hobby");
+</pre>
+
+<h3>Forwarding vs Redirecting</h3>
+<table>
+<tr><th>Action</th><th>Method</th><th>URL Changes?</th><th>Scope</th></tr>
+<tr><td>Forward</td><td><code>req.getRequestDispatcher("page.jsp").forward(req, res)</code></td><td>No</td><td>Server-side; same request</td></tr>
+<tr><td>Redirect</td><td><code>res.sendRedirect("other.jsp")</code></td><td>Yes</td><td>Client-side; new request</td></tr>
+</table>
+</div>
+
+<div class="section" id="sessions">
+<h2><span class="num">5</span> Session Management</h2>
+<p>HTTP is stateless. Session management tracks user state across multiple requests.</p>
+
+<table>
+<tr><th>Technique</th><th>How It Works</th><th>Pros</th><th>Cons</th></tr>
+<tr><td>HttpSession</td><td>Server creates session object; sends JSESSIONID cookie</td><td>Secure, easy to use</td><td>Memory usage on server</td></tr>
+<tr><td>Cookies</td><td>Client stores small data; sent with each request</td><td>Persistent, serverless</td><td>Limited size (4KB), can be disabled</td></tr>
+<tr><td>URL Rewriting</td><td>Session ID appended to every URL (<code>jsessionid=123</code>)</td><td>Works without cookies</td><td>Ugly URLs, security risk</td></tr>
+<tr><td>Hidden Form Fields</td><td>Hidden input with session data</td><td>Simple</td><td>Only works with forms</td></tr>
+</table>
+
+<h3>HttpSession Example</h3>
+<pre>
+// Store data in session
+HttpSession session = request.getSession();
+session.setAttribute("user", "Alice");
+session.setAttribute("cart", cartItems);
+
+// Retrieve from session
+String user = (String) session.getAttribute("user");
+
+// Invalidate session
+session.invalidate();
+</pre>
+
+<h3>Cookies Example</h3>
+<pre>
+// Create cookie
+Cookie c = new Cookie("theme", "dark");
+c.setMaxAge(60 * 60 * 24); // 1 day
+response.addCookie(c);
+
+// Read cookies
+Cookie[] cookies = request.getCookies();
+if (cookies != null) {
+  for (Cookie cookie : cookies) {
+    if (cookie.getName().equals("theme")) {
+      String theme = cookie.getValue();
+    }
+  }
+}
+</pre>
+
+<h3>URL Rewriting</h3>
+<pre>
+// Encode URL with session ID
+String encodedURL = response.encodeURL("profile.jsp");
+// Output: profile.jsp;jsessionid=ABC123
+</pre>
+</div>
+
+<div class="section" id="database">
+<h2><span class="num">6</span> JDBC with Servlets</h2>
+<p>Servlets connect to databases using <strong>JDBC (Java Database Connectivity)</strong>.</p>
+
+<div class="example">
+<strong>Servlet + JDBC Example:</strong>
+<pre>
+@WebServlet("/users")
+public class UserServlet extends HttpServlet {
+
+  private Connection conn;
+
+  public void init() throws ServletException {
+    try {
+      Class.forName("com.mysql.cj.jdbc.Driver");
+      conn = DriverManager.getConnection(
+        "jdbc:mysql://localhost:3306/mydb", "root", "password");
+    } catch (Exception e) {
+      throw new ServletException(e);
+    }
+  }
+
+  protected void doGet(HttpServletRequest req, HttpServletResponse res)
+            throws ServletException, IOException {
+
+    res.setContentType("text/html");
+    PrintWriter out = res.getWriter();
+
+    try {
+      PreparedStatement ps = conn.prepareStatement("SELECT * FROM users");
+      ResultSet rs = ps.executeQuery();
+
+      out.println("&lt;table&gt;&lt;tr&gt;&lt;th&gt;ID&lt;/th&gt;&lt;th&gt;Name&lt;/th&gt;&lt;/tr&gt;");
+      while (rs.next()) {
+        out.println("&lt;tr&gt;&lt;td&gt;" + rs.getInt("id") +
+                    "&lt;/td&gt;&lt;td&gt;" + rs.getString("name") +
+                    "&lt;/td&gt;&lt;/tr&gt;");
+      }
+      out.println("&lt;/table&gt;");
+    } catch (SQLException e) {
+      out.println("Error: " + e.getMessage());
+    }
+  }
+
+  public void destroy() {
+    try { if (conn != null) conn.close(); } catch (SQLException e) {}
+  }
+}
+</pre>
+</div>
+
+<h3>JDBC Best Practices in Servlets</h3>
+<ul>
+<li>Use <strong>Connection Pooling</strong> (e.g., HikariCP, Apache DBCP) instead of creating connections in <code>init()</code></li>
+<li>Always use <strong>PreparedStatement</strong> to prevent SQL injection</li>
+<li>Close resources (ResultSet, Statement, Connection) in <code>finally</code> block or use try-with-resources</li>
+<li>Keep DAO (Data Access Object) layer separate from servlet logic</li>
+</ul>
+</div>
+
+<div class="section" id="xml">
+<h2><span class="num">7</span> XML: Documents, Namespaces &amp; DTD</h2>
+<p><strong>XML (eXtensible Markup Language)</strong> is a markup language for storing and transporting data. It is self-descriptive, platform-independent, and widely used for configuration and data exchange.</p>
+
+<h3>XML Document Structure</h3>
+<pre>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;bookstore&gt;
+  &lt;book category="programming"&gt;
+    &lt;title&gt;Web Technologies&lt;/title&gt;
+    &lt;author&gt;John Doe&lt;/author&gt;
+    &lt;price currency="USD"&gt;39.99&lt;/price&gt;
+  &lt;/book&gt;
+&lt;/bookstore&gt;
+</pre>
+
+<h3>Well-Formed vs Valid XML</h3>
+<table>
+<tr><th>Well-Formed</th><th>Valid</th></tr>
+<tr><td>Follows XML syntax rules</td><td>Well-formed + conforms to DTD/Schema</td></tr>
+<tr><td>One root element, closing tags, attribute quotes</td><td>Structure matches declared rules</td></tr>
+<tr><td>Required for any XML parser</td><td>Required for data validation</td></tr>
+</table>
+
+<h3>XML Namespaces</h3>
+<p>Namespaces prevent element name conflicts when combining XML documents.</p>
+<pre>
+&lt;root&gt;
+  &lt;h:table xmlns:h="http://www.w3.org/TR/html4/"&gt;
+    &lt;h:tr&gt;&lt;h:td&gt;HTML Table&lt;/h:td&gt;&lt;/h:tr&gt;
+  &lt;/h:table&gt;
+
+  &lt;f:table xmlns:f="http://www.w3.org/furniture"&gt;
+    &lt;f:name&gt;Coffee Table&lt;/f:name&gt;
+  &lt;/f:table&gt;
+&lt;/root&gt;
+</pre>
+
+<h3>DTD (Document Type Definition)</h3>
+<p>DTD defines the legal structure of an XML document. It can be internal or external.</p>
+
+<pre>
+&lt;!DOCTYPE bookstore [
+  &lt;!ELEMENT bookstore (book+)&gt;
+  &lt;!ELEMENT book (title, author, price)&gt;
+  &lt;!ATTLIST book category CDATA #REQUIRED&gt;
+  &lt;!ELEMENT title (#PCDATA)&gt;
+  &lt;!ELEMENT author (#PCDATA)&gt;
+  &lt;!ELEMENT price (#PCDATA)&gt;
+  &lt;!ATTLIST price currency CDATA "USD"&gt;
+]&gt;
+</pre>
+
+<p><strong>DTD Components:</strong></p>
+<ul>
+<li><code>ELEMENT</code> - Defines elements and their content types (<code>#PCDATA</code>, children, <code>EMPTY</code>, <code>ANY</code>)</li>
+<li><code>ATTLIST</code> - Defines element attributes (type: CDATA, ID, etc.; modifiers: #REQUIRED, #IMPLIED, #FIXED)</li>
+<li>Occurrence indicators: <code>+</code> (one or more), <code>*</code> (zero or more), <code>?</code> (zero or one)</li>
+</ul>
+
+<h3>XML vs HTML</h3>
+<table>
+<tr><th>XML</th><th>HTML</th></tr>
+<tr><td>Designed to carry data</td><td>Designed to display data</td></tr>
+<tr><td>Tags are custom/self-defined</td><td>Tags are predefined</td></tr>
+<tr><td>Case-sensitive</td><td>Not case-sensitive</td></tr>
+<tr><td>Must be well-formed</td><td>Can have unclosed tags</td></tr>
+<tr><td>Used in configs, data exchange (REST, SOAP)</td><td>Used for web page structure</td></tr>
+</table>
+</div>
+
+<div class="section" id="ajax">
+<h2><span class="num">8</span> AJAX with XMLHttpRequest</h2>
+<p><strong>AJAX (Asynchronous JavaScript And XML)</strong> allows web pages to update asynchronously by exchanging data with the server behind the scenes. No page reload needed.</p>
+
+<h3>XMLHttpRequest Object</h3>
+<pre>
+// Step 1: Create XHR object
+const xhr = new XMLHttpRequest();
+
+// Step 2: Configure it
+xhr.open("GET", "http://localhost:8080/app/data", true);
+
+// Step 3: Define callback
+xhr.onreadystatechange = function() {
+  if (xhr.readyState === 4 && xhr.status === 200) {
+    document.getElementById("result").innerHTML = xhr.responseText;
+  }
+};
+
+// Step 4: Send request
+xhr.send();
+</pre>
+
+<h3>readyState Values</h3>
+<table>
+<tr><th>Value</th><th>State</th><th>Description</th></tr>
+<tr><td>0</td><td>UNSENT</td><td>open() not called yet</td></tr>
+<tr><td>1</td><td>OPENED</td><td>open() called</td></tr>
+<tr><td>2</td><td>HEADERS_RECEIVED</td><td>Headers received</td></tr>
+<tr><td>3</td><td>LOADING</td><td>Response body loading</td></tr>
+<tr><td>4</td><td>DONE</td><td>Request complete</td></tr>
+</table>
+
+<h3>AJAX with POST and JSON</h3>
+<pre>
+const xhr = new XMLHttpRequest();
+xhr.open("POST", "/api/login", true);
+xhr.setRequestHeader("Content-Type", "application/json");
+
+xhr.onload = function() {
+  if (xhr.status === 200) {
+    const response = JSON.parse(xhr.responseText);
+    console.log("Welcome, " + response.name);
+  }
+};
+
+const data = JSON.stringify({username: "alice", password: "pass123"});
+xhr.send(data);
+</pre>
+
+<h3>AJAX with Servlet</h3>
+<div class="example">
+<strong>Frontend (HTML + JS):</strong>
+<pre>
+&lt;input type="text" id="search" placeholder="Search..."&gt;
+&lt;div id="suggestions"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+document.getElementById("search").addEventListener("keyup", function() {
+  const query = this.value;
+  const xhr = new XMLHttpRequest();
+  xhr.open("GET", "/search?q=" + encodeURIComponent(query), true);
+  xhr.onload = function() {
+    document.getElementById("suggestions").innerHTML = xhr.responseText;
+  };
+  xhr.send();
+});
+&lt;/script&gt;
+</pre>
+</div>
+
+<div class="example">
+<strong>Backend (Servlet):</strong>
+<pre>
+@WebServlet("/search")
+public class SearchServlet extends HttpServlet {
+  protected void doGet(HttpServletRequest req, HttpServletResponse res)
+            throws ServletException, IOException {
+    String q = req.getParameter("q");
+    res.setContentType("text/html");
+    // Query database and return HTML suggestions
+    // ...
+  }
+}
+</pre>
+</div>
+
+<h3>AJAX vs Form Submit</h3>
+<table>
+<tr><th>Aspect</th><th>AJAX</th><th>Form Submit</th></tr>
+<tr><td>Page Reload</td><td>No</td><td>Yes (full or partial)</td></tr>
+<tr><td>User Experience</td><td>Smooth, dynamic</td><td>Page flash, slower</td></tr>
+<tr><td>Data Format</td><td>JSON, XML, HTML, text</td><td>URL-encoded or multipart</td></tr>
+<tr><td>Callback Handling</td><td>Yes (onreadystatechange)</td><td>Page loads response</td></tr>
+<tr><td>Use Case</td><td>Live search, form validation, chat</td><td>Traditional form submission</td></tr>
+</table>
+</div>
+
+<div class="section" id="real-life">
+<h2><span class="num">9</span> Use in Real Life</h2>
+<ul>
+<li><strong>Java Servlets</strong> - Power enterprise web apps (banking portals, ERP systems, government websites).</li>
+<li><strong>Session Management</strong> - E-commerce shopping carts, user login state, multi-step forms.</li>
+<li><strong>JDBC + Servlets</strong> - Data-driven web apps: user management, reports, CRUD portals.</li>
+<li><strong>XML</strong> - Configuration files (Spring, Maven), data exchange (SOAP web services, RSS feeds).</li>
+<li><strong>AJAX</strong> - Live search (Google), infinite scroll (Twitter), form validation, chat apps.</li>
+<li><strong>DTD</strong> - Legally required data formats in healthcare (HL7), publishing (DocBook).</li>
+</ul>
+</div>
+
+<div class="section" id="qa">
+<h2><span class="num">10</span> Exam-Focused Q&amp;A</h2>
+
+<div class="qa"><span class="q">Q1:</span> Explain the servlet lifecycle.<br><span class="a">A:</span> Load class &#8594; <code>init()</code> (once) &#8594; <code>service()</code> (per request, dispatches to doGet/doPost) &#8594; <code>destroy()</code> (once, before shutdown).</div>
+
+<div class="qa"><span class="q">Q2:</span> Difference between <code>doGet()</code> and <code>doPost()</code>?<br><span class="a">A:</span> doGet handles GET (data in URL, limited, cached). doPost handles POST (data in body, secure, no size limit).</div>
+
+<div class="qa"><span class="q">Q3:</span> What are the session tracking techniques?<br><span class="a">A:</span> HttpSession, Cookies, URL Rewriting, Hidden Form Fields. HttpSession is most commonly used.</div>
+
+<div class="qa"><span class="q">Q4:</span> How is a cookie different from HttpSession?<br><span class="a">A:</span> Cookie is stored client-side (browser), limited size. HttpSession is server-side, stores objects, identified by JSESSIONID cookie.</div>
+
+<div class="qa"><span class="q">Q5:</span> What is URL rewriting? When is it needed?<br><span class="a">A:</span> Appending session ID to URLs (<code>url;jsessionid=XYZ</code>). Used when cookies are disabled in the browser.</div>
+
+<div class="qa"><span class="q">Q6:</span> Explain the difference between forward and redirect.<br><span class="a">A:</span> Forward is server-side (same request, URL unchanged). Redirect is client-side (new request, URL changes, 302 status).</div>
+
+<div class="qa"><span class="q">Q7:</span> What is JDBC? How is it used in servlets?<br><span class="a">A:</span> JDBC connects Java to databases. In servlets: load driver, get connection, execute queries via PreparedStatement, process ResultSet.</div>
+
+<div class="qa"><span class="q">Q8:</span> What is well-formed XML vs valid XML?<br><span class="a">A:</span> Well-formed follows XML syntax (root, closing tags). Valid = well-formed + conforms to DTD/Schema rules.</div>
+
+<div class="qa"><span class="q">Q9:</span> What is the purpose of DTD?<br><span class="a">A:</span> Defines legal elements, attributes, and structure of an XML document. Used for validation and data exchange contracts.</div>
+
+<div class="qa"><span class="q">Q10:</span> What is AJAX? How does XMLHttpRequest work?<br><span class="a">A:</span> AJAX enables async server communication without page reload. XHR: <code>new XMLHttpRequest()</code> &#8594; <code>open()</code> &#8594; <code>onreadystatechange</code> &#8594; <code>send()</code>.</div>
+
+<div class="qa"><span class="q">Q11:</span> What are the readyState values in AJAX?<br><span class="a">A:</span> 0 (UNSENT), 1 (OPENED), 2 (HEADERS_RECEIVED), 3 (LOADING), 4 (DONE). We check <code>readyState === 4 &amp;&amp; status === 200</code>.</div>
+
+<div class="qa"><span class="q">Q12:</span> What is <code>@WebServlet</code> annotation?<br><span class="a">A:</span> Annotation introduced in Servlet 3.0 to replace web.xml mapping. Example: <code>@WebServlet("/login")</code> maps servlet to /login URL.</div>
+</div>
+
+<div class="section" id="videos">
+<h2><span class="num">11</span> YouTube Links</h2>
+<a class="video-link" href="https://youtu.be/7v_qKPe73Nk" target="_blank">Servlet Full Course</a>
+<a class="video-link" href="https://youtu.be/iKxT2VhQZJM" target="_blank">Servlet Lifecycle Explained</a>
+<a class="video-link" href="https://youtu.be/V2Vl7mWCq5k" target="_blank">JDBC with Servlets</a>
+<a class="video-link" href="https://youtu.be/qLbP0W7mFgk" target="_blank">XML &amp; DTD Tutorial</a>
+<a class="video-link" href="https://youtu.be/wIXtjG8yRMc" target="_blank">AJAX Crash Course</a>
+<a class="video-link hindi" href="https://youtu.be/j6I3AS0MMBk" target="_blank">Servlet &amp; JSP Hindi</a>
+</div>
+
+<div class="section" id="tricks">
+<h2><span class="num">12</span> Tricks to Remember</h2>
+<div class="trick-box">
+<strong>Servlet Lifecycle Mnemonic:</strong> "I See Daddy" &#8594; <strong>I</strong>nit, <strong>Se</strong>rvice, <strong>D</strong>estroy
+</div>
+
+<div class="trick-box">
+<strong>Session Techniques:</strong> "CHUR" &#8594; <strong>C</strong>ookies, <strong>H</strong>ttpSession, <strong>U</strong>RL Rewriting, Hidden form fields (forgot R).
+</div>
+
+<div class="trick-box">
+<strong>Forward vs Redirect:</strong>
+<ul>
+<li><strong>Forward</strong> = Internal transfer (like passing a file within office) - URL unchanged</li>
+<li><strong>Redirect</strong> = Client told to go elsewhere (like giving directions) - URL changes</li>
+</ul>
+</div>
+
+<div class="trick-box">
+<strong>AJAX readyState:</strong> "0 Open, 1 to Open, 2 Headers, 3 Loading, 4 Done"
+</div>
+
+<div class="trick-box">
+<strong>XML Rules:</strong> "ROCA" &#8594; <strong>R</strong>oot element, <strong>O</strong>pening/closing tags, <strong>C</strong>ase-sensitive, <strong>A</strong>ttributes quoted
+</div>
+
+<div class="trick-box">
+<strong>DTD Occurrence:</strong> <code>+</code> = "plus is more (one or more)", <code>*</code> = "star is many (zero or more)", <code>?</code> = "question (zero or one)"
+</div>
+</div>
+
+<div class="section" id="recap">
+<h2><span class="num">13</span> Quick Recap</h2>
+<table>
+<tr><th>Topic</th><th>Key Points</th></tr>
+<tr><td>Servlet Lifecycle</td><td>init() &#8594; service() (doGet/doPost) &#8594; destroy()</td></tr>
+<tr><td>HttpServletRequest</td><td>getParameter(), getSession(), getCookies(), getRequestDispatcher()</td></tr>
+<tr><td>HttpServletResponse</td><td>getWriter(), sendRedirect(), setContentType(), addCookie()</td></tr>
+<tr><td>Session Management</td><td>HttpSession (server), Cookies (client), URL Rewriting, Hidden Fields</td></tr>
+<tr><td>JDBC</td><td>DriverManager, Connection, PreparedStatement, ResultSet; use pooling in production</td></tr>
+<tr><td>XML</td><td>Self-descriptive data; well-formed (syntax) vs valid (DTD/Schema)</td></tr>
+<tr><td>Namespaces</td><td>Resolve element name conflicts using <code>xmlns</code> prefix</td></tr>
+<tr><td>DTD</td><td>Defines ELEMENT and ATTLIST rules; occurrences: +, *, ?</td></tr>
+<tr><td>AJAX</td><td>XMLHttpRequest; readyState (0-4); async server communication without page reload</td></tr>
+</table>
+</div>
+
+</div>
+</body>
+</html>

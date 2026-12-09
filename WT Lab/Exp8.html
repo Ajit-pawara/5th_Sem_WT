@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Exp 8 - JavaScript Event Handling</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI',sans-serif; background: linear-gradient(135deg,#0f172a,#1e293b); color: #e2e8f0; min-height: 100vh; padding: 20px; }
+.container { max-width: 1100px; margin: 0 auto; }
+.header { background: #1e293b; border:1px solid #334155; border-radius:16px; padding:30px 35px; margin-bottom:25px; text-align:center; }
+.header h1 { font-size:2rem; background:linear-gradient(135deg,#60a5fa,#a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:8px; }
+.header .sub { color:#94a3b8; font-size:0.95rem; }
+.co-badge { display:inline-block; background:linear-gradient(135deg,#1e40af,#7c3aed); color:#fff; padding:4px 16px; border-radius:20px; font-size:0.85rem; margin-top:8px; }
+.section { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:25px 30px; margin-bottom:20px; }
+.section:hover { box-shadow:0 8px 32px rgba(0,0,0,0.3); }
+.section h2 { font-size:1.4rem; font-weight:700; color:#60a5fa; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+.section h2 .num { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; background:#1e40af; border-radius:8px; font-size:14px; color:#fff; flex-shrink:0; }
+.section h3 { font-size:1.1rem; font-weight:600; color:#c7d2fe; margin:18px 0 10px; }
+.section p { color:#cbd5e1; margin-bottom:10px; }
+.section ul, .section ol { color:#cbd5e1; margin:8px 0 12px 20px; }
+table { width:100%; border-collapse:collapse; margin:14px 0; border-radius:10px; overflow:hidden; font-size:14px; }
+th { background:#1e40af; color:#bfdbfe; font-weight:600; padding:10px 14px; text-align:left; }
+td { padding:9px 14px; border-bottom:1px solid #334155; color:#cbd5e1; }
+tr:last-child td { border-bottom:none; }
+tr:hover td { background:#1a2a42; }
+tr:nth-child(even) td { background:#1a2538; }
+pre { background:#0f172a; padding:15px; border-radius:10px; overflow-x:auto; font-size:13px; color:#e2e8f0; border:1px solid #334155; margin:10px 0; }
+code { background:#1e293b; color:#a5b4fc; padding:2px 6px; border-radius:4px; font-size:0.9em; }
+.example { background:linear-gradient(135deg,#0f2e1a,#0a1f12); border-left:4px solid #22c55e; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.example strong { color:#86efac; }
+.highlight { background:linear-gradient(135deg,#2e1f0a,#1f1508); border-left:4px solid #f59e0b; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.highlight strong { color:#fcd34d; }
+.qa { background:linear-gradient(135deg,#1a1a2e,#16213e); border-left:4px solid #818cf8; padding:14px 18px; border-radius:0 10px 10px 0; margin:10px 0; }
+.qa strong { color:#a5b4fc; }
+.qa .q { color:#fbbf24; font-weight:600; }
+.qa .a { color:#86efac; }
+.trick-box { background:linear-gradient(135deg,#1e1b4b,#172554); border:1px solid #4338ca; padding:16px 20px; border-radius:10px; margin:14px 0; }
+.trick-box strong { color:#a5b4fc; }
+.trick-box ul { margin:6px 0 0 16px; }
+.video-link { display:inline-flex; align-items:center; gap:6px; background:#312e81; color:#a5b4fc; padding:6px 14px; border-radius:8px; font-size:13px; font-weight:600; text-decoration:none; margin:4px; transition:background 0.2s; }
+.video-link:hover { background:#4338ca; color:#e0e7ff; }
+.video-link.hindi { background:#7c3aed; color:#ddd6fe; }
+@media (max-width:600px) { .container { padding:16px; } .section { padding:20px; } table { font-size:12px; } th,td { padding:6px 8px; } }
+.demo-card { background:linear-gradient(135deg,#172554,#1e1b4b);border:1px solid #3730a3;border-radius:12px;padding:18px 22px;margin:14px 0; }
+.demo-card h3 { color:#a5b4fc;margin-bottom:12px; }
+.demo-card label { display:block;color:#cbd5e1;font-size:13px;margin:8px 0 3px; }
+.demo-card input, .demo-card select { background:#0f172a;border:1px solid #334155;color:#e2e8f0;padding:8px 12px;border-radius:6px;width:220px;font-size:13px; }
+.demo-card .btn { background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;border:none;padding:8px 20px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;margin-top:8px; }
+.demo-card .btn:hover { opacity:0.9; }
+.demo-card .btn.success { background:linear-gradient(135deg,#059669,#047857); }
+.demo-card .btn.warning { background:linear-gradient(135deg,#d97706,#b45309); }
+.hover-box { background:#0f172a;border:2px dashed #334155;border-radius:10px;padding:30px;text-align:center;font-size:16px;transition:all 0.3s;cursor:default;margin:10px 0; }
+.hover-box:hover { background:#1e3a5f;border-color:#60a5fa;transform:scale(1.02); }
+.event-log { background:#0f172a;border:1px solid #334155;border-radius:8px;padding:12px 16px;max-height:160px;overflow-y:auto;font-size:12px;font-family:monospace;margin:10px 0; }
+.event-log div { padding:3px 0;border-bottom:1px solid #1e293b;color:#94a3b8; }
+.event-log div:last-child { border-bottom:none;color:#86efac;font-weight:600; }
+.form-error { color:#f87171;font-size:13px;margin-top:4px;display:none; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>Experiment 8: JavaScript Event Handling</h1>
+<p class="sub">IT3510 &mdash; Web Technology Lab</p>
+<span class="co-badge">Exp 8 &bull; Events &amp; Listeners</span>
+</div>
+
+<div class="section">
+<h2><span class="num">1</span>Objective</h2>
+<p>To demonstrate JavaScript event handling by creating an interactive page that responds to <strong>click</strong>, <strong>mouseover</strong>, <strong>mouseout</strong>, and <strong>submit</strong> events. The page includes a live event log, hover effects on UI elements, and a form with real-time validation using <code>addEventListener</code>, the <code>event</code> object, and <code>preventDefault()</code>.</p>
+</div>
+
+<div class="section">
+<h2><span class="num">2</span>Theory</h2>
+<table>
+<tr><th>Concept</th><th>Description</th><th>Example</th></tr>
+<tr><td>Event</td><td>An action or occurrence detected by JavaScript (click, keypress, submit, etc.)</td><td><code>click</code>, <code>mouseover</code></td></tr>
+<tr><td><code>addEventListener()</code></td><td>Attaches an event handler to an element without overwriting existing handlers</td><td><code>el.addEventListener("click", fn)</code></td></tr>
+<tr><td><code>onclick</code> (inline)</td><td>Older way to assign event handler (one per event)</td><td><code>&lt;button onclick="fn()"&gt;</code></td></tr>
+<tr><td><code>event</code> object</td><td>Contains information about the event (target, type, coordinates, etc.)</td><td><code>e.target</code>, <code>e.clientX</code></td></tr>
+<tr><td><code>preventDefault()</code></td><td>Cancels the default behavior of an event (e.g., form submission)</td><td><code>e.preventDefault()</code></td></tr>
+<tr><td><code>stopPropagation()</code></td><td>Prevents event from bubbling up the DOM</td><td><code>e.stopPropagation()</code></td></tr>
+<tr><td>Event Bubbling</td><td>Event propagates from target element up to ancestors</td><td>Click on li &rarr; ul &rarr; body</td></tr>
+<tr><td>Event Capturing</td><td>Event propagates from root down to target element</td><td>Third argument <code>true</code> in addEventListener</td></tr>
+<tr><td>Mouse Events</td><td><code>click</code>, <code>dblclick</code>, <code>mouseover</code>, <code>mouseout</code>, <code>mousemove</code></td><td>Hover effects, drag-and-drop</td></tr>
+<tr><td>Keyboard Events</td><td><code>keydown</code>, <code>keyup</code>, <code>keypress</code></td><td>Form input validation</td></tr>
+<tr><td>Form Events</td><td><code>submit</code>, <code>focus</code>, <code>blur</code>, <code>change</code></td><td>Form validation</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2><span class="num">3</span>Program Code</h2>
+<pre>
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;Event Handling Demo&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;Event Handling Demo&lt;/h2&gt;
+
+&lt;button id="clickBtn"&gt;Click Me&lt;/button&gt;
+&lt;div id="hoverDiv" style="padding:20px;border:1px solid #ccc;margin:10px 0"&gt;Hover over me&lt;/div&gt;
+
+&lt;form id="myForm"&gt;
+  &lt;input type="text" id="name" placeholder="Name" required&gt;
+  &lt;input type="email" id="email" placeholder="Email" required&gt;
+  &lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;div id="eventLog"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+document.getElementById("clickBtn").addEventListener("click", function(e) {
+  document.getElementById("eventLog").innerHTML +=
+    "&lt;p&gt;Button clicked at (" + e.clientX + ", " + e.clientY + ")&lt;/p&gt;";
+});
+
+document.getElementById("hoverDiv").addEventListener("mouseover", function() {
+  this.style.background = "#e0f7fa";
+});
+document.getElementById("hoverDiv").addEventListener("mouseout", function() {
+  this.style.background = "";
+});
+
+document.getElementById("myForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+  alert("Submitted: " + name + ", " + email);
+});
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+</div>
+
+<div class="section">
+<h2><span class="num">4</span>Output &mdash; Live Demo</h2>
+
+<div class="demo-card">
+<h3>&#128640; Click Event</h3>
+<p style="color:#94a3b8;font-size:13px;margin-bottom:8px;">Click the button to fire a click event. The event object's coordinates are logged.</p>
+<button class="btn" id="clickBtn">Click Me</button>
+</div>
+
+<div class="demo-card">
+<h3>&#128065; Hover (Mouseover / Mouseout) Event</h3>
+<p style="color:#94a3b8;font-size:13px;margin-bottom:8px;">Move your mouse over the box below to see hover effects.</p>
+<div class="hover-box" id="hoverBox">&#8593; Hover Over Me &#8593;</div>
+</div>
+
+<div class="demo-card">
+<h3>&#128203; Form Submit Event (with Validation)</h3>
+<p style="color:#94a3b8;font-size:13px;margin-bottom:8px;">Submit validates fields and prevents default page reload using <code>preventDefault()</code>.</p>
+<form id="myForm">
+<label>Name:</label>
+<input type="text" id="name" placeholder="Enter your name" required>
+<div class="form-error" id="nameError">Name is required.</div>
+
+<label>Email:</label>
+<input type="email" id="email" placeholder="Enter your email" required>
+<div class="form-error" id="emailError">Valid email is required.</div>
+
+<div style="display:flex;gap:10px;margin-top:12px;">
+<button type="submit" class="btn success">Submit</button>
+<button type="reset" class="btn warning" id="resetBtn">Reset</button>
+</div>
+</form>
+</div>
+
+<div class="demo-card">
+<h3>&#128214; Live Event Log</h3>
+<div class="event-log" id="eventLog">
+<div>Events will be logged here...</div>
+</div>
+<button class="btn" onclick="clearLog()" style="font-size:12px;padding:4px 12px;margin-top:4px;">Clear Log</button>
+</div>
+
+<script>
+function logEvent(msg) {
+  let log = document.getElementById("eventLog");
+  let entry = document.createElement("div");
+  entry.textContent = "[" + new Date().toLocaleTimeString() + "] " + msg;
+  log.appendChild(entry);
+  log.scrollTop = log.scrollHeight;
+}
+function clearLog() {
+  document.getElementById("eventLog").innerHTML = "";
+}
+
+document.getElementById("clickBtn").addEventListener("click", function(e) {
+  logEvent("Click Event on button at (" + e.clientX + ", " + e.clientY + ") | target: " + e.target.tagName);
+});
+
+let hoverBox = document.getElementById("hoverBox");
+hoverBox.addEventListener("mouseover", function(e) {
+  this.style.background = "#1e3a5f";
+  this.style.borderColor = "#60a5fa";
+  this.style.transform = "scale(1.05)";
+  this.textContent = "\u2705 Mouse is over me!";
+  logEvent("mouseover on hoverBox");
+});
+hoverBox.addEventListener("mouseout", function(e) {
+  this.style.background = "#0f172a";
+  this.style.borderColor = "#334155";
+  this.style.transform = "scale(1)";
+  this.textContent = "\u2191 Hover Over Me \u2191";
+  logEvent("mouseout on hoverBox");
+});
+
+document.getElementById("myForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  let name = document.getElementById("name").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let valid = true;
+
+  document.getElementById("nameError").style.display = "none";
+  document.getElementById("emailError").style.display = "none";
+
+  if (name === "") {
+    document.getElementById("nameError").style.display = "block";
+    valid = false;
+  }
+  if (email === "" || !email.includes("@")) {
+    document.getElementById("emailError").style.display = "block";
+    valid = false;
+  }
+
+  if (valid) {
+    logEvent("Form submitted successfully - Name: " + name + ", Email: " + email);
+    alert("Form submitted!\nName: " + name + "\nEmail: " + email);
+  } else {
+    logEvent("Form validation failed - preventing default");
+  }
+});
+
+document.getElementById("resetBtn").addEventListener("click", function() {
+  document.getElementById("nameError").style.display = "none";
+  document.getElementById("emailError").style.display = "none";
+  logEvent("Form reset");
+});
+
+document.getElementById("name").addEventListener("focus", function() {
+  logEvent("Focus on Name field");
+});
+document.getElementById("email").addEventListener("focus", function() {
+  logEvent("Focus on Email field");
+});
+
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") {
+    logEvent("Key pressed: Escape");
+  }
+});
+</script>
+</div>
+
+<div class="section">
+<h2><span class="num">5</span>Real-Life Applications</h2>
+<ul>
+<li><strong>Interactive UIs:</strong> Buttons, menus, modals all use click events to trigger actions.</li>
+<li><strong>Hover Effects:</strong> Navigation menus, image galleries, tooltips rely on mouseover/mouseout.</li>
+<li><strong>Form Validation:</strong> Login/registration forms use submit events with validation before sending data.</li>
+<li><strong>E-commerce:</strong> Add to cart, quantity change, checkout all depend on various event handlers.</li>
+<li><strong>Games:</strong> Keyboard events for character movement, mouse events for aiming/shooting.</li>
+</ul>
+</div>
+
+<div class="section">
+<h2><span class="num">6</span>Viva Questions &amp; Answers</h2>
+<div class="qa"><p><span class="q">Q1:</span> What is the difference between <code>addEventListener</code> and the <code>onclick</code> attribute?</p><p><span class="a">A:</span> <code>addEventListener</code> allows multiple handlers for the same event and supports event capturing/bubbling. <code>onclick</code> only allows one handler per element and uses inline HTML.</p></div>
+<div class="qa"><p><span class="q">Q2:</span> What is event bubbling?</p><p><span class="a">A:</span> Event bubbling is the mechanism where an event triggered on a nested element propagates upward through its ancestors (child &rarr; parent &rarr; grandparent).</p></div>
+<div class="qa"><p><span class="q">Q3:</span> What does <code>event.preventDefault()</code> do?</p><p><span class="a">A:</span> It cancels the default browser action for that event, such as preventing a form from submitting or a link from navigating.</p></div>
+<div class="qa"><p><span class="q">Q4:</span> What does <code>event.stopPropagation()</code> do?</p><p><span class="a">A:</span> It stops the event from propagating further (bubbling or capturing), so parent elements do not receive the event.</p></div>
+<div class="qa"><p><span class="q">Q5:</span> How do you get the element that triggered an event?</p><p><span class="a">A:</span> Using <code>event.target</code> (the actual clicked element) or <code>event.currentTarget</code> (the element the listener is attached to).</p></div>
+<div class="qa"><p><span class="q">Q6:</span> What is the difference between event capturing and bubbling?</p><p><span class="a">A:</span> In capturing, the event travels from the root down to the target element. In bubbling, it travels from the target up to the root. By default, listeners use bubbling.</p></div>
+<div class="qa"><p><span class="q">Q7:</span> What is the <code>event</code> object?</p><p><span class="a">A:</span> An object automatically passed to event handlers containing properties like <code>type</code>, <code>target</code>, <code>clientX</code>, <code>clientY</code>, <code>key</code>, <code>preventDefault()</code>, etc.</p></div>
+<div class="qa"><p><span class="q">Q8:</span> Can you remove an event listener?</p><p><span class="a">A:</span> Yes, using <code>removeEventListener(type, handler)</code>. The handler function must be a named function (not anonymous) for removal to work.</p></div>
+</div>
+
+<div class="section">
+<h2><span class="num">7</span>YouTube Videos for Reference</h2>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+<span class="video-link">&#9654; JS Event Listeners Tutorial</span>
+<span class="video-link">&#9654; Form Validation with JS</span>
+<span class="video-link hindi">&#9654; JS Events Hindi</span>
+<span class="video-link">&#9654; Event Bubbling &amp; Capturing</span>
+</div>
+<p style="margin-top:10px;color:#64748b;font-size:0.85rem;">Search YouTube for: <em>"JavaScript event handling"</em> or <em>"addEventListener explained"</em></p>
+</div>
+
+<div class="section">
+<h2><span class="num">8</span>Important Tricks &amp; Tips</h2>
+<div class="trick-box">
+<strong>&#9889; Trick 1: Always use <code>addEventListener</code> over inline <code>onclick</code></strong>
+<ul><li><code>addEventListener</code> separates behavior from content, allows multiple handlers, and supports event capturing phase with the third argument.</li></ul>
+</div>
+<div class="trick-box">
+<strong>&#9889; Trick 2: Use event delegation for dynamic elements</strong>
+<ul><li>Attach a single listener to a parent element and use <code>event.target</code> to determine which child was clicked &mdash; works even for elements added later.</li></ul>
+</div>
+<div class="trick-box">
+<strong>&#9889; Trick 3: Always call <code>preventDefault()</code> at the start of form handlers</strong>
+<ul><li>Prevents page reload so you can validate first, show errors, and then decide whether to proceed with the submission.</li></ul>
+</div>
+</div>
+
+<div class="section">
+<h2><span class="num">9</span>Conclusion</h2>
+<p>This experiment provided a comprehensive demonstration of JavaScript event handling. A live interactive page was built featuring click events (with coordinate logging), mouseover/mouseout hover effects, and a fully validated form using the submit event with <code>preventDefault()</code>. The concepts of <code>addEventListener</code>, the <code>event</code> object, form validation, and real-time event logging were thoroughly explored. These event-driven programming techniques are essential for building responsive and interactive web applications.</p>
+</div>
+
+</div>
+</body>
+</html>

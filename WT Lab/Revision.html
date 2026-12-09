@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WT Lab — Complete Revision Guide</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Segoe UI',system-ui,-apple-system,sans-serif; background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%); color:#e2e8f0;line-height:1.7;min-height:100vh; }
+  .container { max-width:960px; margin:0 auto; padding:40px 24px 80px; }
+  .header { text-align:center; padding:48px 0 32px; border-bottom:1px solid #334155; margin-bottom:40px; }
+  .header h1 { font-size:28px; font-weight:800; background:linear-gradient(135deg,#60a5fa,#a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  .header p { color:#94a3b8; margin-top:8px; }
+  .header .badge { display:inline-block; background:#1e40af; color:#93c5fd; padding:4px 16px; border-radius:20px; font-size:13px; font-weight:600; margin-top:12px; }
+  .section { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:28px; margin-bottom:24px; transition:box-shadow 0.2s; }
+  .section:hover { box-shadow:0 8px 32px rgba(0,0,0,0.3); }
+  .section h2 { font-size:22px; font-weight:700; color:#60a5fa; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+  .section h2 .num { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; background:#1e40af; border-radius:8px; font-size:14px; color:#fff; flex-shrink:0; }
+  .section h3 { font-size:17px; font-weight:600; color:#c7d2fe; margin:16px 0 10px; }
+  .section p { color:#cbd5e1; margin-bottom:8px; }
+  .section ul,.section ol { color:#cbd5e1; margin:6px 0 10px 20px; }
+  .section li { margin:3px 0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; border-radius:10px; overflow:hidden; font-size:13px; }
+  th { background:#1e40af; color:#bfdbfe; font-weight:600; padding:8px 12px; text-align:left; }
+  td { padding:7px 12px; border-bottom:1px solid #334155; color:#cbd5e1; }
+  tr:last-child td { border-bottom:none; }
+  tr:nth-child(even) td { background:#1a2538; }
+  .trick-box { background:linear-gradient(135deg,#1e1b4b,#172554); border:1px solid #4338ca; padding:14px 18px; border-radius:10px; margin:10px 0; }
+  .trick-box strong { color:#a5b4fc; }
+  .trick-box ul { margin:4px 0 0 16px; }
+  .trick-box li { color:#c7d2fe; font-size:14px; }
+  .key { color:#fbbf24; font-weight:700; }
+  .def { color:#86efac; }
+  .formula { font-family:'Courier New',monospace; color:#22d3ee; background:#0a0f1a; padding:6px 12px; border-radius:6px; margin:6px 0; font-size:13px; }
+  .mini-table td { font-size:12px; padding:5px 8px; }
+  pre { background:#0f172a; padding:10px; border-radius:8px; overflow-x:auto; font-size:12px; color:#e2e8f0; border:1px solid #334155; margin:8px 0; }
+  code { color:#a5b4fc; }
+  @media (max-width:600px) {
+    .container { padding:16px; }
+    .section { padding:18px; }
+    table { font-size:11px; }
+    th,td { padding:5px 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Web Technology Lab — Complete Revision Guide</h1>
+    <p>All 12 Experiments: HTML → Web Services — Concepts + Code + Tricks</p>
+    <span class="badge">IT3510 — Last-Minute Revision</span>
+  </div>
+
+  <!-- EXP 1 -->
+  <div class="section">
+    <h2><span class="num">1</span> HTML Basics</h2>
+    <p><span class="key">HTML:</span> HyperText Markup Language — structure of web pages.</p>
+    <p><span class="key">Basic Structure:</span> <span class="def">&lt;!DOCTYPE html&gt;</span> → &lt;html&gt; → &lt;head&gt; (metadata, title) → &lt;body&gt; (content).</p>
+    <p><span class="key">Common Elements:</span> headings (h1-h6), p, a (anchor), img, ul/ol/li, div, span, table, form.</p>
+    <p><span class="key">Semantic HTML5:</span> header, nav, section, article, aside, footer, main.</p>
+    <div class="trick-box">
+      <strong>"HTML = structure of a webpage — like the skeleton"</strong><br>
+      Tags come in pairs: &lt;tagname&gt;content&lt;/tagname&gt;. Self-closing: &lt;br&gt;, &lt;img&gt;, &lt;input&gt;.
+    </div>
+  </div>
+
+  <!-- EXP 2 -->
+  <div class="section">
+    <h2><span class="num">2</span> CSS (Cascading Style Sheets)</h2>
+    <p><span class="key">3 Ways:</span> <span class="def">Inline</span> (style attribute), <span class="def">Internal</span> (&lt;style&gt; in head), <span class="def">External</span> (.css file via &lt;link&gt;).</p>
+    <p><span class="key">Selectors:</span> element (p), .class, #id, *, descendant (div p), child (div&gt;p), pseudo (:hover).</p>
+    <p><span class="key">Box Model:</span> Content → <span class="def">Padding</span> → <span class="def">Border</span> → <span class="def">Margin</span>.</p>
+    <p><span class="key">Layout:</span> <span class="def">Flexbox</span> (1D — row/col), <span class="def">Grid</span> (2D — rows &amp; cols), <span class="def">Float</span> (legacy).</p>
+    <pre>.container { display: flex; justify-content: center; align-items: center; }</pre>
+    <div class="trick-box">
+      <strong>"CSS = styling — like clothes and makeup for HTML"</strong><br>
+      Specificity: Inline > ID > Class > Element. !important overrides all.<br>
+      box-sizing: border-box includes padding & border in width.
+    </div>
+  </div>
+
+  <!-- EXP 3 -->
+  <div class="section">
+    <h2><span class="num">3</span> JavaScript Basics</h2>
+    <p><span class="key">JS:</span> Client-side scripting language for dynamic behavior.</p>
+    <p><span class="key">Data Types:</span> number, string, boolean, null, undefined, object, array.</p>
+    <p><span class="key">Functions:</span> <span class="def">function name() {}</span> or <span class="def">const f = () => {}</span>.</p>
+    <p><span class="key">Events:</span> onclick, onsubmit, onchange, onmouseover, onkeyup.</p>
+    <pre>document.getElementById("btn").onclick = function() { alert("Clicked!"); };</pre>
+    <div class="trick-box">
+      <strong>"JS = interactivity — makes pages respond to user"</strong><br>
+      var (function-scoped) vs let/const (block-scoped). Use === over == (strict equality).
+    </div>
+  </div>
+
+  <!-- EXP 4 -->
+  <div class="section">
+    <h2><span class="num">4</span> DOM Manipulation</h2>
+    <p><span class="key">DOM:</span> Document Object Model — tree representation of HTML.</p>
+    <p><span class="key">Select elements:</span></p>
+    <ul>
+      <li><span class="def">getElementById("id")</span> — single element</li>
+      <li><span class="def">querySelector(".class")</span> — first match (CSS selector)</li>
+      <li><span class="def">querySelectorAll("p")</span> — all matches (NodeList)</li>
+    </ul>
+    <p><span class="key">Manipulate:</span> .innerHTML, .textContent, .style, .classList, .setAttribute(), .appendChild().</p>
+    <div class="trick-box">
+      <strong>"DOM = HTML as a tree — JS can read, create, modify, delete"</strong><br>
+      document.createElement("div") + appendChild = dynamic HTML.<br>
+      Event delegation = add listener to parent, catch bubbling events.
+    </div>
+  </div>
+
+  <!-- EXP 5 -->
+  <div class="section">
+    <h2><span class="num">5</span> jQuery</h2>
+    <p><span class="key">jQuery:</span> "Write less, do more" — simplifies DOM, events, AJAX.</p>
+    <p><span class="key">Syntax:</span> <span class="def">$(selector).action()</span> — $("p").hide(), $(".box").fadeIn().</p>
+    <p><span class="key">Common methods:</span> .text(), .html(), .val(), .css(), .addClass(), .removeClass(), .toggle(), .on("click", fn).</p>
+    <pre>$("#btn").click(function() { $("p").toggle(); });</pre>
+    <div class="trick-box">
+      <strong>"jQuery = JS made easier — less typing, same result"</strong><br>
+      $(document).ready(function() { ... }) — wait for DOM to load before running code.<br>
+      Modern alternative: Vanilla JS with querySelector is often enough.
+    </div>
+  </div>
+
+  <!-- EXP 6 -->
+  <div class="section">
+    <h2><span class="num">6</span> Bootstrap</h2>
+    <p><span class="key">Bootstrap:</span> CSS framework for responsive, mobile-first websites.</p>
+    <p><span class="key">12-column Grid:</span> <span class="def">col-sm-6</span> (576px), col-md-4 (768px), col-lg-3 (992px), col-xl-2 (1200px).</p>
+    <p><span class="key">Components:</span> Navbar, Card, Button, Modal, Alert, Form, Badge, Carousel, Table.</p>
+    <pre>&lt;div class="container"&gt;&lt;div class="row"&gt;&lt;div class="col-md-6"&gt;Left&lt;/div&gt;&lt;div class="col-md-6"&gt;Right&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</pre>
+    <div class="trick-box">
+      <strong>"Bootstrap = ready-made CSS components — just add classes"</strong><br>
+      btn-primary, btn-danger, bg-dark, text-white, d-flex, mt-3 (margin-top).<br>
+      Include via CDN: &lt;link&gt; for CSS, &lt;script&gt; for JS bundle.
+    </div>
+  </div>
+
+  <!-- EXP 7 -->
+  <div class="section">
+    <h2><span class="num">7</span> PHP Basics</h2>
+    <p><span class="key">PHP:</span> Server-side scripting language for dynamic web pages.</p>
+    <p><span class="key">Syntax:</span> <span class="def">&lt;?php ... ?&gt;</span> — variables start with $, no type declaration needed.</p>
+    <table class="mini-table">
+      <tr><th>Concept</th><th>Example</th></tr>
+      <tr><td>Variables</td><td>$name = "John";</td></tr>
+      <tr><td>Arrays</td><td>$arr = array(1,2,3); or $arr = [1,2,3];</td></tr>
+      <tr><td>Associative</td><td>$user = ["name"=>"John", "age"=>25];</td></tr>
+      <tr><td>Functions</td><td>function add($a, $b) { return $a+$b; }</td></tr>
+      <tr><td>Superglobals</td><td>$_GET, $_POST, $_SESSION, $_SERVER, $_FILES</td></tr>
+    </table>
+    <div class="trick-box">
+      <strong>"PHP = server-side code embedded in HTML"</strong><br>
+      echo/print outputs HTML. Strings: '.' for concatenation, " " for variable interpolation.<br>
+      include/require — reuse code across files.
+    </div>
+  </div>
+
+  <!-- EXP 8 -->
+  <div class="section">
+    <h2><span class="num">8</span> PHP Forms &amp; MySQL</h2>
+    <p><span class="key">Form handling:</span> <span class="def">$_GET</span> (data in URL) vs <span class="def">$_POST</span> (data in body).</p>
+    <p><span class="key">MySQLi (improved):</span> Procedural or OOP.</p>
+    <pre>$conn = mysqli_connect("localhost", "user", "pass", "db");
+$result = mysqli_query($conn, "SELECT * FROM users");
+while($row = mysqli_fetch_assoc($result)) { echo $row["name"]; }</pre>
+    <p><span class="key">Prepared Statements:</span> Prevent SQL injection — bind_param with placeholders (?).</p>
+    <div class="trick-box">
+      <strong>"POST = form data hidden; GET = form data in URL"</strong><br>
+      Always use prepared statements for DB queries — NEVER concatenate user input into SQL.<br>
+      Password: use password_hash() + password_verify().
+    </div>
+  </div>
+
+  <!-- EXP 9 -->
+  <div class="section">
+    <h2><span class="num">9</span> AJAX</h2>
+    <p><span class="key">AJAX:</span> Asynchronous JavaScript and XML — update page without reload.</p>
+    <p><span class="key">How it works:</span> JS → XMLHttpRequest/fetch → Server → Response → Update DOM.</p>
+    <pre>fetch("api.php?name=John")
+  .then(res => res.text())
+  .then(data => document.getElementById("result").innerHTML = data);</pre>
+    <div class="trick-box">
+      <strong>"AJAX = talk to server without refreshing page"</strong><br>
+      XMLHttpRequest (old) vs fetch (modern). fetch returns Promise — cleaner syntax.<br>
+      Works with any data format: HTML, JSON, XML, plain text.
+    </div>
+  </div>
+
+  <!-- EXP 10 -->
+  <div class="section">
+    <h2><span class="num">10</span> XML</h2>
+    <p><span class="key">XML:</span> eXtensible Markup Language — self-descriptive data format.</p>
+    <pre>&lt;user&gt;
+  &lt;name&gt;John&lt;/name&gt;
+  &lt;age&gt;25&lt;/age&gt;
+&lt;/user&gt;</pre>
+    <p><span class="key">Rules:</span> Must have one root element, all tags closed, case-sensitive, attributes quoted.</p>
+    <p><span class="key">Parsing:</span> <span class="def">DOM</span> (tree, memory-heavy), <span class="def">SAX</span> (streaming, event-driven), <span class="def">SimpleXML</span> (PHP).</p>
+    <p><span class="key">XML Schema / DTD:</span> Define structure and validation rules for XML documents.</p>
+    <div class="trick-box">
+      <strong>"XML = custom tags for storing/transporting data"</strong><br>
+      XML vs HTML: XML carries data (custom tags), HTML displays data (fixed tags).<br>
+      XSLT = transform XML to another format (HTML, text).
+    </div>
+  </div>
+
+  <!-- EXP 11 -->
+  <div class="section">
+    <h2><span class="num">11</span> JSON</h2>
+    <p><span class="key">JSON:</span> JavaScript Object Notation — lightweight data interchange format.</p>
+    <pre>{ "name": "John", "age": 25, "hobbies": ["reading", "coding"] }</pre>
+    <p><span class="key">JS Methods:</span> <span class="def">JSON.stringify(obj)</span> → string, <span class="def">JSON.parse(str)</span> → object.</p>
+    <p><span class="key">JSON vs XML:</span> JSON is lighter, faster to parse, native to JS. XML is more verbose but supports schemas/namespaces.</p>
+    <div class="trick-box">
+      <strong>"JSON = JS object syntax as data format — most common in APIs"</strong><br>
+      JSON is to APIs what HTML is to web pages — the standard data format.<br>
+      All modern REST APIs return JSON by default.
+    </div>
+  </div>
+
+  <!-- EXP 12 -->
+  <div class="section">
+    <h2><span class="num">12</span> Web Services (REST/SOAP)</h2>
+    <p><span class="key">Web Service:</span> Communication between applications over the network.</p>
+    <table class="mini-table">
+      <tr><th>Aspect</th><th>REST</th><th>SOAP</th></tr>
+      <tr><td>Style</td><td>Architectural style</td><td>Protocol (XML-based)</td></tr>
+      <tr><td>Data format</td><td>JSON, XML, plain</td><td>XML only</td></tr>
+      <tr><td>Transport</td><td>HTTP only</td><td>HTTP, SMTP, JMS</td></tr>
+      <tr><td>Stateless</td><td>Yes (required)</td><td>Optional</td></tr>
+      <tr><td>WSDL</td><td>Not needed</td><td>Required</td></tr>
+      <tr><td>Use case</td><td>Public APIs, web/mobile</td><td>Enterprise, banking</td></tr>
+    </table>
+    <div class="trick-box">
+      <strong>"REST = resources + HTTP verbs; SOAP = XML envelope + WSDL"</strong><br>
+      REST: GET/POST/PUT/DELETE on /users, /users/1.<br>
+      REST is simpler, faster, widely adopted. SOAP is heavier but has built-in security (WS-Security).
+    </div>
+  </div>
+
+  <!-- MASTER TABLE -->
+  <div class="section" style="background:linear-gradient(135deg,#0f172a,#1e1b4b);border-color:#4338ca;">
+    <h2><span class="num">★</span> Master Cheat Sheet</h2>
+    <table>
+      <tr><th>#</th><th>Experiment</th><th>Key Concept</th></tr>
+      <tr><td>1</td><td>HTML</td><td>Semantic tags, forms, tables, multimedia</td></tr>
+      <tr><td>2</td><td>CSS</td><td>Selectors, Box Model, Flexbox, Grid, Media Queries</td></tr>
+      <tr><td>3</td><td>JavaScript</td><td>Variables, functions, events, data types</td></tr>
+      <tr><td>4</td><td>DOM</td><td>getElementById, querySelector, innerHTML, events</td></tr>
+      <tr><td>5</td><td>jQuery</td><td>$(selector).action(), DOM traversal, effects</td></tr>
+      <tr><td>6</td><td>Bootstrap</td><td>12-col grid, components (navbar, card, modal)</td></tr>
+      <tr><td>7</td><td>PHP Basics</td><td>Variables, arrays, functions, superglobals</td></tr>
+      <tr><td>8</td><td>PHP + MySQL</td><td>$_POST/$_GET, MySQLi, prepared statements</td></tr>
+      <tr><td>9</td><td>AJAX</td><td>fetch/XMLHttpRequest, async server communication</td></tr>
+      <tr><td>10</td><td>XML</td><td>Custom tags, DOM/SAX parsing, DTD/Schema</td></tr>
+      <tr><td>11</td><td>JSON</td><td>stringify/parse, lightweight data format</td></tr>
+      <tr><td>12</td><td>Web Services</td><td>REST (resource+verb) vs SOAP (XML envelope)</td></tr>
+    </table>
+  </div>
+
+  <div style="text-align:center;padding:20px;color:#475569;font-size:13px;">End of Revision Guide — Best of Luck!</div>
+</div>
+</body>
+</html>

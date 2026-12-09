@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiment 7 - Dynamic To-Do List</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; font-family: Arial, sans-serif; background: #eef4ff; color: #172554; padding: 32px 16px; }
+    .app { max-width: 700px; margin: auto; background: #ffffff; padding: 30px; border-radius: 14px; box-shadow: 0 10px 30px #17255420; }
+    h1 { margin: 0; color: #1d4ed8; font-size: 28px; }
+    .subtitle { color: #64748b; margin: 8px 0 24px; }
+    .add-area, .stats, .actions { display: flex; gap: 10px; }
+    .add-area { margin-bottom: 18px; }
+    input { flex: 1; min-width: 0; padding: 12px; border: 1px solid #93c5fd; border-radius: 8px; font-size: 16px; }
+    button { border: 0; border-radius: 7px; padding: 10px 14px; font-size: 14px; font-weight: bold; cursor: pointer; color: white; background: #2563eb; }
+    button:hover { filter: brightness(.9); }
+    .clear, .delete { background: #dc2626; }
+    .toggle { background: #059669; }
+    .edit { background: #d97706; }
+    .stats { margin: 14px 0; color: #475569; }
+    .stats span { background: #eff6ff; border-radius: 6px; padding: 8px 12px; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; margin: 8px 0; background: #f8fafc; border: 1px solid #dbeafe; border-radius: 8px; }
+    .item-text { flex: 1; cursor: pointer; word-break: break-word; }
+    .done { color: #64748b; text-decoration: line-through; }
+    .actions { flex-wrap: wrap; justify-content: flex-end; }
+    @media (max-width: 520px) { .add-area { flex-wrap: wrap; } .add-area input { flex-basis: 100%; } li { align-items: flex-start; } }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <h1>Experiment 7: Dynamic Content with JavaScript</h1>
+    <p class="subtitle">To-Do List using DOM Manipulation</p>
+
+    <div class="add-area">
+      <input id="taskInput" type="text" placeholder="Enter a new task" autocomplete="off">
+      <button onclick="addTask()">+ Add Task</button>
+      <button class="clear" onclick="clearAllTasks()">Clear All</button>
+    </div>
+
+    <div class="stats">
+      <span>Total: <strong id="totalCount">0</strong></span>
+      <span>Completed: <strong id="doneCount">0</strong></span>
+    </div>
+
+    <ul id="taskList"></ul>
+  </main>
+
+  <script>
+    function addTask() {
+      const input = document.getElementById("taskInput");
+      const text = input.value.trim();
+
+      if (text === "") {
+        alert("Please enter a task.");
+        return;
+      }
+
+      const listItem = document.createElement("li");
+      const taskText = document.createElement("span");
+      taskText.className = "item-text";
+      taskText.textContent = text;
+      taskText.onclick = function () {
+        taskText.classList.toggle("done");
+        updateStats();
+      };
+
+      const actionButtons = document.createElement("div");
+      actionButtons.className = "actions";
+
+      const completeButton = document.createElement("button");
+      completeButton.className = "toggle";
+      completeButton.textContent = "Complete";
+      completeButton.onclick = function () {
+        taskText.classList.toggle("done");
+        updateStats();
+      };
+
+      const editButton = document.createElement("button");
+      editButton.className = "edit";
+      editButton.textContent = "Edit";
+      editButton.onclick = function () {
+        const newText = prompt("Edit task:", taskText.textContent);
+        if (newText !== null && newText.trim() !== "") {
+          taskText.textContent = newText.trim();
+        }
+      };
+
+      const deleteButton = document.createElement("button");
+      deleteButton.className = "delete";
+      deleteButton.textContent = "Delete";
+      deleteButton.onclick = function () {
+        listItem.parentNode.removeChild(listItem);
+        updateStats();
+      };
+
+      actionButtons.appendChild(completeButton);
+      actionButtons.appendChild(editButton);
+      actionButtons.appendChild(deleteButton);
+      listItem.appendChild(taskText);
+      listItem.appendChild(actionButtons);
+      document.getElementById("taskList").appendChild(listItem);
+
+      input.value = "";
+      input.focus();
+      updateStats();
+    }
+
+    function clearAllTasks() {
+      const list = document.getElementById("taskList");
+      while (list.firstChild) {
+        list.removeChild(list.firstChild);
+      }
+      updateStats();
+    }
+
+    function updateStats() {
+      const tasks = document.querySelectorAll("#taskList li");
+      const completedTasks = document.querySelectorAll("#taskList .item-text.done");
+      document.getElementById("totalCount").textContent = tasks.length;
+      document.getElementById("doneCount").textContent = completedTasks.length;
+    }
+
+    document.getElementById("taskInput").addEventListener("keydown", function (event) {
+      if (event.key === "Enter") addTask();
+    });
+  </script>
+</body>
+</html>

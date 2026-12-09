@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 4 - JSP, Web Services, WSDL, SOAP, Struts | IT3514</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI',sans-serif; background: linear-gradient(135deg,#0f172a,#1e293b); color: #e2e8f0; min-height: 100vh; padding: 20px; }
+.container { max-width: 1100px; margin: 0 auto; }
+.header { background: #1e293b; border:1px solid #334155; border-radius:16px; padding:30px 35px; margin-bottom:25px; text-align:center; }
+.header h1 { font-size:2rem; background:linear-gradient(135deg,#60a5fa,#a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:8px; }
+.header .sub { color:#94a3b8; font-size:0.95rem; }
+.co-badge { display:inline-block; background:linear-gradient(135deg,#1e40af,#7c3aed); color:#fff; padding:4px 16px; border-radius:20px; font-size:0.85rem; margin-top:8px; }
+.section { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:25px 30px; margin-bottom:20px; }
+.section:hover { box-shadow:0 8px 32px rgba(0,0,0,0.3); }
+.section h2 { font-size:1.4rem; font-weight:700; color:#60a5fa; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+.section h2 .num { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; background:#1e40af; border-radius:8px; font-size:14px; color:#fff; flex-shrink:0; }
+.section h3 { font-size:1.1rem; font-weight:600; color:#c7d2fe; margin:18px 0 10px; }
+.section p { color:#cbd5e1; margin-bottom:10px; }
+.section ul, .section ol { color:#cbd5e1; margin:8px 0 12px 20px; }
+.section li { margin:4px 0; }
+table { width:100%; border-collapse:collapse; margin:14px 0; border-radius:10px; overflow:hidden; font-size:14px; }
+th { background:#1e40af; color:#bfdbfe; font-weight:600; padding:10px 14px; text-align:left; }
+td { padding:9px 14px; border-bottom:1px solid #334155; color:#cbd5e1; }
+tr:last-child td { border-bottom:none; }
+tr:hover td { background:#1a2a42; }
+tr:nth-child(even) td { background:#1a2538; }
+pre { background:#0f172a; padding:15px; border-radius:10px; overflow-x:auto; font-size:13px; color:#e2e8f0; border:1px solid #334155; margin:10px 0; }
+code { background:#1e293b; color:#a5b4fc; padding:2px 6px; border-radius:4px; font-size:0.9em; }
+.example { background:linear-gradient(135deg,#0f2e1a,#0a1f12); border-left:4px solid #22c55e; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.example strong { color:#86efac; }
+.highlight { background:linear-gradient(135deg,#2e1f0a,#1f1508); border-left:4px solid #f59e0b; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.highlight strong { color:#fcd34d; }
+.hack { background:linear-gradient(135deg,#2a0f0f,#1a0808); border-left:4px solid #ef4444; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.hack strong { color:#fca5a5; }
+.qa { background:linear-gradient(135deg,#1a1a2e,#16213e); border-left:4px solid #818cf8; padding:14px 18px; border-radius:0 10px 10px 0; margin:10px 0; }
+.qa strong { color:#a5b4fc; }
+.qa .q { color:#fbbf24; font-weight:600; }
+.qa .a { color:#86efac; }
+.trick-box { background:linear-gradient(135deg,#1e1b4b,#172554); border:1px solid #4338ca; padding:16px 20px; border-radius:10px; margin:14px 0; }
+.trick-box strong { color:#a5b4fc; }
+.trick-box ul { margin:6px 0 0 16px; }
+.trick-box li { color:#c7d2fe; }
+.video-link { display:inline-flex; align-items:center; gap:6px; background:#312e81; color:#a5b4fc; padding:6px 14px; border-radius:8px; font-size:13px; font-weight:600; text-decoration:none; margin:4px 4px 4px 0; transition:background 0.2s; }
+.video-link:hover { background:#4338ca; color:#e0e7ff; }
+.video-link.hindi { background:#7c3aed; color:#ddd6fe; }
+.video-link.hindi:hover { background:#6d28d9; }
+@media (max-width:600px) { .container { padding:16px; } .section { padding:20px; } table { font-size:12px; } th,td { padding:6px 8px; } }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>Unit 4: JSP, Web Services &amp; Struts</h1>
+<div class="sub">Jakarta Server Pages &bull; SOAP / WSDL &bull; Struts Framework</div>
+<div class="co-badge">CO3</div>
+</div>
+
+<div class="section">
+<h2><span class="num">T</span>Table of Contents</h2>
+<ol>
+<li>JSP Introduction &amp; Lifecycle</li>
+<li>Scriptlets, Expressions, Declarations, Directives</li>
+<li>JSP Implicit Objects</li>
+<li>JavaBeans with JSP</li>
+<li>MVC Architecture with JSP + Servlet</li>
+<li>Web Services &mdash; SOAP vs REST</li>
+<li>WSDL Structure</li>
+<li>SOAP Message Structure</li>
+<li>Struts Framework</li>
+<li>Real-Life Applications</li>
+<li>Q&amp;A</li>
+<li>YouTube References</li>
+<li>Tricks &amp; Tips</li>
+<li>Recap</li>
+</ol>
+</div>
+
+<div class="section">
+<h2><span class="num">1</span>JSP Introduction</h2>
+<p>JSP (Jakarta Server Pages, formerly JavaServer Pages) is a server-side technology that allows embedding Java code in HTML pages. JSP files are compiled into Servlets by the container at runtime.</p>
+<ul>
+<li><strong>Dynamic content:</strong> Generate HTML based on user input, databases, etc.</li>
+<li><strong>Separation of concerns:</strong> Designers work on HTML, developers on Java logic.</li>
+<li><strong>Platform independence:</strong> Runs on any Java EE compliant server (Tomcat, GlassFish).</li>
+</ul>
+
+<h3>JSP Lifecycle</h3>
+<table>
+<tr><th>Phase</th><th>Description</th></tr>
+<tr><td>1. Translation</td><td>JSP file converted to Servlet source (.java)</td></tr>
+<tr><td>2. Compilation</td><td>Servlet source compiled to .class</td></tr>
+<tr><td>3. Class Loading</td><td>Class loaded into memory</td></tr>
+<tr><td>4. Instantiation</td><td>Container creates instance (calls constructor)</td></tr>
+<tr><td>5. Initialization</td><td><code>jspInit()</code> called once</td></tr>
+<tr><td>6. Request Processing</td><td><code>_jspService()</code> called per request</td></tr>
+<tr><td>7. Destruction</td><td><code>jspDestroy()</code> called when page is undeployed</td></tr>
+</table>
+
+<div class="highlight"><strong>Lifecycle methods:</strong> Only <code>jspInit()</code> and <code>jspDestroy()</code> can be overridden by the developer. The <code>_jspService()</code> method is auto-generated by the container.</div>
+</div>
+
+<div class="section">
+<h2><span class="num">2</span>Scriptlets, Expressions, Declarations, Directives</h2>
+
+<h3>Scriptlet</h3>
+<p>A block of Java code placed inside <code>&lt;% %&gt;</code>. Anything written inside scriptlet goes into <code>_jspService()</code>.</p>
+<div class="example">
+<strong>Example:</strong><pre>
+&lt;%
+  String name = request.getParameter("user");
+  out.println("Hello " + name);
+%&gt;
+</pre>
+</div>
+
+<h3>Expression</h3>
+<p>Outputs a value directly to the response using <code>&lt;%= %&gt;</code>. No semicolon needed.</p>
+<div class="example">
+<strong>Example:</strong><pre>
+Today's date: &lt;%= new java.util.Date() %&gt;
+</pre>
+</div>
+
+<h3>Declaration</h3>
+<p>Declares methods or fields (placed outside <code>_jspService()</code>) using <code>&lt;%! %&gt;</code>.</p>
+<div class="example">
+<strong>Example:</strong><pre>
+&lt;%!
+  int count = 0;
+  public int getCount() { return ++count; }
+%&gt;
+Page visits: &lt;%= getCount() %&gt;
+</pre>
+</div>
+
+<h3>Directives</h3>
+<table>
+<tr><th>Directive</th><th>Syntax</th><th>Purpose</th></tr>
+<tr><td>page</td><td><code>&lt;%@ page ... %&gt;</code></td><td>Import, errorPage, session, buffer, isThreadSafe, etc.</td></tr>
+<tr><td>include</td><td><code>&lt;%@ include file="..." %&gt;</code></td><td>Include static resource at translation time</td></tr>
+<tr><td>taglib</td><td><code>&lt;%@ taglib uri="..." prefix="..." %&gt;</code></td><td>Custom tags / JSTL</td></tr>
+</table>
+
+<div class="example">
+<strong>Page directive example:</strong><pre>
+&lt;%@ page import="java.util.*, java.sql.*" contentType="text/html" session="true" errorPage="error.jsp" %&gt;
+</pre>
+</div>
+</div>
+
+<div class="section">
+<h2><span class="num">3</span>JSP Implicit Objects</h2>
+<p>Nine implicit objects available in JSP without explicit declaration:</p>
+<table>
+<tr><th>Object</th><th>Type</th><th>Scope</th><th>Purpose</th></tr>
+<tr><td>request</td><td>HttpServletRequest</td><td>Request</td><td>Client request data</td></tr>
+<tr><td>response</td><td>HttpServletResponse</td><td>Request</td><td>Send response to client</td></tr>
+<tr><td>out</td><td>JspWriter</td><td>Page</td><td>Write output to browser</td></tr>
+<tr><td>session</td><td>HttpSession</td><td>Session</td><td>Maintain state across requests</td></tr>
+<tr><td>application</td><td>ServletContext</td><td>Application</td><td>Shared across all users</td></tr>
+<tr><td>config</td><td>ServletConfig</td><td>Page</td><td>Init parameters</td></tr>
+<tr><td>pageContext</td><td>PageContext</td><td>Page</td><td>Access all scopes</td></tr>
+<tr><td>page</td><td>Object (this)</td><td>Page</td><td>Reference to current JSP</td></tr>
+<tr><td>exception</td><td>Throwable</td><td>Request</td><td>Error handling (errorPage)</td></tr>
+</table>
+
+<div class="example">
+<strong>Using session and request:</strong><pre>
+&lt;%
+  String u = request.getParameter("username");
+  session.setAttribute("user", u);
+  out.println("Welcome " + session.getAttribute("user"));
+%&gt;
+</pre>
+</div>
+</div>
+
+<div class="section">
+<h2><span class="num">4</span>JavaBeans with JSP</h2>
+<p>A JavaBean is a reusable Java class with a no-arg constructor, private properties, and public getters/setters (naming convention: <code>getXxx</code> / <code>setXxx</code>).</p>
+
+<h3>Cow.java &mdash; Example Bean</h3>
+<div class="example"><pre>
+package com.beans;
+public class Cow {
+  private int id;
+  private String name;
+  private String breed;
+  public Cow() {}
+  public int getId() { return id; }
+  public void setId(int id) { this.id = id; }
+  public String getName() { return name; }
+  public void setName(String n) { this.name = n; }
+  public String getBreed() { return breed; }
+  public void setBreed(String b) { this.breed = b; }
+}
+</pre></div>
+
+<h3>Using Bean in JSP</h3>
+<div class="example"><pre>
+&lt;jsp:useBean id="cow" class="com.beans.Cow" scope="session" /&gt;
+&lt;jsp:setProperty name="cow" property="name" value="Bossy" /&gt;
+&lt;jsp:setProperty name="cow" property="*" /&gt;  &lt;!-- auto from form --&gt;
+Name: &lt;jsp:getProperty name="cow" property="name" /&gt;
+</pre></div>
+
+<div class="highlight">
+<strong>Scope values:</strong> page, request, session, application. Use <code>property="*"</code> to auto-populate all matching request parameters.
+</div>
+</div>
+
+<div class="section">
+<h2><span class="num">5</span>MVC Architecture with JSP + Servlet</h2>
+<p><strong>Model-View-Controller</strong> pattern separates concerns:</p>
+<table>
+<tr><th>Component</th><th>Role</th><th>Technology</th></tr>
+<tr><td><strong>Model</strong></td><td>Business logic &amp; data</td><td>JavaBean, POJO, DAO</td></tr>
+<tr><td><strong>View</strong></td><td>Presentation (UI)</td><td>JSP, HTML, CSS</td></tr>
+<tr><td><strong>Controller</strong></td><td>Request handling &amp; flow</td><td>Servlet</td></tr>
+</table>
+
+<h3>Flow</h3>
+<ol>
+<li>Browser sends request to <strong>Servlet (Controller)</strong></li>
+<li>Servlet processes input, calls <strong>Model (Bean / DAO)</strong></li>
+<li>Servlet stores result in request/session scope</li>
+<li>Servlet forwards to <strong>JSP (View)</strong> via <code>RequestDispatcher</code></li>
+<li>JSP reads data from scope and renders HTML</li>
+</ol>
+
+<div class="example">
+<strong>Controller Servlet (doGet):</strong><pre>
+protected void doGet(HttpServletRequest r, HttpServletResponse s) {
+  String name = r.getParameter("name");
+  Cow c = CowDAO.findByName(name);
+  r.setAttribute("cow", c);
+  RequestDispatcher rd = r.getRequestDispatcher("cowView.jsp");
+  rd.forward(r, s);
+}
+</pre>
+<strong>View JSP:</strong><pre>
+&lt;jsp:useBean id="cow" type="com.beans.Cow" scope="request" /&gt;
+ID: &lt;jsp:getProperty name="cow" property="id" /&gt;&lt;br&gt;
+Name: ${cow.name}  &lt;!-- EL --&gt;
+</pre>
+</div>
+</div>
+
+<div class="section">
+<h2><span class="num">6</span>Web Services &mdash; SOAP vs REST</h2>
+<table>
+<tr><th>Feature</th><th>SOAP Web Service</th><th>REST Web Service</th></tr>
+<tr><td>Protocol</td><td>SOAP (XML-based)</td><td>HTTP (any format)</td></tr>
+<tr><td>Message Format</td><td>XML only</td><td>XML / JSON / Plain</td></tr>
+<tr><td>Transport</td><td>HTTP / SMTP / JMS</td><td>HTTP only</td></tr>
+<tr><td>WSDL</td><td>Required</td><td>Optional (WADL)</td></tr>
+<tr><td>State</td><td>Stateless</td><td>Stateless</td></tr>
+<tr><td>Performance</td><td>Slower (heavy XML)</td><td>Faster (lightweight)</td></tr>
+<tr><td>Security</td><td>WS-Security (built-in)</td><td>HTTPS / OAuth</td></tr>
+<tr><td>Discovery</td><td>UDDI</td><td>No standard</td></tr>
+<tr><td>Use Case</td><td>Enterprise, banking</td><td>Mobile apps, web APIs</td></tr>
+</table>
+
+<div class="highlight"><strong>Key difference:</strong> SOAP is a protocol with strict standards; REST is an architectural style using standard HTTP methods (GET, POST, PUT, DELETE).</div>
+</div>
+
+<div class="section">
+<h2><span class="num">7</span>WSDL Structure</h2>
+<p><strong>WSDL</strong> (Web Services Description Language) is an XML document describing a web service. Main elements:</p>
+<table>
+<tr><th>Element</th><th>Description</th><th>Example</th></tr>
+<tr><td><code>&lt;types&gt;</code></td><td>Data types used (XSD)</td><td><code>&lt;xsd:schema&gt;...&lt;/xsd:schema&gt;</code></td></tr>
+<tr><td><code>&lt;message&gt;</code></td><td>Abstract message definition</td><td>Function parameters</td></tr>
+<tr><td><code>&lt;portType&gt;</code></td><td>Abstract operation set (interface)</td><td>Equivalent to Java interface</td></tr>
+<tr><td><code>&lt;binding&gt;</code></td><td>Protocol &amp; data format for portType</td><td>SOAP binding, HTTP binding</td></tr>
+<tr><td><code>&lt;service&gt;</code></td><td>Collection of ports (endpoints)</td><td>URL where service lives</td></tr>
+</table>
+
+<div class="example">
+<strong>WSDL snippet:</strong><pre>
+&lt;definitions xmlns="http://schemas.xmlsoap.org/wsdl/"&gt;
+  &lt;types&gt;
+    &lt;xsd:schema&gt;
+      &lt;xsd:element name="getCowRequest" type="xsd:int"/&gt;
+      &lt;xsd:element name="getCowResponse" type="xsd:string"/&gt;
+    &lt;/xsd:schema&gt;
+  &lt;/types&gt;
+  &lt;message name="GetCowInput"&gt;
+    &lt;part name="id" element="getCowRequest"/&gt;
+  &lt;/message&gt;
+  &lt;portType name="CowServiceInterface"&gt;
+    &lt;operation name="getCow"&gt;
+      &lt;input message="GetCowInput"/&gt;
+      &lt;output message="GetCowOutput"/&gt;
+    &lt;/operation&gt;
+  &lt;/portType&gt;
+&lt;/definitions&gt;
+</pre></div>
+</div>
+
+<div class="section">
+<h2><span class="num">8</span>SOAP Message Structure</h2>
+<p><strong>SOAP</strong> (Simple Object Access Protocol) message is XML with:</p>
+<table>
+<tr><th>Element</th><th>Required?</th><th>Description</th></tr>
+<tr><td><code>&lt;Envelope&gt;</code></td><td>Yes</td><td>Root element that wraps the entire message</td></tr>
+<tr><td><code>&lt;Header&gt;</code></td><td>No</td><td>Optional metadata (auth, routing, transaction)</td></tr>
+<tr><td><code>&lt;Body&gt;</code></td><td>Yes</td><td>Actual data / method call</td></tr>
+<tr><td><code>&lt;Fault&gt;</code></td><td>No (inside Body)</td><td>Error information</td></tr>
+</table>
+
+<div class="example">
+<strong>SOAP Request:</strong><pre>
+&lt;soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"&gt;
+  &lt;soap:Header&gt;
+    &lt;auth:Token xmlns:auth="http://example.com/auth"&gt;abc123&lt;/auth:Token&gt;
+  &lt;/soap:Header&gt;
+  &lt;soap:Body&gt;
+    &lt;getCow xmlns="http://example.com/cows"&gt;
+      &lt;id&gt;42&lt;/id&gt;
+    &lt;/getCow&gt;
+  &lt;/soap:Body&gt;
+&lt;/soap:Envelope&gt;
+</pre>
+<strong>SOAP Response:</strong><pre>
+&lt;soap:Envelope ...&gt;
+  &lt;soap:Body&gt;
+    &lt;getCowResponse xmlns="http://example.com/cows"&gt;
+      &lt;name&gt;Bossy&lt;/name&gt;&lt;breed&gt;Holstein&lt;/breed&gt;
+    &lt;/getCowResponse&gt;
+  &lt;/soap:Body&gt;
+&lt;/soap:Envelope&gt;
+</pre></div>
+
+<div class="hack"><strong>Fault example:</strong> SOAP Fault has sub-elements: <code>faultcode</code>, <code>faultstring</code>, <code>faultactor</code>, <code>detail</code>.</div>
+</div>
+
+<div class="section">
+<h2><span class="num">9</span>Struts Framework</h2>
+<p>Apache Struts is an MVC framework for Java web applications. Key components:</p>
+<table>
+<tr><th>Component</th><th>Purpose</th></tr>
+<tr><td><strong>ActionServlet</strong></td><td>Central controller (Front Controller pattern). It intercepts all requests matching <code>*.do</code> pattern.</td></tr>
+<tr><td><strong>Action</strong></td><td>Contains business logic. The <code>execute()</code> method returns an <code>ActionForward</code>.</td></tr>
+<tr><td><strong>ActionForm</strong></td><td>JavaBean that captures form data. Validated via <code>validate()</code> method.</td></tr>
+<tr><td><strong>struts-config.xml</strong></td><td>Configuration file that maps requests to Actions and forwards to JSP pages.</td></tr>
+</table>
+
+<h3>Request Flow in Struts</h3>
+<ol>
+<li>Browser sends <code>/addCow.do</code></li>
+<li><strong>ActionServlet</strong> reads <code>struts-config.xml</code> and finds the matching <code>&lt;action&gt;</code> mapping</li>
+<li>ActionServlet populates <strong>ActionForm</strong> with request parameters</li>
+<li><code>validate()</code> runs; if errors, return to input page</li>
+<li><strong>Action.execute()</strong> is called, processes logic (e.g., saves to DB)</li>
+<li>Action returns <strong>ActionForward</strong>, which maps to a JSP page</li>
+<li>Servlet forwards request to the JSP for rendering</li>
+</ol>
+
+<div class="example">
+<strong>struts-config.xml mapping:</strong><pre>
+&lt;struts-config&gt;
+  &lt;form-beans&gt;
+    &lt;form-bean name="cowForm" type="com.struts.CowForm"/&gt;
+  &lt;/form-beans&gt;
+  &lt;action-mappings&gt;
+    &lt;action path="/addCow"
+            type="com.struts.AddCowAction"
+            name="cowForm"
+            input="/addCow.jsp"&gt;
+      &lt;forward name="success" path="/success.jsp"/&gt;
+      &lt;forward name="failure" path="/error.jsp"/&gt;
+    &lt;/action&gt;
+  &lt;/action-mappings&gt;
+&lt;/struts-config&gt;
+</pre>
+
+<strong>Action class:</strong><pre>
+public class AddCowAction extends Action {
+  public ActionForward execute(ActionMapping m, ActionForm f,
+      HttpServletRequest r, HttpServletResponse s) {
+    CowForm cf = (CowForm) f;
+    CowDAO.save(cf.getName(), cf.getBreed());
+    return m.findForward("success");
+  }
+}
+</pre></div>
+</div>
+
+<div class="section">
+<h2><span class="num">10</span>Real-Life Applications</h2>
+<ul>
+<li><strong>JSP:</strong> Dashboards, admin panels, e-commerce (older generation Java apps)</li>
+<li><strong>SOAP Web Services:</strong> Payment gateways (PayPal), airline booking systems (Sabre), banking APIs</li>
+<li><strong>WSDL:</strong> Used by tools like wsimport to auto-generate Java client stubs</li>
+<li><strong>Struts:</strong> Enterprise applications at Dell, IBM, financial institutions (legacy but still maintained)</li>
+</ul>
+</div>
+
+<div class="section">
+<h2><span class="num">11</span>Q&amp;A</h2>
+
+<div class="qa"><strong class="q">Q1:</strong> What is the difference between JSP and Servlet?</div>
+<div class="qa"><strong class="a">A:</strong> JSP is designed for presentation (HTML with embedded Java) while Servlets are Java classes for control logic. JSP is converted to a Servlet internally.</div>
+
+<div class="qa"><strong class="q">Q2:</strong> How does a JSP handle form data?</div>
+<div class="qa"><strong class="a">A:</strong> Using <code>request.getParameter("fieldName")</code> inside scriptlets or with <code>&lt;jsp:setProperty property="*"&gt;</code> for beans.</div>
+
+<div class="qa"><strong class="q">Q3:</strong> What is the scope of the <code>application</code> implicit object?</div>
+<div class="qa"><strong class="a">A:</strong> Application scope is shared across all users and all sessions. Data persists until the web app is restarted.</div>
+
+<div class="qa"><strong class="q">Q4:</strong> Can you write Java code in JSP?</div>
+<div class="qa"><strong class="a">A:</strong> Yes, using scriptlets <code>&lt;% %&gt;</code>, but best practice is to minimize Java in JSP and use JSTL/EL instead.</div>
+
+<div class="qa"><strong class="q">Q5:</strong> What is the <code>isThreadSafe</code> page directive?</div>
+<div class="qa"><strong class="a">A:</strong> When set to <code>false</code>, the JSP implements <code>SingleThreadModel</code> (deprecated) and processes one request at a time.</div>
+
+<div class="qa"><strong class="q">Q6:</strong> What is WSDL used for?</div>
+<div class="qa"><strong class="a">A:</strong> WSDL defines the contract of a web service &mdash; what operations are available, data types, protocol bindings, and endpoint URLs.</div>
+
+<div class="qa"><strong class="q">Q7:</strong> How does SOAP handle errors?</div>
+<div class="qa"><strong class="a">A:</strong> Through the SOAP Fault element within the Body, containing faultcode, faultstring, faultactor, and detail.</div>
+
+<div class="qa"><strong class="q">Q8:</strong> What is the role of ActionForm in Struts?</div>
+<div class="qa"><strong class="a">A:** ActionForm is a JavaBean that encapsulates form data. It provides validation via the <code>validate()</code> method before the Action is executed.</strong></div>
+
+<div class="qa"><strong class="q">Q9:</strong> What is the difference between <code>&lt;%@ include&gt;</code> and <code>&lt;jsp:include&gt;</code>?</div>
+<div class="qa"><strong class="a">A:</strong> <code>&lt;%@ include&gt;</code> is static inclusion at translation time (file content copied). <code>&lt;jsp:include&gt;</code> is dynamic at request time (output included).</div>
+
+<div class="qa"><strong class="q">Q10:</strong> Why is REST preferred over SOAP for mobile apps?</div>
+<div class="qa"><strong class="a">A:</strong> REST uses lightweight JSON, fewer resources, simpler caching, and native HTTP methods. SOAP XML parsing is heavy for mobile devices.</div>
+
+<div class="qa"><strong class="q">Q11:</strong> What is EL (Expression Language) in JSP?</div>
+<div class="qa"><strong class="a">A:</strong> EL syntax <code>${bean.property}</code> allows accessing JavaBeans without scriptlets. It is evaluated at runtime by the container.</div>
+
+<div class="qa"><strong class="q">Q12:</strong> What are the benefits of using Struts?</div>
+<div class="qa"><strong class="a">A:</strong> Centralized control (ActionServlet), declarative configuration (XML), form validation, tag libraries, and clear separation of MVC layers.</div>
+</div>
+
+<div class="section">
+<h2><span class="num">12</span>YouTube References</h2>
+<a class="video-link" href="https://youtu.be/jVEsFzl3m4c" target="_blank">JSP Lifecycle &amp; Basics</a>
+<a class="video-link" href="https://youtu.be/6fIubVb7GNI" target="_blank">JSP Implicit Objects</a>
+<a class="video-link" href="https://youtu.be/ZkMCBct3ZRg" target="_blank">JavaBeans with JSP</a>
+<a class="video-link" href="https://youtu.be/0HNYyi9LZ00" target="_blank">MVC with JSP &amp; Servlet</a>
+<a class="video-link hindi" href="https://youtu.be/QyFZYs2mOD0" target="_blank">SOAP vs REST (Hindi)</a>
+<a class="video-link" href="https://youtu.be/LlKjHvbhS3o" target="_blank">Struts Framework Tutorial</a>
+</div>
+
+<div class="section">
+<h2><span class="num">13</span>Tricks &amp; Tips</h2>
+<div class="trick-box">
+<strong>Pro Tips:</strong>
+<ul>
+<li><strong>Disable scriptlets:</strong> Add <code>&lt;jsp-property-group&gt;</code> in web.xml to disallow scriptlets entirely (forces EL + JSTL).</li>
+<li><strong>Auto-form fill:</strong> <code>&lt;jsp:setProperty property="*" /&gt;</code> matches all form fields to bean properties by name.</li>
+<li><strong>SOAP debugging:</strong> Use Chrome DevTools or Postman to inspect raw SOAP XML sent/received.</li>
+<li><strong>Struts DynaActionForm:</strong> Avoid creating separate ActionForm classes by configuring form properties directly in struts-config.xml.</li>
+<li><strong>JSP include performance:</strong> Use static <code>&lt;%@ include&gt;</code> for fixed components (header/footer) for better performance.</li>
+</ul>
+</div>
+</div>
+
+<div class="section">
+<h2><span class="num">14</span>Recap Table</h2>
+<table>
+<tr><th>Topic</th><th>Key Points</th></tr>
+<tr><td>JSP Lifecycle</td><td>Translate &rarr; Compile &rarr; init &rarr; service &rarr; destroy</td></tr>
+<tr><td>Scriptlet</td><td><code>&lt;% Java code %&gt;</code></td></tr>
+<tr><td>Expression</td><td><code>&lt;%= value %&gt;</code></td></tr>
+<tr><td>Declaration</td><td><code>&lt;%! method/variable %&gt;</code></td></tr>
+<tr><td>Directives</td><td>page, include, taglib</td></tr>
+<tr><td>Implicit Objects</td><td>9 objects: request, response, out, session, application, config, pageContext, page, exception</td></tr>
+<tr><td>JavaBeans</td><td>useBean, getProperty, setProperty</td></tr>
+<tr><td>MVC</td><td>Model = Bean, View = JSP, Controller = Servlet</td></tr>
+<tr><td>SOAP</td><td>XML protocol, Envelope + Header + Body</td></tr>
+<tr><td>WSDL</td><td>types, message, portType, binding, service</td></tr>
+<tr><td>Struts</td><td>ActionServlet, Action, ActionForm, struts-config.xml</td></tr>
+</table>
+</div>
+
+</div>
+</body>
+</html>

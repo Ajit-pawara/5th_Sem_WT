@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Networks Lab Viva | Questions & Answers</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2e;--panel2:#18233c;--text:#edf2ff;--muted:#aab7d2;--line:#2b3958;--accent:#78a9ff;--green:#4ade80;--red:#fb7185;--gold:#fbbf24}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#18274a 0,#0b1020 42%);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:22px 16px 50px}.hero{padding:25px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,#182746,#11192c);box-shadow:0 15px 40px #0003}
+h1{font-size:clamp(1.65rem,4vw,2.5rem);line-height:1.15;margin:0 0 10px}.hero p{color:var(--muted);margin:0}.pill{display:inline-block;margin-top:14px;border:1px solid #39517d;border-radius:999px;padding:5px 11px;color:#c7dcff;font-size:.88rem}
+.controls{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:18px;background:#10182b;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+input,select,button{font:inherit;border-radius:11px;border:1px solid #344563;background:#18233a;color:var(--text);padding:10px 12px;min-width:0}input::placeholder{color:#8999b8}button{cursor:pointer;transition:.15s}button:hover{border-color:var(--accent);transform:translateY(-1px)}button.primary{background:#315da8;border-color:#4778c7}button.good{border-color:#287b54;color:#a7f3c5}button.review{border-color:#9a4356;color:#ffc2cb}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.progress{height:9px;background:#222e47;border-radius:99px;overflow:hidden;margin:8px 0 5px}.bar{height:100%;width:0;background:linear-gradient(90deg,#60a5fa,#4ade80);transition:width .2s}.stats{color:var(--muted);font-size:.9rem}.section{margin-top:20px}.section h2{font-size:1.15rem;margin:0 0 10px;color:#c9dcff}.card{border:1px solid var(--line);border-radius:15px;background:rgba(18,26,46,.95);margin:10px 0;overflow:hidden}.qtop{display:flex;gap:12px;align-items:flex-start;padding:15px}.num{flex:none;width:31px;height:31px;border-radius:9px;background:#233657;color:#cfe0ff;display:grid;place-items:center;font-size:.85rem;font-weight:700}.qcontent{flex:1;min-width:0}.question{font-weight:650}.meta{font-size:.82rem;color:var(--muted);margin-top:5px}.stars{color:var(--gold);letter-spacing:1px}.answer{padding:0 16px 15px 58px;color:#d8e2f6}.answer strong{color:#a9caff}.cardBtns{padding:0 15px 14px 58px;display:flex;flex-wrap:wrap;gap:7px}.small{font-size:.84rem;padding:6px 10px}.status{font-size:.82rem;border-radius:999px;padding:3px 8px;margin-left:6px}.status.done{background:#123a2a;color:#9df2c2}.status.todo{background:#42212a;color:#ffb7c1}.hidden{display:none!important}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:15px}.checklist{background:#111a2c;border:1px solid var(--line);padding:16px;border-radius:16px;margin-top:24px}.checklist label{display:block;padding:6px 0;color:#d4def0}.checklist input{accent-color:#60a5fa;margin-right:8px}.foot{margin-top:22px;color:var(--muted);font-size:.85rem}
+@media(max-width:760px){.controls{grid-template-columns:1fr 1fr}.wrap{padding:13px 11px 35px}.hero{padding:19px}.qtop{padding:12px}.answer{padding:0 13px 13px 13px}.cardBtns{padding:0 13px 13px}.num{width:28px;height:28px}}
+@media(max-width:420px){.controls{grid-template-columns:1fr}.actions button{flex:1 1 44%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<h1>Computer Networks Lab Viva</h1>
+<p>Simple, professional answers for quick revision. Open a question to review its answer, mark your progress, and focus on important questions.</p>
+<span class="pill">135 Questions • Experiments 1–13 • Mobile friendly</span>
+</header>
+<div class="controls">
+<input id="search" type="search" placeholder="Search questions or answers…" aria-label="Search">
+<select id="experiment" aria-label="Choose experiment"><option value="all">All experiments</option></select>
+<select id="priority" aria-label="Filter priority"><option value="all">All priorities</option><option value="3">⭐⭐⭐ High priority</option><option value="2">⭐⭐ Medium and high</option><option value="1">⭐ All questions</option></select>
+<select id="statusFilter" aria-label="Filter progress"><option value="all">All progress</option><option value="todo">Need revision</option><option value="done">Got it</option></select>
+</div>
+<div class="actions">
+<button class="primary" id="toggleAll">Show all answers</button>
+<button id="revision">Show revision questions</button>
+<button id="shuffle">Shuffle questions</button>
+<button id="random">Random question</button>
+<button id="reset">Reset progress</button>
+</div>
+<div class="stats" id="stats">Loading questions…</div><div class="progress"><div class="bar" id="bar"></div></div>
+<div id="randomBox" class="card hidden"></div>
+<main id="list"></main>
+<div id="empty" class="empty hidden">No questions match these filters. Try another search or filter.</div>
+<section class="checklist">
+<h2>Last-night revision checklist</h2>
+<label><input type="checkbox"> Revise framing, bit stuffing, and byte stuffing.</label>
+<label><input type="checkbox"> Understand Hamming code and CRC differences.</label>
+<label><input type="checkbox"> Practise Go-Back-N and Selective Repeat.</label>
+<label><input type="checkbox"> Revise IPv4 subnetting, network ID, and broadcast address.</label>
+<label><input type="checkbox"> Trace Dijkstra’s shortest path step by step.</label>
+<label><input type="checkbox"> Compare TCP and UDP; know client/server socket basics.</label>
+<label><input type="checkbox"> Understand Wireshark filters and packet analysis.</label>
+<label><input type="checkbox"> Practise throughput, transmission delay, RIP, and OSPF.</label>
+</section>
+<p class="foot">Progress is kept only while this page remains open. Refreshing or closing the page resets question status. Numerical results are written explicitly so you can revise them directly.</p>
+</div>
+<script>
+const experiments = [
+{title:"Experiment 1 — Campus Network Survey", qs:[
+["What is a computer network?","A computer network is a group of interconnected devices that communicate and share data or resources.","3"],
+["What is a LAN?","A Local Area Network connects devices within a limited area, such as a laboratory, office, or building.","3"],
+["What is a WAN?","A Wide Area Network connects networks over large geographical areas. The Internet is the best-known example.","3"],
+["What is network topology?","Network topology describes how devices and links are arranged physically or logically in a network.","3"],
+["Name common network topologies.","Common topologies are bus, star, ring, mesh, tree, and hybrid.","2"],
+["What is a switch?","A switch connects devices in a LAN and forwards Ethernet frames using MAC addresses.","3"],
+["What is a router?","A router connects different IP networks and forwards packets using IP addresses and routing information.","3"],
+["What is an access point?","A wireless access point allows Wi-Fi devices to connect to a wired network.","2"],
+["What is an IP address?","An IP address is a logical address used to identify an interface and deliver packets across IP networks.","3"],
+["What is a MAC address?","A MAC address is a link-layer address used to identify a network interface on a local network.","3"],
+["Why is network documentation useful?","It records devices, connections, addresses, and services, making troubleshooting and maintenance easier.","2"],
+["What should a campus network survey record?","It should record network devices, topology, connection types, IP details where permitted, and observed connectivity issues.","2"]
+]},
+{title:"Experiment 2 — Network Connectivity Tools",qs:[
+["What is the purpose of ping?","Ping tests whether a destination responds to ICMP Echo Requests and reports round-trip time and packet loss.","3"],
+["What is traceroute or tracert?","It shows the sequence of network hops taken toward a destination, helping locate routing delays or failures.","3"],
+["What does ipconfig show?","On Windows, ipconfig displays IP configuration such as IPv4 address, subnet mask, and default gateway.","3"],
+["What does ifconfig show?","On systems where it is available, ifconfig displays or configures network interfaces and their addresses.","2"],
+["What does ip addr show in Linux?","The command displays network interfaces and their assigned IP addresses.","2"],
+["What does nslookup do?","nslookup queries DNS to find records such as the IP address associated with a domain name.","3"],
+["What does netstat help identify?","It displays network connections, listening ports, and related network statistics, depending on options and operating system.","2"],
+["What is DNS?","The Domain Name System translates domain names into IP addresses and provides other naming records.","3"],
+["What is a default gateway?","A default gateway is the router used to send traffic to destinations outside the local IP network.","3"],
+["What is packet loss?","Packet loss occurs when transmitted packets fail to reach their destination, potentially reducing network quality.","2"],
+["What is latency?","Latency is the time taken for data to travel between endpoints; it is often measured as round-trip time.","3"],
+["Why might ping fail even when a host is working?","A firewall or network policy may block ICMP, so a failed ping does not always mean the host is offline.","2"]
+]},
+{title:"Experiment 3 — Framing and Bit Stuffing",qs:[
+["What is framing?","Framing divides a continuous bit stream into identifiable units called frames at the data-link layer.","3"],
+["Why is framing needed?","Framing helps the receiver identify where each data unit starts and ends.","3"],
+["Name common framing methods.","Common methods include character count, byte stuffing, bit stuffing, and physical-layer coding violations.","2"],
+["What is byte stuffing?","Byte stuffing inserts an escape byte before data bytes that could otherwise be mistaken for frame-control bytes.","3"],
+["What is bit stuffing?","Bit stuffing inserts a 0 after five consecutive 1s in the data so the flag pattern is not accidentally produced.","3"],
+["Which protocols use bit stuffing?","HDLC uses bit stuffing. PPP may use bit-stuffed framing in its bit-synchronous mode; USB also uses bit stuffing in relevant signaling.","2"],
+["Does Ethernet use HDLC-style bit stuffing?","No. Standard Ethernet does not use HDLC-style bit stuffing to delimit frames.","3"],
+["What is a frame flag?","A frame flag is a special bit pattern used to mark frame boundaries, such as 01111110 in HDLC.","3"],
+["What is the result of stuffing 1111111111?","Insert a 0 after each group of five consecutive 1s: 111110111110.","3"],
+["What is the receiver’s role in bit destuffing?","The receiver removes the inserted 0 after five consecutive 1s to recover the original data.","2"],
+["What is the difference between byte and bit stuffing?","Byte stuffing inserts escape bytes into byte-oriented data; bit stuffing inserts individual bits into a bit stream.","3"],
+["At which OSI layer is framing performed?","Framing is a data-link-layer function, which is Layer 2 of the OSI model.","3"]
+]},
+{title:"Experiment 4 — Error Detection and Correction: Hamming Code and CRC",qs:[
+["What is error detection?","Error detection determines whether received data may have been corrupted during transmission or storage.","3"],
+["What is error correction?","Error correction identifies and repairs certain errors without requiring the sender to retransmit the data.","3"],
+["What is Hamming code?","Hamming code adds parity bits at specific positions so a receiver can locate and correct a single-bit error.","3"],
+["What is the role of parity bits?","Parity bits check selected bit positions to help determine whether an error has occurred.","3"],
+["How many parity bits are needed for m data bits?","Choose r such that 2^r ≥ m + r + 1. This provides enough syndrome values to identify a single-bit error.","2"],
+["Can standard Hamming code correct multiple-bit errors?","The basic Hamming code corrects one-bit errors. It does not reliably correct arbitrary multiple-bit errors; an extended version can detect two-bit errors.","3"],
+["What is CRC?","Cyclic Redundancy Check (CRC) uses polynomial division over binary data to calculate a check remainder for error detection.","3"],
+["Does CRC correct errors?","No. CRC detects many transmission errors, but it does not itself correct them. Recovery usually needs retransmission or another mechanism.","3"],
+["What is the CRC remainder for data 1101 with generator 1011?","Append three zeros and divide using modulo-2 division. The remainder is 001, so the transmitted codeword is 1101001.","3"],
+["What is the CRC remainder for data 1001 with generator 1101?","Using modulo-2 division after appending three zeros, the remainder is 011.","3"],
+["What is the Hamming codeword for data 1011 in this lab’s convention?","The expected codeword is 0110011. Follow the parity-position and bit-order convention specified in the practical.","3"],
+["What is the Hamming codeword for data 1100 in this lab’s convention?","The expected codeword is 0111100. Hamming code bit order can vary, so use the convention taught in your practical.","2"]
+]},
+{title:"Experiment 5 — Go-Back-N and Selective Repeat",qs:[
+["What is a sliding-window protocol?","A sliding-window protocol allows multiple frames to be sent before acknowledgements arrive, improving link utilization.","3"],
+["What is Go-Back-N ARQ?","Go-Back-N allows several outstanding frames; after a loss or error, the sender retransmits the missing frame and subsequent frames in the window.","3"],
+["What is Selective Repeat ARQ?","Selective Repeat retransmits only the frames that are lost or damaged, while correctly received frames can be buffered.","3"],
+["What does ARQ stand for?","ARQ stands for Automatic Repeat reQuest, a method that uses acknowledgements and retransmissions for reliable delivery.","3"],
+["What happens if frame 2 is lost in Go-Back-N?","The receiver discards out-of-order frames under the usual Go-Back-N rules, and the sender retransmits frame 2 and the following outstanding frames, such as 3, 4, and 5.","3"],
+["Why does Go-Back-N retransmit later frames?","Its receiver generally accepts only the next expected frame, so later out-of-order frames are not retained for delivery.","2"],
+["How does Selective Repeat handle a lost frame?","It retransmits the missing frame only; other correctly received frames may be stored until the gap is filled.","3"],
+["Which protocol is more bandwidth-efficient after isolated loss?","Selective Repeat is generally more efficient because it avoids retransmitting correctly received later frames.","2"],
+["What is an acknowledgement (ACK)?","An ACK is a control message indicating that data or a sequence of data has been received as expected.","3"],
+["What is a timeout in ARQ?","A timeout occurs when an expected acknowledgement does not arrive within the set interval, prompting recovery such as retransmission.","2"],
+["What is the main trade-off of Selective Repeat?","It reduces unnecessary retransmissions but requires more buffering and more complex sequence-number management.","2"],
+["Why are sequence numbers used?","Sequence numbers identify frames, preserve order, and help detect duplicate or missing frames.","3"]
+]},
+{title:"Experiment 6 — IP Addressing, MAC Addressing and Subnetting",qs:[
+["What is IPv4?","IPv4 is an Internet Protocol version that uses 32-bit addresses, commonly written as four decimal octets.","3"],
+["What is a subnet mask?","A subnet mask identifies which bits of an IPv4 address represent the network prefix and which represent host addresses.","3"],
+["What does CIDR notation /26 mean?","/26 means the first 26 bits are the network prefix, leaving 6 host bits in an IPv4 address.","3"],
+["Find the network address for 192.168.1.130/26.","The subnet mask is 255.255.255.192. The network address is 192.168.1.128.","3"],
+["Find the broadcast address for 192.168.1.130/26.","The broadcast address is 192.168.1.191.","3"],
+["What is the usable host range for 192.168.1.130/26?","The usable host range is 192.168.1.129 through 192.168.1.190.","3"],
+["How many usable hosts are in a /26 subnet?","There are 64 total addresses. Subtracting network and broadcast addresses gives 62 usable host addresses.","3"],
+["What is the difference between an IP and MAC address?","An IP address provides logical addressing for routing between networks; a MAC address is used for delivery on a local link.","3"],
+["What is a private IPv4 address?","A private IPv4 address is reserved for internal networks and is not directly routed across the public Internet.","2"],
+["What is DHCP?","Dynamic Host Configuration Protocol automatically provides settings such as IP address, subnet mask, gateway, and DNS server.","3"],
+["What is ARP?","Address Resolution Protocol maps an IPv4 address to a link-layer MAC address on a local network.","3"],
+["What is a broadcast address?","An IPv4 broadcast address sends a packet to all hosts in the corresponding subnet.","2"]
+]},
+{title:"Experiment 7 — Dijkstra’s Shortest Path Algorithm",qs:[
+["What is a graph in networking?","A graph models a network using vertices for devices and edges for links between them.","3"],
+["What is a weighted graph?","A weighted graph assigns a numerical cost to each edge, such as distance, delay, or link cost.","2"],
+["What does Dijkstra’s algorithm calculate?","It calculates shortest-path costs from a source vertex to all reachable vertices when edge weights are non-negative.","3"],
+["What is a shortest path?","A shortest path is a route whose total edge cost is the minimum among available routes between two vertices.","3"],
+["What is the first step in Dijkstra’s algorithm?","Set the source distance to zero and all other distances to infinity; mark all vertices unvisited.","3"],
+["How is the next vertex selected?","Select the unvisited vertex with the smallest tentative distance, then relax its outgoing edges.","3"],
+["What does relaxation mean?","Relaxation checks whether reaching a neighbor through the current vertex gives a lower total cost and updates its distance if it does.","2"],
+["Can Dijkstra’s algorithm handle negative edge weights?","No. Dijkstra’s algorithm assumes non-negative edge weights; Bellman–Ford can handle negative weights when there is no reachable negative cycle.","3"],
+["What is the shortest route from A to F in this lab example?","The expected route is A → B → E → F, with total cost 7.","3"],
+["What is a routing table?","A routing table stores destination prefixes and information used to choose the next hop or outgoing interface.","2"],
+["What is the difference between a path and a path cost?","A path is the sequence of vertices or links; its path cost is the sum of the weights along that route.","2"],
+["Where is shortest-path calculation useful?","It is used in routing and network optimization to choose low-cost paths between network nodes.","2"]
+]},
+{title:"Experiment 8 — TCP and UDP Socket Programming",qs:[
+["What is a socket?","A socket is a software endpoint used by a program to send or receive data over a network.","3"],
+["What is a server socket?","A server socket listens for incoming connection requests or datagrams on a specified address and port.","3"],
+["What is a client socket?","A client socket initiates communication with a server or sends data to a remote endpoint.","2"],
+["What is TCP?","Transmission Control Protocol is connection-oriented and provides reliable, ordered delivery of a byte stream.","3"],
+["What is UDP?","User Datagram Protocol is connectionless and sends datagrams without guaranteeing delivery, ordering, or duplicate protection.","3"],
+["Give two differences between TCP and UDP.","TCP provides reliable ordered byte-stream delivery and uses a connection; UDP sends independent datagrams with lower protocol overhead and no delivery guarantee.","3"],
+["What is a port number?","A port number identifies an application endpoint on a host and helps the operating system deliver data to the correct process.","3"],
+["What does bind() do?","bind() associates a socket with a local IP address and port number.","2"],
+["What does listen() do in TCP?","listen() marks a bound TCP socket as passive so it can queue incoming connection requests.","2"],
+["What does accept() do?","accept() accepts a pending TCP connection and returns a new socket for communicating with that client.","3"],
+["What does recv() or recvfrom() do?","These functions receive data from a socket; recvfrom() also provides the sender address for datagram communication.","2"],
+["Why must the server and client use compatible ports and protocols?","They must target the correct endpoint and use the same transport protocol so the operating system can deliver the communication properly.","2"]
+]},
+{title:"Experiment 9 — Network Packet Analysis with Wireshark",qs:[
+["What is Wireshark?","Wireshark is a packet analyzer that captures and displays network traffic for troubleshooting, learning, and protocol analysis.","3"],
+["What is packet capture?","Packet capture records network packets observed on a selected interface for later inspection or live analysis.","3"],
+["What is a capture filter?","A capture filter limits which packets are collected, reducing the traffic stored in a capture file.","2"],
+["What is a display filter?","A display filter controls which captured packets are shown without deleting other packets from the capture.","3"],
+["Give an example of a display filter for DNS.","Use `dns` to display packets recognized as DNS traffic.","2"],
+["How can you filter traffic for a particular IP?","A display filter such as `ip.addr == 192.168.1.10` shows IPv4 packets where that address is the source or destination.","2"],
+["What information can packet details show?","Packet details can show protocol layers, addresses, ports, flags, lengths, and protocol-specific fields.","3"],
+["What is a TCP three-way handshake?","It establishes a TCP connection using SYN, SYN-ACK, and ACK messages.","3"],
+["What does DNS traffic reveal?","It can show DNS queries and responses, including requested names and returned records when visible in the capture.","2"],
+["Should packet colors be memorized?","No. Wireshark coloring rules are configurable. Focus on packet fields, protocol meaning, and filters rather than memorizing colors.","3"],
+["Why might encrypted application data be unreadable?","Encryption such as TLS protects application content, so a capture may show metadata and encrypted records rather than readable messages.","2"],
+["What ethical rule applies to packet capture?","Capture only traffic you are authorized to inspect and follow institutional policy and applicable law.","3"]
+]},
+{title:"Experiment 10 — Throughput and Transmission Delay",qs:[
+["What is bandwidth?","Bandwidth is the capacity of a communication link, commonly expressed in bits per second.","3"],
+["What is throughput?","Throughput is the actual rate at which data is successfully transferred over a network.","3"],
+["What is goodput?","Goodput is the rate of useful application data delivered, excluding protocol overhead and retransmitted data.","2"],
+["How do you calculate throughput?","Throughput = amount of data transferred ÷ transfer time. Convert units consistently before calculating.","3"],
+["A 20 MB file transfers in 10 seconds. What is the throughput?","Using decimal units, 20 MB = 160 megabits. 160 Mb ÷ 10 s = 16 Mbps.","3"],
+["What is transmission delay?","Transmission delay is the time required to place all bits of a packet onto the link: packet size in bits divided by link rate in bits per second.","3"],
+["What is the transmission delay of 1500 bytes on a 10 Mbps link?","1500 bytes × 8 = 12,000 bits. 12,000 ÷ 10,000,000 = 0.0012 seconds, or 1.2 ms.","3"],
+["What is propagation delay?","Propagation delay is the time for a signal to travel through the physical medium from sender to receiver.","2"],
+["What is round-trip time (RTT)?","RTT is the time taken for a signal or packet to go to a destination and for a response to return.","3"],
+["What is packet loss?","Packet loss is the percentage or number of packets that do not reach the destination successfully.","2"],
+["Why can throughput be lower than bandwidth?","Congestion, protocol overhead, retransmissions, interference, and endpoint limitations can reduce actual throughput.","2"],
+["What is the difference between Mbps and MB/s?","Mbps means megabits per second; MB/s means megabytes per second. One byte is eight bits, so 8 Mbps is about 1 MB/s before overhead.","3"]
+]},
+{title:"Experiment 11 — NetSim: Wired-to-Wireless Network",qs:[
+["What is NetSim?","NetSim is a network simulation tool used to model network topologies, protocols, and traffic behavior.","3"],
+["What is a network simulation?","A network simulation models network devices and communication in software so behavior can be studied without building the entire physical network.","2"],
+["What is the difference between wired and wireless links?","Wired links use physical media such as copper or fiber; wireless links transmit signals through the air using radio waves.","3"],
+["What is a wireless access point in a simulation?","It provides a wireless connection between Wi-Fi stations and the network infrastructure.","2"],
+["Why observe packet flow in NetSim?","Packet-flow observations help verify connectivity and understand how packets move through devices and links.","2"]
+]},
+{title:"Experiment 12 — RIP and OSPF Routing",qs:[
+["What is a routing protocol?","A routing protocol allows routers to exchange information and select routes to destination networks.","3"],
+["What is RIP?","Routing Information Protocol is a distance-vector routing protocol that uses hop count as its metric.","3"],
+["What is OSPF?","Open Shortest Path First is a link-state routing protocol that calculates routes using link-state information and a shortest-path algorithm.","3"],
+["What is RIP’s maximum usable hop count?","RIP treats 15 hops as reachable; a metric of 16 means the destination is unreachable.","3"],
+["Give one difference between RIP and OSPF.","RIP uses hop count and periodically shares distance-vector information; OSPF uses link-state information and computes shortest paths based on link costs.","3"]
+]},
+{title:"Experiment 13 — Network File Sharing Application",qs:[
+["What is network file sharing?","Network file sharing allows authorized users or devices to access files stored on another computer over a network.","3"],
+["What is a client-server model?","In a client-server model, a client requests a service or resource and a server processes the request and returns a response.","3"],
+["Why is authentication important in file sharing?","Authentication verifies a user’s identity before access is granted, helping prevent unauthorized use.","3"],
+["What is the difference between authentication and authorization?","Authentication verifies who a user is; authorization determines which resources or actions that user is allowed to access.","3"],
+["How can shared files be protected?","Use authentication, least-privilege permissions, secure communication, input validation, and careful error handling.","3"]
+]}
+];
+
+const $ = id => document.getElementById(id);
+let status = {};
+let opened = {};
+let showRevisionOnly = false;
+let shuffledIds = null;
+let randomItem = null;
+let allOpen = false;
+let idCounter = 0;
+experiments.forEach((e,i)=>{$('experiment').add(new Option(e.title, String(i)))});
+const allQuestions = [];
+experiments.forEach((e,ei)=>e.qs.forEach((q,qi)=>allQuestions.push({id:`${ei}-${qi}`,ei,qi,exp:e.title,q:q[0],a:q[1],stars:Number(q[2])})));
+
+function visibleQuestions(){
+ let arr = allQuestions.slice();
+ const exp=$('experiment').value, priority=$('priority').value, sf=$('statusFilter').value, term=$('search').value.trim().toLowerCase();
+ if(exp!=='all') arr=arr.filter(x=>String(x.ei)===exp);
+ if(priority!=='all') arr=arr.filter(x=>x.stars>=Number(priority));
+ if(sf!=='all') arr=arr.filter(x=>(status[x.id]||'todo')===sf);
+ if(showRevisionOnly) arr=arr.filter(x=>(status[x.id]||'todo')==='todo');
+ if(term) arr=arr.filter(x=>(x.q+' '+x.a+' '+x.exp).toLowerCase().includes(term));
+ if(shuffledIds) { const order=new Map(shuffledIds.map((id,i)=>[id,i])); arr.sort((a,b)=>(order.get(a.id)??9999)-(order.get(b.id)??9999)); }
+ return arr;
+}
+function cardHTML(x,idx,forceOpen=false){
+ const isOpen=forceOpen||allOpen||opened[x.id];
+ const st=status[x.id]||'todo';
+ return `<article class="card" id="card-${x.id}">
+ <div class="qtop"><div class="num">${idx+1}</div><div class="qcontent">
+ <div class="question">${escapeHTML(x.q)} <span class="status ${st==='done'?'done':'todo'}">${st==='done'?'Got it':'Need revision'}</span></div>
+ <div class="meta">${escapeHTML(x.exp)} · <span class="stars">${'⭐'.repeat(x.stars)}</span></div>
+ </div></div>
+ <div class="answer ${isOpen?'':'hidden'}"><strong>Answer:</strong> ${escapeHTML(x.a)}</div>
+ <div class="cardBtns"><button class="small" onclick="toggleAnswer('${x.id}')">${isOpen?'Hide answer':'Show answer'}</button>
+ <button class="small good" onclick="mark('${x.id}','done')">✓ Got it</button>
+ <button class="small review" onclick="mark('${x.id}','todo')">↻ Need revision</button></div>
+ </article>`;
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(){
+ const arr=visibleQuestions();
+ $('list').innerHTML='';
+ if(!arr.length){$('empty').classList.remove('hidden');}else{$('empty').classList.add('hidden');}
+ let currentExp=null, section=null, index=0;
+ arr.forEach(x=>{
+   if(x.exp!==currentExp){currentExp=x.exp;section=document.createElement('section');section.className='section';section.innerHTML=`<h2>${escapeHTML(currentExp)}</h2><div class="cards"></div>`;$('list').appendChild(section);}
+   section.querySelector('.cards').insertAdjacentHTML('beforeend',cardHTML(x,index++));
+ });
+ const done=allQuestions.filter(x=>status[x.id]==='done').length;
+ $('stats').textContent=`Showing ${arr.length} of ${allQuestions.length} questions · ${done} marked Got it · ${allQuestions.length-done} to revise`;
+ $('bar').style.width=(done/allQuestions.length*100)+'%';
+ $('toggleAll').textContent=allOpen?'Hide all answers':'Show all answers';
+ $('revision').textContent=showRevisionOnly?'Show all progress':'Show revision questions';
+}
+function toggleAnswer(id){opened[id]=!opened[id];render();}
+function mark(id,val){status[id]=val;render();}
+window.toggleAnswer=toggleAnswer;window.mark=mark;
+$('search').addEventListener('input',render);$('experiment').addEventListener('change',render);$('priority').addEventListener('change',render);$('statusFilter').addEventListener('change',render);
+$('toggleAll').onclick=()=>{allOpen=!allOpen;render();};
+$('revision').onclick=()=>{showRevisionOnly=!showRevisionOnly;$('statusFilter').value='all';render();};
+$('shuffle').onclick=()=>{shuffledIds=allQuestions.map(x=>x.id).sort(()=>Math.random()-.5);render();};
+$('random').onclick=()=>{
+ const arr=visibleQuestions(); if(!arr.length)return;
+ randomItem=arr[Math.floor(Math.random()*arr.length)];
+ $('randomBox').classList.remove('hidden');
+ $('randomBox').innerHTML=cardHTML(randomItem,1,true);
+ $('randomBox').scrollIntoView({behavior:'smooth',block:'start'});
+};
+$('reset').onclick=()=>{if(confirm('Reset all question progress for this session?')){status={};opened={};allOpen=false;showRevisionOnly=false;shuffledIds=null;$('statusFilter').value='all';render();}};
+render();
+</script>
+</body>
+</html>

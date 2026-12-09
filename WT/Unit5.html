@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 5 - PHP, MySQL, ASP.NET, Node.js, MERN/MEAN | IT3514</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI',sans-serif; background: linear-gradient(135deg,#0f172a,#1e293b); color: #e2e8f0; min-height: 100vh; padding: 20px; }
+.container { max-width: 1100px; margin: 0 auto; }
+.header { background: #1e293b; border:1px solid #334155; border-radius:16px; padding:30px 35px; margin-bottom:25px; text-align:center; }
+.header h1 { font-size:2rem; background:linear-gradient(135deg,#60a5fa,#a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:8px; }
+.header .sub { color:#94a3b8; font-size:0.95rem; }
+.co-badge { display:inline-block; background:linear-gradient(135deg,#1e40af,#7c3aed); color:#fff; padding:4px 16px; border-radius:20px; font-size:0.85rem; margin-top:8px; }
+.section { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:25px 30px; margin-bottom:20px; }
+.section:hover { box-shadow:0 8px 32px rgba(0,0,0,0.3); }
+.section h2 { font-size:1.4rem; font-weight:700; color:#60a5fa; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+.section h2 .num { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; background:#1e40af; border-radius:8px; font-size:14px; color:#fff; flex-shrink:0; }
+.section h3 { font-size:1.1rem; font-weight:600; color:#c7d2fe; margin:18px 0 10px; }
+.section p { color:#cbd5e1; margin-bottom:10px; }
+.section ul, .section ol { color:#cbd5e1; margin:8px 0 12px 20px; }
+.section li { margin:4px 0; }
+table { width:100%; border-collapse:collapse; margin:14px 0; border-radius:10px; overflow:hidden; font-size:14px; }
+th { background:#1e40af; color:#bfdbfe; font-weight:600; padding:10px 14px; text-align:left; }
+td { padding:9px 14px; border-bottom:1px solid #334155; color:#cbd5e1; }
+tr:last-child td { border-bottom:none; }
+tr:hover td { background:#1a2a42; }
+tr:nth-child(even) td { background:#1a2538; }
+pre { background:#0f172a; padding:15px; border-radius:10px; overflow-x:auto; font-size:13px; color:#e2e8f0; border:1px solid #334155; margin:10px 0; }
+code { background:#1e293b; color:#a5b4fc; padding:2px 6px; border-radius:4px; font-size:0.9em; }
+.example { background:linear-gradient(135deg,#0f2e1a,#0a1f12); border-left:4px solid #22c55e; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.example strong { color:#86efac; }
+.highlight { background:linear-gradient(135deg,#2e1f0a,#1f1508); border-left:4px solid #f59e0b; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.highlight strong { color:#fcd34d; }
+.hack { background:linear-gradient(135deg,#2a0f0f,#1a0808); border-left:4px solid #ef4444; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.hack strong { color:#fca5a5; }
+.qa { background:linear-gradient(135deg,#1a1a2e,#16213e); border-left:4px solid #818cf8; padding:14px 18px; border-radius:0 10px 10px 0; margin:10px 0; }
+.qa strong { color:#a5b4fc; }
+.qa .q { color:#fbbf24; font-weight:600; }
+.qa .a { color:#86efac; }
+.trick-box { background:linear-gradient(135deg,#1e1b4b,#172554); border:1px solid #4338ca; padding:16px 20px; border-radius:10px; margin:14px 0; }
+.trick-box strong { color:#a5b4fc; }
+.trick-box ul { margin:6px 0 0 16px; }
+.trick-box li { color:#c7d2fe; }
+.video-link { display:inline-flex; align-items:center; gap:6px; background:#312e81; color:#a5b4fc; padding:6px 14px; border-radius:8px; font-size:13px; font-weight:600; text-decoration:none; margin:4px 4px 4px 0; transition:background 0.2s; }
+.video-link:hover { background:#4338ca; color:#e0e7ff; }
+.video-link.hindi { background:#7c3aed; color:#ddd6fe; }
+.video-link.hindi:hover { background:#6d28d9; }
+@media (max-width:600px) { .container { padding:16px; } .section { padding:20px; } table { font-size:12px; } th,td { padding:6px 8px; } }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>Unit 5: PHP, MySQL &amp; Modern Web Stacks</h1>
+<div class="sub">PHP &bull; MySQL &bull; ASP.NET &bull; Node.js &bull; MERN/MEAN</div>
+<div class="co-badge">CO3</div>
+</div>
+
+<div class="section">
+<h2><span class="num">T</span>Table of Contents</h2>
+<ol>
+<li>PHP Basics (Syntax, Variables, Superglobals)</li>
+<li>PHP Arrays, Functions, Pattern Matching</li>
+<li>PHP Forms, Files, Cookies, Sessions</li>
+<li>MySQL with PHP (CRUD)</li>
+<li>WAP / WML Overview</li>
+<li>ASP.NET Introduction</li>
+<li>Node.js &amp; Express.js</li>
+<li>MERN vs MEAN Stack</li>
+<li>Real-Life Applications</li>
+<li>Q&amp;A</li>
+<li>YouTube References</li>
+<li>Tricks &amp; Tips</li>
+<li>Recap</li>
+</ol>
+</div>
+
+<div class="section">
+<h2><span class="num">1</span>PHP Basics</h2>
+<p><strong>PHP</strong> (Hypertext Preprocessor) is a server-side scripting language embedded in HTML. Files have <code>.php</code> extension.</p>
+
+<h3>Syntax</h3>
+<div class="example"><pre>
+&lt;?php
+  // Single-line comment
+  #  Shell-style comment
+  /* Multi-line comment */
+  echo "Hello, World!";
+  $greeting = "Namaste";  // variables start with $
+  $count = 42;
+  $pi = 3.14;
+  $isActive = true;
+?&gt;
+</pre></div>
+
+<h3>Superglobals</h3>
+<table>
+<tr><th>Superglobal</th><th>Purpose</th></tr>
+<tr><td><code>$_GET</code></td><td>Collects URL query string parameters</td></tr>
+<tr><td><code>$_POST</code></td><td>Collects form data sent via POST</td></tr>
+<tr><td><code>$_REQUEST</code></td><td>Collects both GET and POST data</td></tr>
+<tr><td><code>$_SESSION</code></td><td>Session variables stored on server</td></tr>
+<tr><td><code>$_COOKIE</code></td><td>Cookie data stored on client</td></tr>
+<tr><td><code>$_FILES</code></td><td>Uploaded file data</td></tr>
+<tr><td><code>$_SERVER</code></td><td>Server / execution environment info</td></tr>
+<tr><td><code>$_ENV</code></td><td>Environment variables</td></tr>
+</table>
+
+<div class="example">
+<strong>Using superglobals:</strong><pre>
+&lt;?php
+  $name = $_GET['name'] ?? 'Guest';
+  echo "Hello $name!";
+  // http://site.com/welcome.php?name=Robin
+?&gt;
+</pre></div>
+
+<div class="highlight"><strong>Null coalescing operator (??):</strong> PHP 7+ feature. <code>$var = $_GET['key'] ?? 'default';</code> avoids undefined index notices.</div>
+</div>
+
+<div class="section">
+<h2><span class="num">2</span>PHP Arrays, Functions, Pattern Matching</h2>
+
+<h3>Arrays</h3>
+<div class="example"><pre>
+&lt;?php
+  // Indexed array
+  $colors = ["Red", "Green", "Blue"];
+  echo $colors[0]; // Red
+
+  // Associative array
+  $cow = ["id" => 1, "name" => "Bossy", "breed" => "Holstein"];
+  echo $cow["name"]; // Bossy
+
+  // Multidimensional
+  $farm = [
+    ["name" => "Bossy", "age" => 5],
+    ["name" => "Bella", "age" => 3]
+  ];
+  echo $farm[1]["name"]; // Bella
+
+  // Array functions
+  array_push($colors, "Yellow");
+  sort($colors);
+  echo count($colors);
+  print_r($colors);
+?&gt;
+</pre></div>
+
+<h3>Functions</h3>
+<div class="example"><pre>
+&lt;?php
+  function greet($name = "World") {
+    return "Hello $name!";
+  }
+  echo greet("Robin"); // Hello Robin!
+
+  // Variable scope
+  $x = 10;
+  function test() {
+    global $x;  // access global
+    echo $GLOBALS['x'];
+  }
+?&gt;
+</pre></div>
+
+<h3>Pattern Matching</h3>
+<div class="example"><pre>
+&lt;?php
+  $str = "The cow is in the barn";
+
+  // preg_match — returns 1 if pattern found
+  if (preg_match("/cow/i", $str)) {
+    echo "Found cow!";
+  }
+
+  // preg_replace
+  $result = preg_replace("/cow/", "buffalo", $str);
+  echo $result; // The buffalo is in the barn
+
+  // preg_split
+  $parts = preg_split("/\s+/", $str);
+  print_r($parts); // Array of words
+?&gt;
+</pre></div>
+</div>
+
+<div class="section">
+<h2><span class="num">3</span>PHP Forms, Files, Cookies, Sessions</h2>
+
+<h3>Form Handling</h3>
+<div class="example"><pre>
+&lt;!-- form.html --&gt;
+&lt;form method="POST" action="process.php"&gt;
+  Name: &lt;input type="text" name="username"&gt;
+  Age: &lt;input type="number" name="age"&gt;
+  &lt;input type="submit" value="Submit"&gt;
+&lt;/form&gt;
+
+&lt;?php // process.php
+  if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $name = htmlspecialchars($_POST["username"]);
+    $age = (int)$_POST["age"];
+    echo "Welcome $name, you are $age years old.";
+  }
+?&gt;
+</pre></div>
+
+<div class="hack"><strong>Security:</strong> Always use <code>htmlspecialchars()</code> to prevent XSS attacks when displaying user input.</div>
+
+<h3>File Upload</h3>
+<div class="example"><pre>
+&lt;form method="POST" enctype="multipart/form-data"&gt;
+  &lt;input type="file" name="cowPic"&gt;
+  &lt;input type="submit" value="Upload"&gt;
+&lt;/form&gt;
+
+&lt;?php
+  if (isset($_FILES["cowPic"])) {
+    $target = "uploads/" . basename($_FILES["cowPic"]["name"]);
+    move_uploaded_file($_FILES["cowPic"]["tmp_name"], $target);
+    echo "File uploaded to $target";
+  }
+?&gt;
+</pre></div>
+
+<h3>Cookies</h3>
+<div class="example"><pre>
+&lt;?php
+  // Set cookie (expires in 1 hour)
+  setcookie("username", "Robin", time() + 3600, "/");
+  // Read cookie
+  echo $_COOKIE["username"] ?? "Not set";
+  // Delete cookie
+  setcookie("username", "", time() - 3600, "/");
+?&gt;
+</pre></div>
+
+<h3>Sessions</h3>
+<div class="example"><pre>
+&lt;?php
+  session_start();
+  $_SESSION["user_id"] = 42;
+  $_SESSION["role"] = "admin";
+  echo $_SESSION["user_id"]; // 42
+  // Destroy session
+  session_destroy();
+?&gt;
+</pre></div>
+
+<div class="highlight"><strong>Cookies vs Sessions:</strong> Cookies stored on client (size limit 4KB); Sessions stored on server (more secure, larger capacity). Session ID sent via cookie.</div>
+</div>
+
+<div class="section">
+<h2><span class="num">4</span>MySQL with PHP (CRUD)</h2>
+
+<h3>Connection</h3>
+<div class="example"><pre>
+&lt;?php
+  $conn = mysqli_connect("localhost", "root", "", "cow_farm");
+  if (!$conn) {
+    die("Connection failed: " . mysqli_connect_error());
+  }
+  echo "Connected successfully";
+?&gt;
+</pre></div>
+
+<h3>CRUD Operations</h3>
+<div class="example"><pre>
+&lt;?php
+  // CREATE
+  $sql = "INSERT INTO cows (name, breed, age)
+          VALUES ('Bossy', 'Holstein', 5)";
+  if (mysqli_query($conn, $sql)) {
+    $last_id = mysqli_insert_id($conn);
+  }
+
+  // READ
+  $result = mysqli_query($conn, "SELECT * FROM cows WHERE age > 3");
+  while ($row = mysqli_fetch_assoc($result)) {
+    echo $row["name"] . " - " . $row["breed"] . "&lt;br&gt;";
+  }
+
+  // UPDATE
+  mysqli_query($conn, "UPDATE cows SET age = 6 WHERE name = 'Bossy'");
+
+  // DELETE
+  mysqli_query($conn, "DELETE FROM cows WHERE id = 1");
+
+  // Prepared statement (prevents SQL injection)
+  $stmt = mysqli_prepare($conn, "INSERT INTO cows (name, breed) VALUES (?, ?)");
+  mysqli_stmt_bind_param($stmt, "ss", $name, $breed);
+  $name = "Bella"; $breed = "Jersey";
+  mysqli_stmt_execute($stmt);
+  mysqli_stmt_close($stmt);
+
+  mysqli_close($conn);
+?&gt;
+</pre></div>
+
+<div class="hack"><strong>Always use prepared statements</strong> for queries with user input to prevent SQL injection. Never concatenate user input into SQL.</div>
+</div>
+
+<div class="section">
+<h2><span class="num">5</span>WAP / WML Overview</h2>
+<p><strong>WAP</strong> (Wireless Application Protocol) enables mobile devices to access internet services. <strong>WML</strong> (Wireless Markup Language) is the markup language for WAP pages.</p>
+<table>
+<tr><th>Feature</th><th>HTML</th><th>WML</th></tr>
+<tr><td>Doctype</td><td><code>&lt;!DOCTYPE html&gt;</code></td><td><code>&lt;!DOCTYPE wml PUBLIC ...&gt;</code></td></tr>
+<tr><td>Root</td><td><code>&lt;html&gt;</code></td><td><code>&lt;wml&gt;</code></td></tr>
+<tr><td>Cards</td><td>N/A</td><td><code>&lt;card&gt;</code> elements for multiple screens</td></tr>
+<tr><td>Navigation</td><td>URLs / links</td><td><code>&lt;do&gt;</code> elements with <code>&lt;go&gt;</code> tasks</td></tr>
+</ul>
+</td></tr>
+</table>
+<div class="example"><strong>Minimal WML:</strong><pre>
+&lt;?xml version="1.0"?&gt;
+&lt;!DOCTYPE wml PUBLIC "-//WAPFORUM//DTD WML 1.1//EN"
+  "http://www.wapforum.org/DTD/wml_1.1.xml"&gt;
+&lt;wml&gt;
+  &lt;card id="home" title="Cow Farm"&gt;
+    &lt;p&gt;Welcome to Cow Farm!&lt;/p&gt;
+    &lt;do type="accept" label="View Cows"&gt;
+      &lt;go href="#list"/&gt;
+    &lt;/do&gt;
+  &lt;/card&gt;
+  &lt;card id="list" title="Our Cows"&gt;
+    &lt;p&gt;Bossy, Bella, Daisy&lt;/p&gt;
+  &lt;/card&gt;
+&lt;/wml&gt;
+</pre></div>
+</div>
+
+<div class="section">
+<h2><span class="num">6</span>ASP.NET Introduction</h2>
+<p>ASP.NET is a server-side web framework by Microsoft. Two main approaches:</p>
+<table>
+<tr><th>Feature</th><th>Web Forms</th><th>ASP.NET MVC</th></tr>
+<tr><td>Pattern</td><td>Event-driven (Page_Load, Button_Click)</td><td>Model-View-Controller</td></tr>
+<tr><td>State</td><td>ViewState maintained</td><td>Stateless (no ViewState)</td></tr>
+<tr><td>URL</td><td><code>/Page.aspx?id=1</code></td><td><code>/Cow/Details/1</code></td></tr>
+<tr><td>Control</td><td>Drag-n-drop server controls</td><td>HTML helpers, Razor</td></tr>
+</table>
+
+<h3>ASP.NET Page Lifecycle</h3>
+<ol>
+<li>Page Request</li>
+<li>Start (ViewState, postback data)</li>
+<li>Page Initialization (controls created)</li>
+<li>Load (Page_Load)</li>
+<li>Validation</li>
+<li>Postback Event Handling (Button_Click)</li>
+<li>PreRender</li>
+<li>SaveState</li>
+<li>Render</li>
+<li>Unload</li>
+</ol>
+
+<div class="example">
+<strong>ASP.NET MVC Controller:</strong><pre>
+public class CowController : Controller {
+  public ActionResult Index() {
+    var cows = db.Cows.ToList();
+    return View(cows);
+  }
+  [HttpPost]
+  public ActionResult Create(Cow cow) {
+    db.Cows.Add(cow);
+    db.SaveChanges();
+    return RedirectToAction("Index");
+  }
+}
+</pre>
+</div>
+</div>
+
+<div class="section">
+<h2><span class="num">7</span>Node.js &amp; Express.js</h2>
+<p><strong>Node.js</strong> is a JavaScript runtime built on Chrome's V8 engine. It uses an event-driven, non-blocking I/O model.</p>
+
+<h3>Key Features</h3>
+<ul>
+<li>Single-threaded event loop (non-blocking)</li>
+<li>npm (Node Package Manager) &mdash; largest ecosystem of open-source libraries</li>
+<li>Excellent for I/O-heavy apps (APIs, real-time, streaming)</li>
+</ul>
+
+<h3>Express.js Basics</h3>
+<div class="example"><pre>
+// app.js
+const express = require('express');
+const app = express();
+app.use(express.json());
+
+// Routes
+app.get('/', (req, res) => {
+  res.send('Hello from Cow Farm API!');
+});
+
+app.get('/api/cows', (req, res) => {
+  const cows = [
+    { id: 1, name: 'Bossy', breed: 'Holstein' },
+    { id: 2, name: 'Bella', breed: 'Jersey' }
+  ];
+  res.json(cows);
+});
+
+app.post('/api/cows', (req, res) => {
+  const cow = req.body;
+  // save to DB
+  res.status(201).json(cow);
+});
+
+app.listen(3000, () => console.log('Server running on port 3000'));
+</pre></div>
+
+<div class="highlight"><strong>Event Loop:</strong> Node.js uses a single-threaded event loop. Callbacks, Promises, and async/await handle async operations without blocking.</div>
+</div>
+
+<div class="section">
+<h2><span class="num">8</span>MERN vs MEAN Stack</h2>
+<table>
+<tr><th>Layer</th><th>MERN</th><th>MEAN</th></tr>
+<tr><td><strong>M</strong> — Database</td><td>MongoDB (NoSQL)</td><td>MongoDB (NoSQL)</td></tr>
+<tr><td><strong>E</strong> — Backend Framework</td><td>Express.js</td><td>Express.js</td></tr>
+<tr><td><strong>R / A</strong> — Frontend</td><td><strong>React</strong> (library)</td><td><strong>Angular</strong> (framework)</td></tr>
+<tr><td><strong>N</strong> — Runtime</td><td>Node.js</td><td>Node.js</td></tr>
+<tr><td>Language</td><td>JavaScript (JSX)</td><td>TypeScript</td></tr>
+<tr><td>DOM</td><td>Virtual DOM (fast)</td><td>Real DOM (incremental updates)</td></tr>
+<tr><td>Data Binding</td><td>Unidirectional (one-way)</td><td>Bidirectional (two-way)</td></tr>
+<tr><td>Learning Curve</td><td>Moderate</td><td>Steep</td></tr>
+<tr><td>Best For</td><td>SPAs, dynamic UIs, startups</td><td>Enterprise apps, large teams</td></tr>
+</table>
+
+<div class="example">
+<strong>MERN file structure:</strong><pre>
+cow-farm/
+  client/           # React frontend
+    src/
+      components/   # CowList.jsx, CowForm.jsx
+      App.jsx
+  server/           # Express backend
+    models/         # Cow.js (Mongoose schema)
+    routes/         # cows.js
+    server.js
+  package.json
+</pre></div>
+
+<div class="highlight"><strong>Mongoose example (MERN):</strong><pre>
+const mongoose = require('mongoose');
+const cowSchema = new mongoose.Schema({
+  name: String,
+  breed: String,
+  age: Number
+});
+module.exports = mongoose.model('Cow', cowSchema);
+</pre></div>
+</div>
+
+<div class="section">
+<h2><span class="num">9</span>Real-Life Applications</h2>
+<ul>
+<li><strong>PHP:</strong> WordPress (43% of web), Facebook (original), Wikipedia, Etsy</li>
+<li><strong>Node.js:</strong> Netflix, PayPal, Uber, LinkedIn (real-time features)</li>
+<li><strong>Express.js:</strong> Backend for countless REST APIs and microservices</li>
+<li><strong>MERN:</strong> Facebook, Instagram (React frontend), Airbnb</li>
+<li><strong>MEAN:</strong> Google (Angular), Upwork, Forbes</li>
+<li><strong>ASP.NET:</strong> Stack Overflow, Dell, GoDaddy, Microsoft.com</li>
+</ul>
+</div>
+
+<div class="section">
+<h2><span class="num">10</span>Q&amp;A</h2>
+
+<div class="qa"><strong class="q">Q1:</strong> What is the difference between <code>echo</code> and <code>print</code> in PHP?</div>
+<div class="qa"><strong class="a">A:</strong> <code>echo</code> is slightly faster, can take multiple arguments, has no return value. <code>print</code> returns 1 and takes only one argument.</div>
+
+<div class="qa"><strong class="q">Q2:</strong> How do you prevent SQL injection in PHP?</div>
+<div class="qa"><strong class="a">A:</strong> Use prepared statements with <code>mysqli_prepare()</code> and <code>mysqli_stmt_bind_param()</code>, or use PDO with parameterized queries.</div>
+
+<div class="qa"><strong class="q">Q3:</strong> What is the difference between <code>$_GET</code> and <code>$_POST</code>?</div>
+<div class="qa"><strong class="a">A:</strong> <code>$_GET</code> appends data to URL (visible, limited size). <code>$_POST</code> sends data in HTTP body (hidden, larger capacity, supports file uploads).</div>
+
+<div class="qa"><strong class="q">Q4:</strong> How does Node.js handle concurrent requests if it's single-threaded?</div>
+<div class="qa"><strong class="a">A:</strong> Node.js uses an event loop with non-blocking I/O. Long-running tasks are offloaded to the OS or worker threads, and callbacks handle completion.</div>
+
+<div class="qa"><strong class="q">Q5:</strong> What is middleware in Express.js?</div>
+<div class="qa"><strong class="a">A:</strong> Functions that execute during the request-response cycle. They can modify request/response objects, end the cycle, or call <code>next()</code>.</div>
+
+<div class="qa"><strong class="q">Q6:</strong> What is the difference between MERN and MEAN?</div>
+<div class="qa"><strong class="a">A:</strong> MERN uses React for frontend (library, flexible), MEAN uses Angular (full framework, opinionated). React uses JSX, Angular uses TypeScript.</div>
+
+<div class="qa"><strong class="q">Q7:</strong> What is session_start() in PHP?</div>
+<div class="qa"><strong class="a">A:</strong> It starts a new or resumes an existing session. Must be called before any output is sent to the browser.</div>
+
+<div class="qa"><strong class="q">Q8:</strong> What is the difference between <code>mysqli_fetch_assoc()</code> and <code>mysqli_fetch_array()</code>?</div>
+<div class="qa"><strong class="a">A:</strong> <code>mysqli_fetch_assoc()</code> returns column names as keys. <code>mysqli_fetch_array()</code> returns both numeric and associative indices (by default).</div>
+
+<div class="qa"><strong class="q">Q9:</strong> What is ViewState in ASP.NET?</div>
+<div class="qa"><strong class="a">A:</strong> ViewState is a hidden field in Web Forms that stores control state across postbacks. It maintains page state without server resources but increases page size.</div>
+
+<div class="qa"><strong class="q">Q10:</strong> What is npm and what is package.json?</div>
+<div class="qa"><strong class="a">A:</strong> npm is Node Package Manager. <code>package.json</code> is the project manifest file containing dependencies, scripts, and metadata.</div>
+
+<div class="qa"><strong class="q">Q11:</strong> How does Node.js compare to PHP for web development?</div>
+<div class="qa"><strong class="a">A:</strong> PHP is simpler, synchronous, and great for traditional LAMP apps. Node.js is event-driven, faster for real-time apps, and uses JavaScript on both client and server.</div>
+
+<div class="qa"><strong class="q">Q12:</strong> What is the purpose of <code>enctype="multipart/form-data"</code> in forms?</div>
+<div class="qa"><strong class="a">A:</strong> Required when a form contains file upload inputs. It encodes data differently than the default URL-encoded format.</div>
+</div>
+
+<div class="section">
+<h2><span class="num">11</span>YouTube References</h2>
+<a class="video-link" href="https://youtu.be/OK_JCtrrv-c" target="_blank">PHP Programming Tutorial</a>
+<a class="video-link" href="https://youtu.be/2eebptXfEvw" target="_blank">MySQL with PHP CRUD</a>
+<a class="video-link hindi" href="https://youtu.be/Kgx8X7S3yqk" target="_blank">PHP &amp; MySQL (Hindi)</a>
+<a class="video-link" href="https://youtu.be/TlB_eWDSMt4" target="_blank">Node.js &amp; Express Tutorial</a>
+<a class="video-link" href="https://youtu.be/_x7kWjS-7pA" target="_blank">MERN Stack Tutorial</a>
+<a class="video-link" href="https://youtu.be/pY0vHiYn1DI" target="_blank">ASP.NET MVC Tutorial</a>
+</div>
+
+<div class="section">
+<h2><span class="num">12</span>Tricks &amp; Tips</h2>
+<div class="trick-box">
+<strong>Pro Tips:</strong>
+<ul>
+<li><strong>PHP error reporting:</strong> Add <code>error_reporting(E_ALL); ini_set('display_errors', 1);</code> at the top during development.</li>
+<li><strong>var_dump vs print_r:</strong> Use <code>var_dump()</code> to see types and lengths; <code>print_r()</code> for human-readable arrays.</li>
+<li><strong>Node.js hot reload:</strong> Use <code>nodemon</code> to auto-restart server on file changes.</li>
+<li><strong>PHP ternary shortcut:</strong> <code>$name ?: 'Guest'</code> returns <code>$name</code> if truthy, else 'Guest'.</li>
+<li><strong>MongoDB indexing:</strong> Always index fields used in queries for better performance.</li>
+<li><strong>Express error handling:</strong> Define a 4-parameter middleware <code>(err, req, res, next)</code> for centralized error handling.</li>
+</ul>
+</div>
+</div>
+
+<div class="section">
+<h2><span class="num">13</span>Recap Table</h2>
+<table>
+<tr><th>Topic</th><th>Key Points</th></tr>
+<tr><td>PHP Syntax</td><td><code>&lt;?php ?&gt;</code>, variables with <code>$</code>, loose typing</td></tr>
+<tr><td>Superglobals</td><td><code>$_GET, $_POST, $_SESSION, $_COOKIE, $_FILES, $_SERVER</code></td></tr>
+<tr><td>PHP Arrays</td><td>Indexed, associative, multidimensional</td></tr>
+<tr><td>Pattern Matching</td><td><code>preg_match(), preg_replace(), preg_split()</code></td></tr>
+<tr><td>Sessions</td><td><code>session_start()</code>, store in <code>$_SESSION</code></td></tr>
+<tr><td>MySQL CRUD</td><td><code>mysqli_connect, query, fetch_assoc, prepared statements</code></td></tr>
+<tr><td>ASP.NET</td><td>Web Forms (event-driven) vs MVC (Razor views)</td></tr>
+<tr><td>Node.js</td><td>Event loop, non-blocking I/O, npm</td></tr>
+<tr><td>Express</td><td>Routing, middleware, JSON APIs</td></tr>
+<tr><td>MERN</td><td>MongoDB + Express + React + Node</td></tr>
+<tr><td>MEAN</td><td>MongoDB + Express + Angular + Node</td></tr>
+</table>
+</div>
+
+</div>
+</body>
+</html>

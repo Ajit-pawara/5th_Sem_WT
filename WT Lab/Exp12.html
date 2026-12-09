@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exp 12 - Mini Project: Online Bookstore</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI',sans-serif; background: linear-gradient(135deg,#0f172a,#1e293b); color: #e2e8f0; min-height: 100vh; padding: 20px; }
+.container { max-width: 1100px; margin: 0 auto; }
+.header { background: #1e293b; border:1px solid #334155; border-radius:16px; padding:30px 35px; margin-bottom:25px; text-align:center; }
+.header h1 { font-size:2rem; background:linear-gradient(135deg,#60a5fa,#a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:8px; }
+.header .sub { color:#94a3b8; font-size:0.95rem; }
+.co-badge { display:inline-block; background:linear-gradient(135deg,#1e40af,#7c3aed); color:#fff; padding:4px 16px; border-radius:20px; font-size:0.85rem; margin-top:8px; }
+.section { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:25px 30px; margin-bottom:20px; }
+.section:hover { box-shadow:0 8px 32px rgba(0,0,0,0.3); }
+.section h2 { font-size:1.4rem; font-weight:700; color:#60a5fa; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+.section h2 .num { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; background:#1e40af; border-radius:8px; font-size:14px; color:#fff; flex-shrink:0; }
+.section h3 { font-size:1.1rem; font-weight:600; color:#c7d2fe; margin:18px 0 10px; }
+.section p { color:#cbd5e1; margin-bottom:10px; }
+.section ul, .section ol { color:#cbd5e1; margin:8px 0 12px 20px; }
+table { width:100%; border-collapse:collapse; margin:14px 0; border-radius:10px; overflow:hidden; font-size:14px; }
+th { background:#1e40af; color:#bfdbfe; font-weight:600; padding:10px 14px; text-align:left; }
+td { padding:9px 14px; border-bottom:1px solid #334155; color:#cbd5e1; }
+tr:last-child td { border-bottom:none; }
+tr:hover td { background:#1a2a42; }
+tr:nth-child(even) td { background:#1a2538; }
+pre { background:#0f172a; padding:15px; border-radius:10px; overflow-x:auto; font-size:13px; color:#e2e8f0; border:1px solid #334155; margin:10px 0; }
+code { background:#1e293b; color:#a5b4fc; padding:2px 6px; border-radius:4px; font-size:0.9em; }
+.example { background:linear-gradient(135deg,#0f2e1a,#0a1f12); border-left:4px solid #22c55e; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.example strong { color:#86efac; }
+.highlight { background:linear-gradient(135deg,#2e1f0a,#1f1508); border-left:4px solid #f59e0b; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.highlight strong { color:#fcd34d; }
+.qa { background:linear-gradient(135deg,#1a1a2e,#16213e); border-left:4px solid #818cf8; padding:14px 18px; border-radius:0 10px 10px 0; margin:10px 0; }
+.qa strong { color:#a5b4fc; }
+.qa .q { color:#fbbf24; font-weight:600; }
+.qa .a { color:#86efac; }
+.trick-box { background:linear-gradient(135deg,#1e1b4b,#172554); border:1px solid #4338ca; padding:16px 20px; border-radius:10px; margin:14px 0; }
+.trick-box strong { color:#a5b4fc; }
+.trick-box ul { margin:6px 0 0 16px; }
+.video-link { display:inline-flex; align-items:center; gap:6px; background:#312e81; color:#a5b4fc; padding:6px 14px; border-radius:8px; font-size:13px; font-weight:600; text-decoration:none; margin:4px; transition:background 0.2s; }
+.video-link:hover { background:#4338ca; color:#e0e7ff; }
+.video-link.hindi { background:#7c3aed; color:#ddd6fe; }
+@media (max-width:600px) { .container { padding:16px; } .section { padding:20px; } table { font-size:12px; } th,td { padding:6px 8px; } }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>Experiment 12 &mdash; Mini Project: Online Bookstore</h1>
+<div class="sub">IT3510 &bull; Web Technology Lab</div>
+<div class="co-badge">CO1 &bull; CO2 &bull; CO3 &bull; CO4</div>
+</div>
+
+<div class="section">
+<h2><span class="num">1</span>Objective</h2>
+<p>To design and develop a dynamic <strong>Online Bookstore</strong> web application integrating all course outcomes: responsive UI (CO1), client-side scripting (CO2), server-side programming with Servlets &amp; JSP (CO3), and database connectivity (CO4).</p>
+</div>
+
+<div class="section">
+<h2><span class="num">2</span>Theory</h2>
+<h3>Architecture &mdash; 3-Tier Web Application</h3>
+<table>
+<tr><th>Tier</th><th>Layer</th><th>Technologies</th><th>Responsibility</th></tr>
+<tr><td>Presentation</td><td>Client Tier</td><td>HTML5, CSS3, Bootstrap, JavaScript, jQuery</td><td>UI rendering, form validation, DOM manipulation</td></tr>
+<tr><td>Application</td><td>Server Tier</td><td>Java Servlets, JSP, JavaBeans</td><td>Business logic, session management, request handling</td></tr>
+<tr><td>Data</td><td>Database Tier</td><td>MySQL, JDBC</td><td>Data storage, retrieval, queries</td></tr>
+</table>
+
+<h3>Features Mapped to Course Outcomes (COs)</h3>
+<table>
+<tr><th>#</th><th>Feature</th><th>Technology</th><th>CO</th></tr>
+<tr><td>1</td><td>User Registration &amp; Login with Session Management</td><td>Servlets + HttpSession</td><td>CO3</td></tr>
+<tr><td>2</td><td>Book Catalog with Search and Filter</td><td>JSP + JDBC + Bootstrap</td><td>CO1</td></tr>
+<tr><td>3</td><td>Shopping Cart using Cookies</td><td>Servlets + Cookie API</td><td>CO3</td></tr>
+<tr><td>4</td><td>Admin CRUD for Books using JSP + JavaBean</td><td>JSP + JavaBean + JDBC</td><td>CO3</td></tr>
+<tr><td>5</td><td>Responsive Layout using Bootstrap</td><td>Bootstrap 5, CSS3 Grid/Flexbox</td><td>CO1</td></tr>
+<tr><td>6</td><td>Client-side Form Validation</td><td>JavaScript, jQuery</td><td>CO2</td></tr>
+<tr><td>7</td><td>Dynamic Content using DOM Manipulation</td><td>JavaScript DOM API + jQuery</td><td>CO2</td></tr>
+</table>
+
+<h3>Database Schema</h3>
+<table>
+<tr><th>Table</th><th>Columns</th></tr>
+<tr><td><code>books</code></td><td>id (PK, INT AUTO_INCREMENT), title (VARCHAR 100), author (VARCHAR 100), price (DECIMAL 10,2), isbn (VARCHAR 20), description (TEXT), stock (INT), image_url (VARCHAR 255), created_at (TIMESTAMP)</td></tr>
+<tr><td><code>users</code></td><td>id (PK, INT AUTO_INCREMENT), name (VARCHAR 100), email (VARCHAR 100 UNIQUE), password (VARCHAR 255), role (ENUM 'user','admin'), created_at (TIMESTAMP)</td></tr>
+<tr><td><code>cart_items</code></td><td>id (PK, INT AUTO_INCREMENT), user_id (FK &rarr; users.id), book_id (FK &rarr; books.id), quantity (INT), added_at (TIMESTAMP)</td></tr>
+</table>
+
+<h3>HQL-like Query Patterns (JDBC equivalent)</h3>
+<table>
+<tr><th>Operation</th><th>SQL / JDBC Code</th></tr>
+<tr><td>List all books</td><td><code>SELECT * FROM books</code></td></tr>
+<tr><td>Search by title</td><td><code>SELECT * FROM books WHERE title LIKE '%" + keyword + "%'</code></td></tr>
+<tr><td>Filter by price range</td><td><code>SELECT * FROM books WHERE price BETWEEN ? AND ?</code></td></tr>
+<tr><td>Get book by ID</td><td><code>SELECT * FROM books WHERE id = ?</code></td></tr>
+<tr><td>Authenticate user</td><td><code>SELECT * FROM users WHERE email = ? AND password = ?</code></td></tr>
+<tr><td>Add to cart</td><td><code>INSERT INTO cart_items (user_id, book_id, quantity) VALUES (?, ?, 1)</code></td></tr>
+<tr><td>View cart for user</td><td><code>SELECT b.*, ci.quantity FROM cart_items ci JOIN books b ON ci.book_id = b.id WHERE ci.user_id = ?</code></td></tr>
+<tr><td>Delete cart item</td><td><code>DELETE FROM cart_items WHERE id = ?</code></td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2><span class="num">3</span>Program Code</h2>
+
+<h3>Database Connection &mdash; DBConnection.java</h3>
+<pre>import java.sql.*;
+
+public class DBConnection {
+    private static final String URL = "jdbc:mysql://localhost:3306/bookstore";
+    private static final String USER = "root";
+    private static final String PASS = "root";
+
+    public static Connection getConnection() throws SQLException {
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
+        }
+        return DriverManager.getConnection(URL, USER, PASS);
+    }
+}</pre>
+
+<h3>JavaBean &mdash; Book.java</h3>
+<pre>package com.bookstore.model;
+
+import java.io.Serializable;
+import java.math.BigDecimal;
+
+public class Book implements Serializable {
+    private int id;
+    private String title;
+    private String author;
+    private BigDecimal price;
+    private String isbn;
+    private String description;
+    private int stock;
+
+    public Book() {}
+
+    // Getters and setters
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
+    public String getTitle() { return title; }
+    public void setTitle(String title) { this.title = title; }
+    public String getAuthor() { return author; }
+    public void setAuthor(String author) { this.author = author; }
+    public BigDecimal getPrice() { return price; }
+    public void setPrice(BigDecimal price) { this.price = price; }
+    public String getIsbn() { return isbn; }
+    public void setIsbn(String isbn) { this.isbn = isbn; }
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
+    public int getStock() { return stock; }
+    public void setStock(int stock) { this.stock = stock; }
+}</pre>
+
+<h3>Login Servlet &mdash; LoginServlet.java</h3>
+<pre>import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+import java.sql.*;
+
+public class LoginServlet extends HttpServlet {
+    protected void doPost(HttpServletRequest req, HttpServletResponse res)
+            throws ServletException, IOException {
+        String email = req.getParameter("email");
+        String password = req.getParameter("password");
+
+        try (Connection con = DBConnection.getConnection()) {
+            PreparedStatement ps = con.prepareStatement(
+                "SELECT * FROM users WHERE email=? AND password=?");
+            ps.setString(1, email);
+            ps.setString(2, password);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                HttpSession session = req.getSession();
+                session.setAttribute("userId", rs.getInt("id"));
+                session.setAttribute("userName", rs.getString("name"));
+                session.setAttribute("role", rs.getString("role"));
+                res.sendRedirect("catalog.jsp");
+            } else {
+                req.setAttribute("error", "Invalid email or password");
+                req.getRequestDispatcher("login.jsp").forward(req, res);
+            }
+        } catch (SQLException e) {
+            throw new ServletException(e);
+        }
+    }
+}</pre>
+
+<h3>Shopping Cart Servlet &mdash; CartServlet.java</h3>
+<pre>import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+import java.sql.*;
+
+public class CartServlet extends HttpServlet {
+    protected void doGet(HttpServletRequest req, HttpServletResponse res)
+            throws ServletException, IOException {
+        HttpSession session = req.getSession();
+        Integer userId = (Integer) session.getAttribute("userId");
+        if (userId == null) {
+            res.sendRedirect("login.jsp");
+            return;
+        }
+
+        String action = req.getParameter("action");
+        // Cookie fallback for cart tracking
+        Cookie[] cookies = req.getCookies();
+        String cartId = null;
+        if (cookies != null) {
+            for (Cookie c : cookies) {
+                if ("cartId".equals(c.getName())) cartId = c.getValue();
+            }
+        }
+
+        if ("add".equals(action)) {
+            int bookId = Integer.parseInt(req.getParameter("bookId"));
+            // Insert into cart_items
+            try (Connection con = DBConnection.getConnection()) {
+                PreparedStatement ps = con.prepareStatement(
+                    "INSERT INTO cart_items (user_id, book_id, quantity) VALUES (?,?,1)");
+                ps.setInt(1, userId);
+                ps.setInt(2, bookId);
+                ps.executeUpdate();
+            } catch (SQLException e) { e.printStackTrace(); }
+        } else if ("remove".equals(action)) {
+            int itemId = Integer.parseInt(req.getParameter("itemId"));
+            try (Connection con = DBConnection.getConnection()) {
+                PreparedStatement ps = con.prepareStatement(
+                    "DELETE FROM cart_items WHERE id=?");
+                ps.setInt(1, itemId);
+                ps.executeUpdate();
+            } catch (SQLException e) { e.printStackTrace(); }
+        }
+        res.sendRedirect(res.encodeURL("cart.jsp"));
+    }
+}</pre>
+
+<h3>Book CRUD Servlet (Admin) &mdash; BookServlet.java</h3>
+<pre>import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+import java.sql.*;
+import com.bookstore.model.Book;
+
+public class BookServlet extends HttpServlet {
+    protected void doPost(HttpServletRequest req, HttpServletResponse res)
+            throws ServletException, IOException {
+        String action = req.getParameter("action");
+
+        try (Connection con = DBConnection.getConnection()) {
+            if ("add".equals(action)) {
+                Book b = new Book();
+                b.setTitle(req.getParameter("title"));
+                b.setAuthor(req.getParameter("author"));
+                b.setPrice(new java.math.BigDecimal(req.getParameter("price")));
+                b.setIsbn(req.getParameter("isbn"));
+
+                PreparedStatement ps = con.prepareStatement(
+                    "INSERT INTO books (title,author,price,isbn) VALUES (?,?,?,?)");
+                ps.setString(1, b.getTitle());
+                ps.setString(2, b.getAuthor());
+                ps.setBigDecimal(3, b.getPrice());
+                ps.setString(4, b.getIsbn());
+                ps.executeUpdate();
+            } else if ("update".equals(action)) {
+                PreparedStatement ps = con.prepareStatement(
+                    "UPDATE books SET title=?, author=?, price=?, isbn=? WHERE id=?");
+                ps.setString(1, req.getParameter("title"));
+                ps.setString(2, req.getParameter("author"));
+                ps.setBigDecimal(3, new java.math.BigDecimal(req.getParameter("price")));
+                ps.setString(4, req.getParameter("isbn"));
+                ps.setInt(5, Integer.parseInt(req.getParameter("id")));
+                ps.executeUpdate();
+            } else if ("delete".equals(action)) {
+                PreparedStatement ps = con.prepareStatement(
+                    "DELETE FROM books WHERE id=?");
+                ps.setInt(1, Integer.parseInt(req.getParameter("id")));
+                ps.executeUpdate();
+            }
+        } catch (SQLException e) { throw new ServletException(e); }
+        res.sendRedirect("adminBooks.jsp");
+    }
+}</pre>
+
+<h3>Client-Side Validation &mdash; validation.js</h3>
+<pre>&lt;script&gt;
+function validateRegistration() {
+    var name = document.getElementById("name").value.trim();
+    var email = document.getElementById("email").value.trim();
+    var password = document.getElementById("password").value;
+    var error = document.getElementById("errorMsg");
+
+    if (name === "") { error.textContent = "Name is required"; return false; }
+    if (email === "") { error.textContent = "Email is required"; return false; }
+    var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) { error.textContent = "Invalid email format"; return false; }
+    if (password.length &lt; 6) { error.textContent = "Password must be at least 6 characters"; return false; }
+    return true;
+}
+
+// Dynamic price filter via DOM manipulation (CO2)
+function filterBooks() {
+    var input = document.getElementById("searchBox").value.toLowerCase();
+    var minPrice = parseFloat(document.getElementById("minPrice").value) || 0;
+    var maxPrice = parseFloat(document.getElementById("maxPrice").value) || 99999;
+
+    var rows = document.querySelectorAll("#bookTable tbody tr");
+    rows.forEach(function(row) {
+        var title = row.cells[0].textContent.toLowerCase();
+        var price = parseFloat(row.cells[2].textContent.replace(/[^0-9.]/g, ""));
+        var match = title.includes(input) && price >= minPrice && price <= maxPrice;
+        row.style.display = match ? "" : "none";
+    });
+}
+&lt;/script&gt;
+
+&lt;!-- jQuery-based DOM manipulation --&gt;
+&lt;script src="https://code.jquery.com/jquery-3.6.0.min.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+$(document).ready(function() {
+    // Animate cart add with jQuery
+    $(".add-to-cart").click(function(e) {
+        e.preventDefault();
+        var btn = $(this);
+        btn.text("Adding...").prop("disabled", true);
+        $.get(this.href, function() {
+            btn.text("Added!").addClass("btn-success");
+            setTimeout(function() {
+                btn.text("Add to Cart").prop("disabled", false).removeClass("btn-success");
+            }, 2000);
+        });
+    });
+
+    // Live search as user types (DOM manipulation)
+    $("#searchBox").on("keyup", filterBooks);
+});
+&lt;/script&gt;</pre>
+</div>
+
+<div class="section">
+<h2><span class="num">4</span>Output</h2>
+<div class="example">
+<strong>Application Flow:</strong><br>
+1. <strong>Home Page</strong> (index.jsp) &rarr; Displays featured books in responsive cards using Bootstrap<br>
+2. <strong>Register</strong> (register.jsp) &rarr; Form with JavaScript validation &rarr; JDBC insert into users table<br>
+3. <strong>Login</strong> (login.jsp) &rarr; Session created on success &rarr; Redirect to catalog<br>
+4. <strong>Catalog</strong> (catalog.jsp) &rarr; Books from database displayed in table/grid; search and price filter update dynamically via DOM manipulation<br>
+5. <strong>Cart</strong> (cart.jsp) &rarr; Items from cart_items table displayed; add/remove via CartServlet; cookie fallback tracking<br>
+6. <strong>Admin Panel</strong> (adminBooks.jsp) &rarr; Login with role=admin &rarr; CRUD form for books using JavaBean + JDBC<br>
+7. <strong>Responsive</strong> &rarr; Bootstrap grid adapts to mobile/tablet/desktop<br>
+8. <strong>Dynamic Search</strong> &rarr; Typing in search box filters table rows in real-time using jQuery
+</div>
+</div>
+
+<div class="section">
+<h2><span class="num">5</span>Real-Life Applications</h2>
+<ul>
+<li><strong>E-commerce platforms</strong> (Amazon, Flipkart) &mdash; product catalogs, cart, user accounts</li>
+<li><strong>Digital libraries</strong> &mdash; browsing, searching, borrowing books online</li>
+<li><strong>Inventory management systems</strong> &mdash; admin CRUD for stock and products</li>
+<li><strong>Subscription-based services</strong> &mdash; user registration, authentication, session management</li>
+</ul>
+</div>
+
+<div class="section">
+<h2><span class="num">6</span>Viva Questions &amp; Answers</h2>
+<div class="qa"><strong>Q1.</strong> <span class="q">What is the architecture of this mini project?</span><br><span class="a">It follows a 3-tier architecture: Client Tier (HTML/CSS/JS/Bootstrap), Server Tier (Servlets + JSP + JavaBeans), and Database Tier (MySQL via JDBC).</span></div>
+<div class="qa"><strong>Q2.</strong> <span class="q">How is session management implemented?</span><br><span class="a">Using <code>HttpSession</code> in the LoginServlet. On successful login, user attributes (userId, userName, role) are stored in the session object and accessible across all JSP pages.</span></div>
+<div class="qa"><strong>Q3.</strong> <span class="q">How does the shopping cart work?</span><br><span class="a">The cart is stored in the database (<code>cart_items</code> table) linked to the logged-in user. Additionally, cookies with a <code>cartId</code> provide a fallback tracking mechanism for non-logged-in users.</span></div>
+<div class="qa"><strong>Q4.</strong> <span class="q">How is client-side validation implemented (CO2)?</span><br><span class="a">Using pure JavaScript for the registration form (checking empty fields, email regex, password length) and jQuery for dynamic search/filter with DOM manipulation.</span></div>
+<div class="qa"><strong>Q5.</strong> <span class="q">How is JavaBean used in the admin CRUD?</span><br><span class="a">The <code>Book</code> class is a JavaBean (implements Serializable, has no-arg constructor, private fields with getters/setters). It encapsulates book data transferred between JSP and Servlet layers.</span></div>
+<div class="qa"><strong>Q6.</strong> <span class="q">How is the search and filter functionality implemented?</span><br><span class="a">JDBC queries with LIKE and BETWEEN for server-side filtering; JavaScript/jQuery keyup event for real-time client-side table row filtering (DOM manipulation).</span></div>
+<div class="qa"><strong>Q7.</strong> <span class="q">Explain how you handle database connections in the project.</span><br><span class="a">A <code>DBConnection</code> utility class with a static <code>getConnection()</code> method loads the MySQL JDBC driver and returns a connection using DriverManager. All DAO operations use try-with-resources for auto closing.</span></div>
+<div class="qa"><strong>Q8.</strong> <span class="q">How do you deploy and run this project?</span><br><span class="a">1. Import project into Eclipse (Dynamic Web Project). 2. Add Tomcat server. 3. Add MySQL JDBC driver JAR to WEB-INF/lib. 4. Create the MySQL database and tables. 5. Right-click &rarr; Run As &rarr; Run on Server &rarr; Access at <code>http://localhost:8080/Bookstore</code>.</span></div>
+</div>
+
+<div class="section">
+<h2><span class="num">7</span>YouTube References</h2>
+<p>
+<a class="video-link" href="https://youtu.be/3j7sX4w2ZMQ" target="_blank">&#9654; JSP Servlet Project Full Tutorial</a>
+<a class="video-link" href="https://youtu.be/E6lLSTrxoG0" target="_blank">&#9654; Online Bookstore in Java</a>
+<a class="video-link" href="https://youtu.be/uLcF7mHrUh8" target="_blank">&#9654; JDBC CRUD + Bootstrap</a>
+<a class="video-link hindi" href="https://youtu.be/m98HRXXBMqQ" target="_blank">&#9654; Mini Project E-commerce (Hindi)</a>
+</p>
+</div>
+
+<div class="section">
+<h2><span class="num">8</span>Important Tricks &amp; Notes</h2>
+<div class="trick-box">
+<strong>Trick 1 &mdash; Avoid SQL Injection:</strong>
+<ul><li>Always use <code>PreparedStatement</code> with <code>?</code> placeholders instead of concatenating user input into SQL strings. This prevents SQL injection attacks and handles escaping automatically.</li></ul>
+</div>
+<div class="trick-box">
+<strong>Trick 2 &mdash; Cookie Fallback for Cart:</strong>
+<ul><li>If a user is not logged in, store a temporary cart ID in a cookie and link cart_items to that cookie ID. When the user logs in, merge the cookie-based cart into their account.</li></ul>
+</div>
+<div class="trick-box">
+<strong>Trick 3 &mdash; Eclipse + Tomcat Debugging:</strong>
+<ul><li>Set breakpoints in Servlets, right-click Tomcat server &rarr; "Debug" mode, and access the page. Use "Add Watches" for session attributes. Check Tomcat logs in the Console view for any exceptions.</li></ul>
+</div>
+</div>
+
+<div class="section">
+<h2><span class="num">9</span>Conclusion</h2>
+<p>This mini project integrated all four course outcomes into a fully functional <strong>Online Bookstore</strong> web application. We implemented a responsive Bootstrap UI (CO1), client-side form validation and dynamic DOM manipulation with JavaScript and jQuery (CO2), server-side logic with Servlets, JSP, JavaBeans, and session tracking (CO3), and MySQL database connectivity via JDBC (CO4). The project demonstrates how modern web applications combine frontend and backend technologies into a cohesive 3-tier architecture, preparing us for real-world enterprise development.</p>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 1 - Web Essentials, HTML, CSS, Bootstrap | IT3514</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI',sans-serif; background: linear-gradient(135deg,#0f172a,#1e293b); color: #e2e8f0; min-height: 100vh; padding: 20px; }
+.container { max-width: 1100px; margin: 0 auto; }
+.header { background: #1e293b; border:1px solid #334155; border-radius:16px; padding:30px 35px; margin-bottom:25px; text-align:center; }
+.header h1 { font-size:2rem; background:linear-gradient(135deg,#60a5fa,#a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:8px; }
+.header .sub { color:#94a3b8; font-size:0.95rem; }
+.co-badge { display:inline-block; background:linear-gradient(135deg,#1e40af,#7c3aed); color:#fff; padding:4px 16px; border-radius:20px; font-size:0.85rem; margin-top:8px; }
+.section { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:25px 30px; margin-bottom:20px; }
+.section:hover { box-shadow:0 8px 32px rgba(0,0,0,0.3); }
+.section h2 { font-size:1.4rem; font-weight:700; color:#60a5fa; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+.section h2 .num { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; background:#1e40af; border-radius:8px; font-size:14px; color:#fff; flex-shrink:0; }
+.section h3 { font-size:1.1rem; font-weight:600; color:#c7d2fe; margin:18px 0 10px; }
+.section p { color:#cbd5e1; margin-bottom:10px; }
+.section ul, .section ol { color:#cbd5e1; margin:8px 0 12px 20px; }
+.section li { margin:4px 0; }
+table { width:100%; border-collapse:collapse; margin:14px 0; border-radius:10px; overflow:hidden; font-size:14px; }
+th { background:#1e40af; color:#bfdbfe; font-weight:600; padding:10px 14px; text-align:left; }
+td { padding:9px 14px; border-bottom:1px solid #334155; color:#cbd5e1; }
+tr:last-child td { border-bottom:none; }
+tr:hover td { background:#1a2a42; }
+tr:nth-child(even) td { background:#1a2538; }
+pre { background:#0f172a; padding:15px; border-radius:10px; overflow-x:auto; font-size:13px; color:#e2e8f0; border:1px solid #334155; margin:10px 0; }
+code { background:#1e293b; color:#a5b4fc; padding:2px 6px; border-radius:4px; font-size:0.9em; }
+.example { background:linear-gradient(135deg,#0f2e1a,#0a1f12); border-left:4px solid #22c55e; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.example strong { color:#86efac; }
+.highlight { background:linear-gradient(135deg,#2e1f0a,#1f1508); border-left:4px solid #f59e0b; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.highlight strong { color:#fcd34d; }
+.hack { background:linear-gradient(135deg,#2a0f0f,#1a0808); border-left:4px solid #ef4444; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.hack strong { color:#fca5a5; }
+.qa { background:linear-gradient(135deg,#1a1a2e,#16213e); border-left:4px solid #818cf8; padding:14px 18px; border-radius:0 10px 10px 0; margin:10px 0; }
+.qa strong { color:#a5b4fc; }
+.qa .q { color:#fbbf24; font-weight:600; }
+.qa .a { color:#86efac; }
+.trick-box { background:linear-gradient(135deg,#1e1b4b,#172554); border:1px solid #4338ca; padding:16px 20px; border-radius:10px; margin:14px 0; }
+.trick-box strong { color:#a5b4fc; }
+.trick-box ul { margin:6px 0 0 16px; }
+.trick-box li { color:#c7d2fe; }
+.video-link { display:inline-flex; align-items:center; gap:6px; background:#312e81; color:#a5b4fc; padding:6px 14px; border-radius:8px; font-size:13px; font-weight:600; text-decoration:none; margin:4px 4px 4px 0; transition:background 0.2s; }
+.video-link:hover { background:#4338ca; color:#e0e7ff; }
+.video-link.hindi { background:#7c3aed; color:#ddd6fe; }
+.video-link.hindi:hover { background:#6d28d9; }
+@media (max-width:600px) { .container { padding:16px; } .section { padding:20px; } table { font-size:12px; } th,td { padding:6px 8px; } }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>Unit 1: Web Essentials, HTML, CSS &amp; Bootstrap</h1>
+<div class="sub">IT3514 - Web Technology | B.Tech CSE</div>
+<span class="co-badge">CO1: Design web pages using HTML, CSS and Bootstrap</span>
+</div>
+
+<div class="section">
+<h2><span class="num">&#9733;</span> Table of Contents</h2>
+<ol>
+<li><a href="#internet" style="color:#60a5fa;">Internet &amp; Web Basics</a></li>
+<li><a href="#protocols" style="color:#60a5fa;">Basic Internet Protocols</a></li>
+<li><a href="#http" style="color:#60a5fa;">HTTP Request / Response</a></li>
+<li><a href="#clientserver" style="color:#60a5fa;">Web Clients &amp; Servers</a></li>
+<li><a href="#html" style="color:#60a5fa;">HTML5 Essentials</a></li>
+<li><a href="#css" style="color:#60a5fa;">CSS &amp; Responsive Design</a></li>
+<li><a href="#bootstrap" style="color:#60a5fa;">Bootstrap Framework</a></li>
+<li><a href="#real-life" style="color:#60a5fa;">Use in Real Life</a></li>
+<li><a href="#qa" style="color:#60a5fa;">Exam Q&amp;A</a></li>
+<li><a href="#videos" style="color:#60a5fa;">YouTube Links</a></li>
+<li><a href="#tricks" style="color:#60a5fa;">Tricks to Remember</a></li>
+<li><a href="#recap" style="color:#60a5fa;">Quick Recap</a></li>
+</ol>
+</div>
+
+<div class="section" id="internet">
+<h2><span class="num">1</span> Internet vs Web</h2>
+<p><strong>Internet</strong> is a global network of interconnected computers using TCP/IP protocols. It is the <em>infrastructure</em>.</p>
+<p><strong>Web (WWW)</strong> is a service built on top of the internet that provides access to linked hypertext documents via browsers.</p>
+<table>
+<tr><th>Aspect</th><th>Internet</th><th>Web (WWW)</th></tr>
+<tr><td>Definition</td><td>Network of networks</td><td>Collection of web pages</td></tr>
+<tr><td>Protocol</td><td>TCP/IP</td><td>HTTP/HTTPS</td></tr>
+<tr><td>Dependency</td><td>Standalone</td><td>Requires internet</td></tr>
+<tr><td>Examples</td><td>Email, FTP, VoIP</td><td>Websites, browsers</td></tr>
+</table>
+</div>
+
+<div class="section" id="protocols">
+<h2><span class="num">2</span> Basic Internet Protocols</h2>
+<p>Protocols define rules for communication between devices.</p>
+<table>
+<tr><th>Protocol</th><th>Full Name</th><th>Port</th><th>Use</th></tr>
+<tr><td>TCP</td><td>Transmission Control Protocol</td><td>-</td><td>Reliable, connection-oriented data transfer</td></tr>
+<tr><td>IP</td><td>Internet Protocol</td><td>-</td><td>Routing and addressing</td></tr>
+<tr><td>HTTP</td><td>HyperText Transfer Protocol</td><td>80</td><td>Web page transfer</td></tr>
+<tr><td>HTTPS</td><td>HTTP Secure</td><td>443</td><td>Encrypted web transfer</td></tr>
+<tr><td>FTP</td><td>File Transfer Protocol</td><td>21</td><td>File upload/download</td></tr>
+<tr><td>SMTP</td><td>Simple Mail Transfer Protocol</td><td>25</td><td>Sending emails</td></tr>
+<tr><td>DNS</td><td>Domain Name System</td><td>53</td><td>Domain to IP resolution</td></tr>
+</table>
+<div class="highlight">
+<strong>Remember:</strong> TCP is like a phone call (reliable, ordered). UDP is like sending postcards (fast, no guarantee).
+</div>
+</div>
+
+<div class="section" id="http">
+<h2><span class="num">3</span> HTTP Request / Response</h2>
+<p><strong>HTTP Request Methods:</strong></p>
+<table>
+<tr><th>Method</th><th>CRUD</th><th>Description</th></tr>
+<tr><td>GET</td><td>Read</td><td>Retrieve data (bookmarks, cached)</td></tr>
+<tr><td>POST</td><td>Create</td><td>Submit data to server (forms)</td></tr>
+<tr><td>PUT</td><td>Update</td><td>Replace entire resource</td></tr>
+<tr><td>DELETE</td><td>Delete</td><td>Remove a resource</td></tr>
+<tr><td>PATCH</td><td>Partial Update</td><td>Modify part of a resource</td></tr>
+</table>
+<p><strong>HTTP Status Codes:</strong></p>
+<table>
+<tr><th>Code</th><th>Meaning</th><th>Category</th></tr>
+<tr><td>200</td><td>OK</td><td>Success</td></tr>
+<tr><td>201</td><td>Created</td><td>Success</td></tr>
+<tr><td>301</td><td>Moved Permanently</td><td>Redirection</td></tr>
+<tr><td>302</td><td>Found (Temporary Redirect)</td><td>Redirection</td></tr>
+<tr><td>400</td><td>Bad Request</td><td>Client Error</td></tr>
+<tr><td>401</td><td>Unauthorized</td><td>Client Error</td></tr>
+<tr><td>403</td><td>Forbidden</td><td>Client Error</td></tr>
+<tr><td>404</td><td>Not Found</td><td>Client Error</td></tr>
+<tr><td>500</td><td>Internal Server Error</td><td>Server Error</td></tr>
+<tr><td>502</td><td>Bad Gateway</td><td>Server Error</td></tr>
+</table>
+<div class="example">
+<strong>Example HTTP Request/Response:</strong>
+<pre>
+GET /index.html HTTP/1.1
+Host: www.example.com
+User-Agent: Mozilla/5.0
+Accept: text/html
+
+HTTP/1.1 200 OK
+Content-Type: text/html
+Content-Length: 1234
+
+&lt;html&gt;...&lt;/html&gt;
+</pre>
+</div>
+</div>
+
+<div class="section" id="clientserver">
+<h2><span class="num">4</span> Web Clients &amp; Servers</h2>
+<p><strong>Web Client (Browser):</strong> Sends HTTP requests, renders HTML/CSS/JS. Examples: Chrome, Firefox, Edge.</p>
+<p><strong>Web Server:</strong> Receives requests, processes, and returns responses. Examples: Apache, Nginx, IIS, Tomcat.</p>
+<div class="highlight">
+<strong>Architecture:</strong> Client &#8594; HTTP Request &#8594; Server &#8594; HTTP Response &#8594; Client
+</div>
+<p>The client-server model is <strong>stateless</strong>; each request is independent. Technologies like cookies and sessions add state.</p>
+</div>
+
+<div class="section" id="html">
+<h2><span class="num">5</span> HTML5 Essentials</h2>
+<p><strong>HTML (HyperText Markup Language)</strong> is the standard language for creating web pages. HTML5 introduced semantic elements.</p>
+<h3>Semantic Elements</h3>
+<table>
+<tr><th>Element</th><th>Purpose</th></tr>
+<tr><td>&lt;header&gt;</td><td>Introductory content / navigation</td></tr>
+<tr><td>&lt;nav&gt;</td><td>Navigation links</td></tr>
+<tr><td>&lt;section&gt;</td><td>Thematic grouping of content</td></tr>
+<tr><td>&lt;article&gt;</td><td>Self-contained content</td></tr>
+<tr><td>&lt;aside&gt;</td><td>Sidebar / related content</td></tr>
+<tr><td>&lt;footer&gt;</td><td>Footer information</td></tr>
+<tr><td>&lt;main&gt;</td><td>Primary content area</td></tr>
+</table>
+
+<h3>HTML Forms</h3>
+<pre>
+&lt;form action="/submit" method="POST"&gt;
+  &lt;label for="name"&gt;Name:&lt;/label&gt;
+  &lt;input type="text" id="name" name="name" required&gt;
+
+  &lt;label for="email"&gt;Email:&lt;/label&gt;
+  &lt;input type="email" id="email" name="email"&gt;
+
+  &lt;select name="country"&gt;
+    &lt;option value="in"&gt;India&lt;/option&gt;
+    &lt;option value="us"&gt;USA&lt;/option&gt;
+  &lt;/select&gt;
+
+  &lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;
+</pre>
+
+<h3>HTML Tables</h3>
+<pre>
+&lt;table&gt;
+  &lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Score&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Alice&lt;/td&gt;&lt;td&gt;95&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Bob&lt;/td&gt;&lt;td&gt;87&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+</pre>
+
+<h3>Multimedia</h3>
+<pre>
+&lt;audio controls&gt;
+  &lt;source src="song.mp3" type="audio/mpeg"&gt;
+&lt;/audio&gt;
+
+&lt;video controls width="400"&gt;
+  &lt;source src="video.mp4" type="video/mp4"&gt;
+&lt;/video&gt;
+
+&lt;iframe src="https://example.com"&gt;&lt;/iframe&gt;
+</pre>
+
+<h3>History of HTML</h3>
+<table>
+<tr><th>Version</th><th>Year</th><th>Key Feature</th></tr>
+<tr><td>HTML 1.0</td><td>1993</td><td>Basic tags</td></tr>
+<tr><td>HTML 2.0</td><td>1995</td><td>Standardized forms</td></tr>
+<tr><td>HTML 3.2</td><td>1997</td><td>Tables, applets</td></tr>
+<tr><td>HTML 4.01</td><td>1999</td><td>CSS support, scripting</td></tr>
+<tr><td>XHTML</td><td>2000</td><td>Strict XML-based HTML</td></tr>
+<tr><td>HTML5</td><td>2014</td><td>Semantic tags, multimedia, canvas</td></tr>
+</table>
+</div>
+
+<div class="section" id="css">
+<h2><span class="num">6</span> CSS &amp; Responsive Design</h2>
+<p><strong>CSS (Cascading Style Sheets)</strong> controls the presentation of HTML documents.</p>
+
+<h3>CSS Selectors</h3>
+<table>
+<tr><th>Selector</th><th>Example</th><th>Targets</th></tr>
+<tr><td>Universal</td><td><code>*</code></td><td>All elements</td></tr>
+<tr><td>Type</td><td><code>p</code></td><td>All &lt;p&gt; elements</td></tr>
+<tr><td>Class</td><td><code>.box</code></td><td>Elements with class="box"</td></tr>
+<tr><td>ID</td><td><code>#header</code></td><td>Element with id="header"</td></tr>
+<tr><td>Descendant</td><td><code>div p</code></td><td>&lt;p&gt; inside &lt;div&gt;</td></tr>
+<tr><td>Child</td><td><code>div &gt; p</code></td><td>Direct child &lt;p&gt; of &lt;div&gt;</td></tr>
+<tr><td>Adjacent Sibling</td><td><code>h2 + p</code></td><td>&lt;p&gt; immediately after &lt;h2&gt;</td></tr>
+<tr><td>Attribute</td><td><code>[type="text"]</code></td><td>Elements with that attribute</td></tr>
+<tr><td>Pseudo-class</td><td><code>a:hover</code></td><td>Hover state</td></tr>
+<tr><td>Pseudo-element</td><td><code>p::first-line</code></td><td>First line of &lt;p&gt;</td></tr>
+</table>
+
+<h3>Box Model</h3>
+<p>Every element is a box: <strong>Content</strong> &#8594; <strong>Padding</strong> (inside border) &#8594; <strong>Border</strong> &#8594; <strong>Margin</strong> (outside).</p>
+<div class="example">
+<strong>Box Model CSS:</strong>
+<pre>
+.box {
+  width: 300px;
+  padding: 20px;
+  border: 2px solid #333;
+  margin: 15px;
+  box-sizing: border-box; /* includes padding & border in width */
+}
+</pre>
+</div>
+
+<h3>Flexbox</h3>
+<pre>
+.container {
+  display: flex;
+  justify-content: center;   /* main axis alignment */
+  align-items: center;       /* cross axis alignment */
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.item { flex: 1; }
+</pre>
+
+<h3>CSS Grid</h3>
+<pre>
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+.grid-item { grid-column: span 2; }
+</pre>
+
+<h3>Responsive Design (Media Queries)</h3>
+<pre>
+/* Mobile first approach */
+body { font-size: 14px; }
+
+@media (min-width: 768px) {
+  body { font-size: 16px; }
+}
+
+@media (min-width: 1024px) {
+  body { font-size: 18px; }
+}
+</pre>
+</div>
+
+<div class="section" id="bootstrap">
+<h2><span class="num">7</span> Bootstrap Framework</h2>
+<p><strong>Bootstrap</strong> is a popular CSS framework for building responsive, mobile-first websites.</p>
+
+<h3>Grid System (12 columns)</h3>
+<pre>
+&lt;div class="container"&gt;
+  &lt;div class="row"&gt;
+    &lt;div class="col-md-6"&gt;Left (6 cols)&lt;/div&gt;
+    &lt;div class="col-md-6"&gt;Right (6 cols)&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</pre>
+<p>Breakpoints: <code>col-sm-</code> (576px), <code>col-md-</code> (768px), <code>col-lg-</code> (992px), <code>col-xl-</code> (1200px)</p>
+
+<h3>Components</h3>
+<table>
+<tr><th>Component</th><th>Classes</th><th>Purpose</th></tr>
+<tr><td>Navbar</td><td><code>navbar navbar-expand-lg navbar-dark bg-dark</code></td><td>Responsive navigation</td></tr>
+<tr><td>Card</td><td><code>card</code>, <code>card-body</code>, <code>card-title</code></td><td>Content container</td></tr>
+<tr><td>Button</td><td><code>btn btn-primary btn-lg</code></td><td>Styled buttons</td></tr>
+<tr><td>Modal</td><td><code>modal</code>, <code>modal-dialog</code>, <code>modal-content</code></td><td>Popup dialogs</td></tr>
+<tr><td>Alert</td><td><code>alert alert-success</code></td><td>Messages / notifications</td></tr>
+<tr><td>Form</td><td><code>form-control</code>, <code>form-group</code></td><td>Styled form inputs</td></tr>
+</table>
+
+<div class="example">
+<strong>Bootstrap Card Example:</strong>
+<pre>
+&lt;div class="card" style="width: 18rem;"&gt;
+  &lt;img src="..." class="card-img-top" alt="..."&gt;
+  &lt;div class="card-body"&gt;
+    &lt;h5 class="card-title"&gt;Card title&lt;/h5&gt;
+    &lt;p class="card-text"&gt;Some content&lt;/p&gt;
+    &lt;a href="#" class="btn btn-primary"&gt;Go somewhere&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</pre>
+</div>
+
+<h3>Bootstrap Navbar</h3>
+<pre>
+&lt;nav class="navbar navbar-expand-lg navbar-dark bg-dark"&gt;
+  &lt;a class="navbar-brand" href="#"&gt;MySite&lt;/a&gt;
+  &lt;button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"&gt;
+    &lt;span class="navbar-toggler-icon"&gt;&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;div class="collapse navbar-collapse" id="navbarNav"&gt;
+    &lt;ul class="navbar-nav"&gt;
+      &lt;li class="nav-item active"&gt;&lt;a class="nav-link" href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;
+</pre>
+</div>
+
+<div class="section" id="real-life">
+<h2><span class="num">8</span> Use in Real Life</h2>
+<ul>
+<li><strong>HTML</strong> - Every website uses HTML. Shopping carts, blogs, dashboards, portfolios.</li>
+<li><strong>CSS</strong> - Responsive layouts for mobile apps, animations, theme customization.</li>
+<li><strong>Bootstrap</strong> - Rapid prototyping, admin panels, startup landing pages, internal tools.</li>
+<li><strong>HTTP</strong> - REST APIs power mobile &amp; web apps (Twitter, Instagram, banking apps).</li>
+<li><strong>Protocols</strong> - Email (SMTP), file sharing (FTP), web browsing (HTTP/HTTPS).</li>
+</ul>
+</div>
+
+<div class="section" id="qa">
+<h2><span class="num">9</span> Exam-Focused Q&amp;A</h2>
+
+<div class="qa"><span class="q">Q1:</span> What is the difference between Internet and WWW?<br><span class="a">A:</span> Internet is the global network infrastructure (hardware + protocols). WWW is a service on top of it consisting of web pages linked via hyperlinks.</div>
+
+<div class="qa"><span class="q">Q2:</span> List HTTP status codes and their meanings.<br><span class="a">A:</span> 200 OK, 201 Created, 301 Moved Permanently, 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 500 Internal Server Error, 502 Bad Gateway.</div>
+
+<div class="qa"><span class="q">Q3:</span> What are HTML5 semantic elements? Why use them?<br><span class="a">A:</span> Elements like &lt;header&gt;, &lt;nav&gt;, &lt;section&gt;, &lt;article&gt;, &lt;footer&gt;. They improve accessibility, SEO, and code readability.</div>
+
+<div class="qa"><span class="q">Q4:</span> Explain the CSS Box Model.<br><span class="a">A:</span> Content &#8594; Padding (space inside border) &#8594; Border &#8594; Margin (space outside). <code>box-sizing: border-box</code> includes padding/border in width.</div>
+
+<div class="qa"><span class="q">Q5:</span> Compare Flexbox and CSS Grid.<br><span class="a">A:</span> Flexbox is 1D (row OR column). Grid is 2D (rows AND columns). Use Flexbox for simple layouts, Grid for complex page structures.</div>
+
+<div class="qa"><span class="q">Q6:</span> What is the Bootstrap grid system?<br><span class="a">A:</span> A 12-column responsive grid. Use classes like <code>col-md-6</code> to define column widths at different breakpoints.</div>
+
+<div class="qa"><span class="q">Q7:</span> What is the difference between GET and POST?<br><span class="a">A:</span> GET appends data in URL (visible, cached, limited length). POST sends in body (secure, no size limit). GET is idempotent, POST is not.</div>
+
+<div class="qa"><span class="q">Q8:</span> Explain CSS specificity.<br><span class="a">A:</span> Inline styles &gt; IDs &gt; Classes/Attributes/Pseudo-classes &gt; Elements/Pseudo-elements. <code>!important</code> overrides all.</div>
+
+<div class="qa"><span class="q">Q9:</span> What is responsive web design?<br><span class="a">A:</span> Approach to make web pages render well on all devices using fluid grids, flexible images, and CSS media queries.</div>
+
+<div class="qa"><span class="q">Q10:</span> How do you include CSS in HTML?<br><span class="a">A:</span> Inline (<code>style="color:red"</code>), Internal (&lt;style&gt; in &lt;head&gt;), External (&lt;link rel="stylesheet" href="style.css"&gt;).</div>
+
+<div class="qa"><span class="q">Q11:</span> What are media types in CSS?<br><span class="a">A:</span> <code>@media screen</code> (screens), <code>@media print</code> (printers), <code>@media all</code> (all devices).</div>
+
+<div class="qa"><span class="q">Q12:</span> Explain Bootstrap modal components.<br><span class="a">A:</span> Modal = overlay dialog. Uses <code>modal fade</code>, <code>modal-dialog</code>, <code>modal-content</code>, <code>modal-header</code>, <code>modal-body</code>, <code>modal-footer</code>. Triggered via <code>data-bs-toggle="modal"</code>.</div>
+</div>
+
+<div class="section" id="videos">
+<h2><span class="num">10</span> YouTube Links</h2>
+<a class="video-link" href="https://youtu.be/HGTJBPNC-Gw" target="_blank">HTML Full Tutorial</a>
+<a class="video-link" href="https://youtu.be/yfoY53QXEnI" target="_blank">CSS Crash Course</a>
+<a class="video-link" href="https://youtu.be/-qfEOE4vtxE" target="_blank">Bootstrap 5 Tutorial</a>
+<a class="video-link" href="https://youtu.be/iYM2zFP3Zn0" target="_blank">HTTP &amp; Web Basics</a>
+<a class="video-link hindi" href="https://youtu.be/k6wknR1vTZk" target="_blank">HTML Hindi</a>
+<a class="video-link hindi" href="https://youtu.be/kmM7LQj8n1k" target="_blank">CSS Hindi by Thapa</a>
+</div>
+
+<div class="section" id="tricks">
+<h2><span class="num">11</span> Tricks to Remember</h2>
+<div class="trick-box">
+<strong>HTTP Status Codes Mnemonic:</strong>
+<ul>
+<li>2xx = "You Good" (Success) - 200 OK, 201 Created</li>
+<li>3xx = "Go Away" (Redirect) - 301 Moved, 302 Found</li>
+<li>4xx = "You Messed Up" (Client Error) - 400 Bad Request, 404 Not Found</li>
+<li>5xx = "I Messed Up" (Server Error) - 500 Internal Error</li>
+</ul>
+</div>
+
+<div class="trick-box">
+<strong>CSS Selectors Hierarchy:</strong> "InCrazy Classy Elephants" &#8594; Inline &gt; ID &gt; Class &gt; Element
+</div>
+
+<div class="trick-box">
+<strong>Box Model:</strong> "Content Pads Border Margins" &#8594; Count Peanut Butter M&amp;Ms
+</div>
+
+<div class="trick-box">
+<strong>Flexbox Axes:</strong> Main axis = direction of <code>flex-direction</code>. Cross axis = perpendicular. <code>justify-content</code> aligns on main, <code>align-items</code> on cross.
+</div>
+</div>
+
+<div class="section" id="recap">
+<h2><span class="num">12</span> Quick Recap</h2>
+<table>
+<tr><th>Topic</th><th>Key Points</th></tr>
+<tr><td>Internet</td><td>Network infrastructure; TCP/IP based; includes Web, Email, FTP</td></tr>
+<tr><td>HTTP Methods</td><td>GET (read), POST (create), PUT (replace), DELETE (remove)</td></tr>
+<tr><td>Status Codes</td><td>2xx Success, 3xx Redirect, 4xx Client Error, 5xx Server Error</td></tr>
+<tr><td>HTML5 Semantic</td><td>header, nav, section, article, aside, footer</td></tr>
+<tr><td>CSS Box Model</td><td>Content, Padding, Border, Margin</td></tr>
+<tr><td>Flexbox</td><td>One-dimensional layout with justify/align properties</td></tr>
+<tr><td>CSS Grid</td><td>Two-dimensional layout with rows and columns</td></tr>
+<tr><td>Media Queries</td><td>@media (condition) { ... } for responsive design</td></tr>
+<tr><td>Bootstrap Grid</td><td>12-column system; col-sm/md/lg/xl breakpoints</td></tr>
+<tr><td>Bootstrap Components</td><td>Navbar, Cards, Modals, Alerts, Forms, Buttons</td></tr>
+</table>
+</div>
+
+</div>
+</body>
+</html>

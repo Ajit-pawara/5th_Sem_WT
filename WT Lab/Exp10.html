@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exp 10 - JSP with JavaBean</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI',sans-serif; background: linear-gradient(135deg,#0f172a,#1e293b); color: #e2e8f0; min-height: 100vh; padding: 20px; }
+.container { max-width: 1100px; margin: 0 auto; }
+.header { background: #1e293b; border:1px solid #334155; border-radius:16px; padding:30px 35px; margin-bottom:25px; text-align:center; }
+.header h1 { font-size:2rem; background:linear-gradient(135deg,#60a5fa,#a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:8px; }
+.header .sub { color:#94a3b8; font-size:0.95rem; }
+.co-badge { display:inline-block; background:linear-gradient(135deg,#1e40af,#7c3aed); color:#fff; padding:4px 16px; border-radius:20px; font-size:0.85rem; margin-top:8px; }
+.section { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:25px 30px; margin-bottom:20px; }
+.section:hover { box-shadow:0 8px 32px rgba(0,0,0,0.3); }
+.section h2 { font-size:1.4rem; font-weight:700; color:#60a5fa; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+.section h2 .num { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; background:#1e40af; border-radius:8px; font-size:14px; color:#fff; flex-shrink:0; }
+.section h3 { font-size:1.1rem; font-weight:600; color:#c7d2fe; margin:18px 0 10px; }
+.section p { color:#cbd5e1; margin-bottom:10px; }
+.section ul, .section ol { color:#cbd5e1; margin:8px 0 12px 20px; }
+table { width:100%; border-collapse:collapse; margin:14px 0; border-radius:10px; overflow:hidden; font-size:14px; }
+th { background:#1e40af; color:#bfdbfe; font-weight:600; padding:10px 14px; text-align:left; }
+td { padding:9px 14px; border-bottom:1px solid #334155; color:#cbd5e1; }
+tr:last-child td { border-bottom:none; }
+tr:hover td { background:#1a2a42; }
+tr:nth-child(even) td { background:#1a2538; }
+pre { background:#0f172a; padding:15px; border-radius:10px; overflow-x:auto; font-size:13px; color:#e2e8f0; border:1px solid #334155; margin:10px 0; }
+code { background:#1e293b; color:#a5b4fc; padding:2px 6px; border-radius:4px; font-size:0.9em; }
+.example { background:linear-gradient(135deg,#0f2e1a,#0a1f12); border-left:4px solid #22c55e; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.example strong { color:#86efac; }
+.highlight { background:linear-gradient(135deg,#2e1f0a,#1f1508); border-left:4px solid #f59e0b; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.highlight strong { color:#fcd34d; }
+.qa { background:linear-gradient(135deg,#1a1a2e,#16213e); border-left:4px solid #818cf8; padding:14px 18px; border-radius:0 10px 10px 0; margin:10px 0; }
+.qa strong { color:#a5b4fc; }
+.qa .q { color:#fbbf24; font-weight:600; }
+.qa .a { color:#86efac; }
+.trick-box { background:linear-gradient(135deg,#1e1b4b,#172554); border:1px solid #4338ca; padding:16px 20px; border-radius:10px; margin:14px 0; }
+.trick-box strong { color:#a5b4fc; }
+.trick-box ul { margin:6px 0 0 16px; }
+.video-link { display:inline-flex; align-items:center; gap:6px; background:#312e81; color:#a5b4fc; padding:6px 14px; border-radius:8px; font-size:13px; font-weight:600; text-decoration:none; margin:4px; transition:background 0.2s; }
+.video-link:hover { background:#4338ca; color:#e0e7ff; }
+.video-link.hindi { background:#7c3aed; color:#ddd6fe; }
+@media (max-width:600px) { .container { padding:16px; } .section { padding:20px; } table { font-size:12px; } th,td { padding:6px 8px; } }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>Experiment 10 &mdash; JSP with JavaBean</h1>
+<div class="sub">IT3510 &bull; Web Technology Lab</div>
+<div class="co-badge">CO3 &bull; CO4</div>
+</div>
+
+<div class="section">
+<h2><span class="num">1</span>Objective</h2>
+<p>To understand the integration of <strong>JavaBeans</strong> with <strong>JavaServer Pages (JSP)</strong> using standard action tags (<code>jsp:useBean</code>, <code>jsp:setProperty</code>, <code>jsp:getProperty</code>) to separate business logic from presentation.</p>
+</div>
+
+<div class="section">
+<h2><span class="num">2</span>Theory</h2>
+<table>
+<tr><th>Concept</th><th>Description</th><th>Syntax</th></tr>
+<tr><td>JSP Lifecycle</td><td>Translation &rarr; Compilation &rarr; Loading &rarr; Instantiation &rarr; Initialization &rarr; Service &rarr; Destruction</td><td><code>jspInit()</code>, <code>_jspService()</code>, <code>jspDestroy()</code></td></tr>
+<tr><td>JavaBean</td><td>A reusable Java class with public no-arg constructor, private properties, and public getters/setters</td><td>Convention: <code>getXxx()</code>, <code>setXxx()</code></td></tr>
+<tr><td>jsp:useBean</td><td>Creates or locates a bean instance in a specified scope</td><td><code>&lt;jsp:useBean id="user" class="User" scope="session"/&gt;</code></td></tr>
+<tr><td>jsp:setProperty</td><td>Sets property values on a bean, auto-matching request parameters</td><td><code>&lt;jsp:setProperty name="user" property="*"/&gt;</code></td></tr>
+<tr><td>jsp:getProperty</td><td>Retrieves and displays a bean property value</td><td><code>&lt;jsp:getProperty name="user" property="name"/&gt;</code></td></tr>
+<tr><td>Bean Scopes</td><td>page, request, session, application</td><td>Lifetime from shortest to longest</td></tr>
+</table>
+<h3>JSP Lifecycle Phases in Detail</h3>
+<table>
+<tr><th>Phase</th><th>Description</th><th>Method</th></tr>
+<tr><td>Translation</td><td>JSP file is translated into a Java Servlet source file (.java)</td><td>Automatic by container</td></tr>
+<tr><td>Compilation</td><td>The generated Servlet source is compiled into a .class file</td><td>Automatic by container</td></tr>
+<tr><td>Loading</td><td>The Servlet class is loaded into memory by the class loader</td><td>Automatic</td></tr>
+<tr><td>Instantiation</td><td>An instance of the Servlet class is created</td><td>Automatic</td></tr>
+<tr><td>Initialization</td><td>The <code>jspInit()</code> method is called once</td><td><code>jspInit()</code></td></tr>
+<tr><td>Request Processing</td><td>The <code>_jspService()</code> method handles each client request</td><td><code>_jspService(req, res)</code></td></tr>
+<tr><td>Destruction</td><td>The <code>jspDestroy()</code> method is called before removal</td><td><code>jspDestroy()</code></td></tr>
+</table>
+
+<h3>Standard JSP Action Tags</h3>
+<table>
+<tr><th>Action Tag</th><th>Syntax</th><th>Purpose</th></tr>
+<tr><td>jsp:include</td><td><code>&lt;jsp:include page="file.jsp" /&gt;</code></td><td>Includes content from another resource at request time</td></tr>
+<tr><td>jsp:forward</td><td><code>&lt;jsp:forward page="file.jsp" /&gt;</code></td><td>Forwards the request to another resource</td></tr>
+<tr><td>jsp:param</td><td><code>&lt;jsp:param name="x" value="y" /&gt;</code></td><td>Adds parameters to include/forward</td></tr>
+<tr><td>jsp:plugin</td><td><code>&lt;jsp:plugin type="applet" ... /&gt;</code></td><td>Generates HTML for Java plugins</td></tr>
+<tr><td>jsp:useBean</td><td><code>&lt;jsp:useBean id="b" class="B" scope="s"/&gt;</code></td><td>Creates or finds a JavaBean</td></tr>
+<tr><td>jsp:setProperty</td><td><code>&lt;jsp:setProperty name="b" property="p" value="v"/&gt;</code></td><td>Sets a bean property</td></tr>
+<tr><td>jsp:getProperty</td><td><code>&lt;jsp:getProperty name="b" property="p"/&gt;</code></td><td>Gets and displays a bean property</td></tr>
+</table>
+
+<h3>JavaBean Conventions</h3>
+<ul>
+<li>Class must be <code>public</code></li>
+<li>Must have a <code>public</code> no-argument constructor</li>
+<li>Properties are <code>private</code> and accessed via <code>public</code> getter/setter methods</li>
+<li>Getter: <code>public Type getPropertyName()</code></li>
+<li>Setter: <code>public void setPropertyName(Type value)</code></li>
+<li>Boolean properties use <code>isPropertyName()</code> instead of <code>getPropertyName()</code></li>
+</ul>
+</div>
+
+<div class="section">
+<h2><span class="num">3</span>Program Code</h2>
+<h3>User.java &mdash; The JavaBean Class</h3>
+<pre>package com.example;
+
+public class User implements java.io.Serializable {
+    private String name;
+    private String email;
+
+    public User() {}
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+}</pre>
+<h3>userForm.jsp &mdash; Input Form</h3>
+<pre>&lt;%@ page language="java" contentType="text/html" %&gt;
+&lt;html&gt;
+&lt;body&gt;
+    &lt;h2&gt;Enter User Details&lt;/h2&gt;
+    &lt;form action="displayUser.jsp" method="post"&gt;
+        Name: &lt;input type="text" name="name"&gt;&lt;br&gt;
+        Email: &lt;input type="text" name="email"&gt;&lt;br&gt;
+        &lt;input type="submit" value="Submit"&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+<h3>userForm.jsp &mdash; Input Form with Bootstrap Styling</h3>
+<pre>&lt;%@ page language="java" contentType="text/html; charset=UTF-8" %&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;User Registration&lt;/title&gt;
+    &lt;link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="container mt-5"&gt;
+        &lt;h2&gt;Enter User Details&lt;/h2&gt;
+        &lt;form action="displayUser.jsp" method="post" class="w-50"&gt;
+            &lt;div class="mb-3"&gt;
+                &lt;label&gt;Name:&lt;/label&gt;
+                &lt;input type="text" name="name" class="form-control" required&gt;
+            &lt;/div&gt;
+            &lt;div class="mb-3"&gt;
+                &lt;label&gt;Email:&lt;/label&gt;
+                &lt;input type="email" name="email" class="form-control" required&gt;
+            &lt;/div&gt;
+            &lt;input type="submit" value="Submit" class="btn btn-primary"&gt;
+        &lt;/form&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+
+<h3>displayUser.jsp &mdash; Using JavaBean with EL</h3>
+<pre>&lt;%@ page language="java" contentType="text/html; charset=UTF-8" %&gt;
+&lt;jsp:useBean id="user" class="com.example.User" scope="session"/&gt;
+&lt;jsp:setProperty name="user" property="*"/&gt;
+
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;User Details&lt;/title&gt;
+    &lt;link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="container mt-5"&gt;
+        &lt;h2&gt;User Details (from JavaBean)&lt;/h2&gt;
+        &lt;div class="card w-50"&gt;
+            &lt;div class="card-body"&gt;
+                &lt;p&gt;&lt;strong&gt;Name:&lt;/strong&gt;
+                    &lt;jsp:getProperty name="user" property="name"/&gt;&lt;/p&gt;
+                &lt;p&gt;&lt;strong&gt;Email:&lt;/strong&gt;
+                    &lt;jsp:getProperty name="user" property="email"/&gt;&lt;/p&gt;
+                &lt;p&gt;&lt;strong&gt;Using EL:&lt;/strong&gt; ${user.name} &amp;mdash; ${user.email}&lt;/p&gt;
+                &lt;a href="userForm.jsp" class="btn btn-secondary"&gt;Back to Form&lt;/a&gt;
+                &lt;a href="displayUser.jsp" class="btn btn-info"&gt;Refresh (same session)&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+</div>
+
+<div class="section">
+<h2><span class="num">4</span>Output</h2>
+<div class="example">
+<strong>Expected Output:</strong><br>
+1. Open <code>userForm.jsp</code> &rarr; Shows a form with Name and Email fields<br>
+2. Enter values and submit<br>
+3. <code>displayUser.jsp</code> displays: <em>"Name: [entered name]"</em> and <em>"Email: [entered email]"</em><br>
+4. Bean properties are auto-populated via <code>property="*"</code> matching request parameters
+</div>
+</div>
+
+<div class="section">
+<h2><span class="num">5</span>Real-Life Applications</h2>
+<ul>
+<li><strong>User registration forms</strong> &mdash; encapsulating user profile data in beans</li>
+<li><strong>E-commerce product beans</strong> &mdash; representing catalog items with price, description</li>
+<li><strong>Form-based CRUD applications</strong> &mdash; using beans as data transfer objects</li>
+<li><strong>MVC architecture</strong> &mdash; JavaBeans serve as the Model layer in JSP-based MVC</li>
+<li><strong>Data transfer between layers</strong> &mdash; DAO patterns return JavaBeans to Servlets which pass them to JSP</li>
+<li><strong>Configuration and settings</strong> &mdash; Application-scoped beans store site-wide configuration objects</li>
+</ul>
+</div>
+
+<div class="section">
+<h2><span class="num">6</span>Viva Questions &amp; Answers</h2>
+<div class="qa"><strong>Q1.</strong> <span class="q">What is a JavaBean?</span><br><span class="a">A JavaBean is a reusable Java class that follows specific conventions: public no-arg constructor, private properties with public getters/setters, and implements <code>Serializable</code>.</span></div>
+<div class="qa"><strong>Q2.</strong> <span class="q">Explain the <code>jsp:useBean</code> action.</span><br><span class="a">It creates or finds a bean object in a specified scope (page, request, session, application). If the bean does not exist, it creates a new instance of the specified class.</span></div>
+<div class="qa"><strong>Q3.</strong> <span class="q">What does <code>property="*"</code> do in <code>jsp:setProperty</code>?</span><br><span class="a">It automatically matches all request parameter names to bean property names and calls the corresponding setter methods.</span></div>
+<div class="qa"><strong>Q4.</strong> <span class="q">What are the four scopes of a JavaBean in JSP?</span><br><span class="a">page, request, session, and application. Page scope is limited to the current page; application scope is shared across all users.</span></div>
+<div class="qa"><strong>Q5.</strong> <span class="q">Why must a JavaBean implement <code>Serializable</code>?</span><br><span class="a">It allows the bean to be serialized and persisted for session replication, clustering, and storage scenarios. It's a convention, not strictly required for basic use.</span></div>
+<div class="qa"><strong>Q6.</strong> <span class="q">What is the difference between <code>jsp:setProperty</code> with <code>property="*"</code> vs explicit <code>param</code>?</span><br><span class="a"><code>property="*"</code> auto-maps all matching request parameters; <code>param="fieldName"</code> maps a specific request parameter to a specific bean property.</span></div>
+<div class="qa"><strong>Q7.</strong> <span class="q">Explain the JSP lifecycle phases.</span><br><span class="a">1. Translation (JSP &rarr; Servlet), 2. Compilation, 3. Loading, 4. Instantiation, 5. Initialization (<code>jspInit()</code>), 6. Service (<code>_jspService()</code>), 7. Destruction (<code>jspDestroy()</code>).</span></div>
+<div class="qa"><strong>Q8.</strong> <span class="q">How do you access a bean property directly using EL?</span><br><span class="a">Using Expression Language: <code>${user.name}</code> is equivalent to <code>&lt;jsp:getProperty name="user" property="name"/&gt;</code> but is more concise.</span></div>
+<div class="qa"><strong>Q9.</strong> <span class="q">What is the difference between <code>jsp:include</code> and <code>jsp:forward</code>?</span><br><span class="a"><code>jsp:include</code> includes content at request time and returns to the calling page; <code>jsp:forward</code> completely transfers request processing to another resource and the calling page stops executing.</span></div>
+<div class="qa"><strong>Q10.</strong> <span class="q">Can JavaBeans have events?</span><br><span class="a">Yes. JavaBeans support event handling via listener registration methods (<code>addXxxListener()</code>, <code>removeXxxListener()</code>), though this is less common in web applications.</span></div>
+</div>
+
+<div class="section">
+<h2><span class="num">7</span>YouTube References</h2>
+<p>
+<a class="video-link" href="https://youtu.be/TH7cvyh0Ma0" target="_blank">&#9654; JSP JavaBean Tutorial</a>
+<a class="video-link" href="https://youtu.be/6CABU1O50Lk" target="_blank">&#9654; useBean / setProperty / getProperty</a>
+<a class="video-link" href="https://youtu.be/5X8h6-IwByc" target="_blank">&#9654; JSP Actions Explained</a>
+<a class="video-link hindi" href="https://youtu.be/YxBf5s48PYg" target="_blank">&#9654; JSP with JavaBean (Hindi)</a>
+<a class="video-link" href="https://youtu.be/K9jL2Tvqg8E" target="_blank">&#9654; JSP Standard Actions</a>
+<a class="video-link" href="https://youtu.be/9BXGzBl79Vc" target="_blank">&#9654; JSP Beans and Form Handling</a>
+<a class="video-link" href="https://youtu.be/X4rY9Y6mPGo" target="_blank">&#9654; Complete JSP + Servlet Tutorial</a>
+</p>
+</div>
+
+<div class="section">
+<h2><span class="num">8</span>Important Tricks &amp; Notes</h2>
+<div class="trick-box">
+<strong>Trick 1 &mdash; Auto-populate with property="*":</strong>
+<ul><li>Name your HTML form fields exactly as the bean property names (case-sensitive). <code>property="*"</code> will auto-map them all without writing individual <code>jsp:setProperty</code> tags.</li></ul>
+</div>
+<div class="trick-box">
+<strong>Trick 2 &mdash; Session-Scoped Beans:</strong>
+<ul><li>Use <code>scope="session"</code> for beans that should persist across multiple pages (e.g., a shopping cart or logged-in user). The bean survives across requests from the same client.</li></ul>
+</div>
+<div class="trick-box">
+<strong>Trick 3 &mdash; Mix EL and Actions:</strong>
+<ul><li>Modern JSP prefers EL (<code>${bean.property}</code>) over <code>jsp:getProperty</code>. Use actions for creation/initialization and EL for read-only display &mdash; it&rsquo;s cleaner.</li></ul>
+</div>
+<div class="trick-box">
+<strong>Trick 4 &mdash; Handling Boolean Properties:</strong>
+<ul><li>For a boolean property <code>active</code>, the getter must be <code>isActive()</code>, not <code>getActive()</code>. The <code>jsp:getProperty</code> and EL will work correctly with <code>isActive()</code> convention.</li></ul>
+</div>
+<div class="trick-box">
+<strong>Trick 5 &mdash; Bean Scope Selection:</strong>
+<ul><li>Use <code>scope="request"</code> for one-time data (search results), <code>scope="session"</code> for per-user data (logged-in user), and <code>scope="application"</code> for global data (site config). Choosing the right scope prevents memory leaks.</li></ul>
+</div>
+<div class="highlight">
+<strong>Important:</strong> Never store large data sets in session scope &mdash; it increases memory usage per user and can cause OutOfMemoryError under heavy load. Use request scope for large result sets and re-fetch from DB when needed.
+</div>
+</div>
+
+<div class="section">
+<h2><span class="num">9</span>Comparison: JSP Scriptlet vs EL vs Actions</h2>
+<table>
+<tr><th>Approach</th><th>Syntax</th><th>Pros</th><th>Cons</th></tr>
+<tr><td>Scriptlet</td><td><code>&lt;%= user.getName() %&gt;</code></td><td>Full Java power</td><td>Mixes logic with presentation; hard to maintain</td></tr>
+<tr><td>Expression Language</td><td><code>${user.name}</code></td><td>Concise, readable, automatic null handling</td><td>Limited to simple property access</td></tr>
+<tr><td>Action Tags</td><td><code>&lt;jsp:getProperty .../&gt;</code></td><td>XML-compliant, works in any editor</td><td>Verbose, can't do complex logic</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2><span class="num">10</span>Common Errors &amp; Debugging Tips</h2>
+<div class="highlight">
+<strong>Error: "javax.servlet.jsp.JspException: Cannot find bean"</strong><br>
+Ensure the bean class is compiled and placed in <code>WEB-INF/classes</code> in the correct package directory structure. Check the fully qualified class name in <code>jsp:useBean</code>.
+</div>
+<div class="highlight">
+<strong>Error: "Property not found" in jsp:setProperty</strong><br>
+Verify that the bean has a setter method matching the property name. For property "email", the method must be <code>setEmail(String email)</code> (exact case).
+</div>
+<div class="highlight">
+<strong>EL expressions not evaluated:</strong><br>
+Add <code>&lt;%@ page isELIgnored="false" %&gt;</code> at the top of the JSP. In older JSP specs, EL is disabled by default.
+</div>
+</div>
+
+<div class="section">
+<h2><span class="num">11</span>Conclusion</h2>
+<p>This experiment demonstrated the integration of JavaBeans with JSP using standard action tags. We created a <code>User</code> JavaBean class, used <code>jsp:useBean</code> to instantiate it, <code>jsp:setProperty</code> to auto-populate from form request parameters, and <code>jsp:getProperty</code> to display values. This pattern cleanly separates business logic (JavaBean) from presentation (JSP), following MVC principles essential for enterprise Java web development. The use of Expression Language (<code>${user.name}</code>) provides an even cleaner alternative for displaying bean properties in modern JSP applications.</p>
+</div>
+</div>
+</body>
+</html>

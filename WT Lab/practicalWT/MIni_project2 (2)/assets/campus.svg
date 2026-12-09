@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 360" role="img" aria-label="Illustration of a college campus">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c7d2fe"/><stop offset=".55" stop-color="#e0e7ff"/><stop offset="1" stop-color="#f5f3ff"/>
+    </linearGradient>
+    <linearGradient id="bld" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e7e9fb"/></linearGradient>
+    <linearGradient id="bld2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f4ff"/><stop offset="1" stop-color="#dfe2fb"/></linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#a855f7"/></linearGradient>
+    <linearGradient id="grnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c7f0d8"/><stop offset="1" stop-color="#a7e3c2"/></linearGradient>
+    <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bae6fd"/><stop offset="1" stop-color="#7dd3fc"/></linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#4338ca" flood-opacity=".18"/></filter>
+  </defs>
+
+  <rect width="460" height="360" rx="26" fill="url(#sky)"/>
+  <circle cx="372" cy="62" r="30" fill="#fde68a" opacity=".9"/>
+  <circle cx="372" cy="62" r="42" fill="#fde68a" opacity=".25"/>
+
+  <!-- clouds -->
+  <g fill="#fff" opacity=".9">
+    <g class="float-a"><ellipse cx="86" cy="64" rx="30" ry="15"/><ellipse cx="112" cy="60" rx="22" ry="13"/><ellipse cx="62" cy="66" rx="18" ry="11"/></g>
+    <g class="float-b"><ellipse cx="330" cy="118" rx="24" ry="12"/><ellipse cx="352" cy="115" rx="17" ry="10"/><ellipse cx="310" cy="120" rx="14" ry="8"/></g>
+  </g>
+
+  <!-- birds -->
+  <g stroke="#6366f1" stroke-width="2" fill="none" stroke-linecap="round" opacity=".55" class="birds">
+    <path d="M150 46q6-5 12 0q6-5 12 0"/><path d="M196 32q5-4 10 0q5-4 10 0"/>
+  </g>
+
+  <!-- ground -->
+  <path d="M0 268h460v92H0z" fill="url(#grnd)"/>
+  <path d="M0 268c60-14 120 8 180 0s120-24 180-14 60 12 100 6v8H0z" fill="#bbf0d3" opacity=".9"/>
+
+  <!-- main building -->
+  <g filter="url(#sh)">
+    <path d="M96 268V150l86-46 86 46v118z" fill="url(#bld)"/>
+    <path d="M182 104l86 46h-86z" fill="#fff" opacity=".7"/>
+    <path d="M96 150h172l-14-14H110z" fill="#d8dcf8"/>
+    <rect x="140" y="196" width="88" height="72" rx="5" fill="url(#bld2)"/>
+    <path d="M184 196v72" stroke="#c3c8ee" stroke-width="2"/>
+    <path d="M170 268v-40a14 14 0 0 1 28 0v40z" fill="#6366f1" opacity=".85"/>
+    <circle cx="192" cy="240" r="2.6" fill="#fff" opacity=".9"/>
+    <!-- windows -->
+    <g fill="url(#win)">
+      <rect x="112" y="166" width="22" height="26" rx="4"/><rect x="146" y="166" width="22" height="26" rx="4"/>
+      <rect x="196" y="166" width="22" height="26" rx="4"/><rect x="230" y="166" width="22" height="26" rx="4"/>
+      <rect x="112" y="204" width="22" height="26" rx="4"/><rect x="230" y="204" width="22" height="26" rx="4"/>
+    </g>
+    <!-- clock tower -->
+    <rect x="222" y="76" width="46" height="94" rx="6" fill="url(#bld)"/>
+    <path d="M222 76h46l-23-24z" fill="url(#roof)"/>
+    <circle cx="245" cy="106" r="14" fill="#fff" stroke="#6366f1" stroke-width="3"/>
+    <path d="M245 106v-8M245 106l6 4" stroke="#4338ca" stroke-width="2.4" stroke-linecap="round"/>
+    <rect x="234" y="130" width="22" height="20" rx="4" fill="url(#win)"/>
+    <!-- flag -->
+    <path d="M245 52v-16" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round"/>
+    <path class="flag" d="M245 36h20l-5 6 5 6h-20z" fill="#f97316"/>
+  </g>
+
+  <!-- left wing -->
+  <g filter="url(#sh)" opacity=".96">
+    <rect x="18" y="196" width="78" height="72" rx="6" fill="url(#bld2)"/>
+    <path d="M14 196h86l-8-12H22z" fill="url(#roof)" opacity=".9"/>
+    <g fill="url(#win)"><rect x="30" y="210" width="18" height="20" rx="3"/><rect x="58" y="210" width="18" height="20" rx="3"/><rect x="30" y="238" width="18" height="16" rx="3"/><rect x="58" y="238" width="18" height="16" rx="3"/></g>
+  </g>
+  <!-- right wing -->
+  <g filter="url(#sh)" opacity=".96">
+    <rect x="330" y="182" width="112" height="86" rx="6" fill="url(#bld2)"/>
+    <path d="M324 182h124l-10-12H334z" fill="url(#roof)" opacity=".78"/>
+    <g fill="url(#win)"><rect x="344" y="198" width="20" height="22" rx="3"/><rect x="374" y="198" width="20" height="22" rx="3"/><rect x="404" y="198" width="20" height="22" rx="3"/><rect x="344" y="230" width="20" height="20" rx="3"/><rect x="374" y="230" width="20" height="20" rx="3"/><rect x="404" y="230" width="20" height="20" rx="3"/></g>
+    <rect x="440" y="212" width="10" height="56" rx="3" fill="#c7cbf0" opacity=".7"/>
+  </g>
+
+  <!-- trees -->
+  <g>
+    <g class="tree t1"><rect x="106" y="286" width="9" height="34" rx="4" fill="#b08968"/><circle cx="110" cy="278" r="24" fill="#34d399"/><circle cx="94" cy="290" r="16" fill="#10b981"/><circle cx="126" cy="290" r="15" fill="#059669"/></g>
+    <g class="tree t2"><rect x="320" y="292" width="10" height="30" rx="4" fill="#b08968"/><circle cx="325" cy="284" r="21" fill="#6ee7b7"/><circle cx="311" cy="294" r="14" fill="#34d399"/><circle cx="339" cy="294" r="13" fill="#10b981"/></g>
+  </g>
+  <g><rect x="6" y="300" width="8" height="26" rx="4" fill="#b08968"/><circle cx="10" cy="294" r="17" fill="#34d399"/><circle cx="0" cy="302" r="11" fill="#059669"/></g>
+
+  <!-- students -->
+  <g class="stu s1"><circle cx="196" cy="304" r="8" fill="#fcd9b6"/><path d="M188 314h16l3 26h-22z" fill="#6366f1"/><path d="M190 296a6 6 0 0 1 12 0z" fill="#2f2a3d"/></g>
+  <g class="stu s2"><circle cx="222" cy="310" r="7" fill="#e8bb95"/><path d="M215 319h14l3 21h-20z" fill="#ec4899"/><path d="M217 303a5.5 5.5 0 0 1 11 0z" fill="#3a2418"/></g>
+  <g class="stu s3"><circle cx="146" cy="312" r="6.5" fill="#d8a377"/><path d="M139 320h14l2 20h-18z" fill="#f59e0b"/><path d="M141 306a5 5 0 0 1 10 0z" fill="#241a12"/></g>
+
+  <style>
+    .float-a{animation:fa 7s ease-in-out infinite alternate}
+    .float-b{animation:fa 9s ease-in-out infinite alternate-reverse}
+    .birds{animation:fa 6s ease-in-out infinite alternate}
+    .flag{transform-origin:245px 36px;animation:fl 1.6s ease-in-out infinite}
+    .t1{animation:sw 4.5s ease-in-out infinite alternate;transform-origin:110px 320px}
+    .t2{animation:sw 5.6s ease-in-out infinite alternate;transform-origin:325px 322px}
+    .s1{animation:walk 3.2s ease-in-out infinite alternate}
+    .s2{animation:walk 3.2s ease-in-out .5s infinite alternate}
+    .s3{animation:walk 3.6s ease-in-out .2s infinite alternate}
+    @keyframes fa{to{transform:translate(10px,-6px)}}
+    @keyframes fl{0%,100%{transform:skewY(0)}50%{transform:skewY(-7deg)}}
+    @keyframes sw{to{transform:rotate(2.5deg)}}
+    @keyframes walk{to{transform:translateY(-4px)}}
+    @media (prefers-reduced-motion:reduce){.float-a,.float-b,.birds,.flag,.t1,.t2,.s1,.s2,.s3{animation:none}}
+  </style>
+</svg>

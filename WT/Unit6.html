@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 6 - Ruby on Rails, EJB | IT3514</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI',sans-serif; background: linear-gradient(135deg,#0f172a,#1e293b); color: #e2e8f0; min-height: 100vh; padding: 20px; }
+.container { max-width: 1100px; margin: 0 auto; }
+.header { background: #1e293b; border:1px solid #334155; border-radius:16px; padding:30px 35px; margin-bottom:25px; text-align:center; }
+.header h1 { font-size:2rem; background:linear-gradient(135deg,#60a5fa,#a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:8px; }
+.header .sub { color:#94a3b8; font-size:0.95rem; }
+.co-badge { display:inline-block; background:linear-gradient(135deg,#1e40af,#7c3aed); color:#fff; padding:4px 16px; border-radius:20px; font-size:0.85rem; margin-top:8px; }
+.section { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:25px 30px; margin-bottom:20px; }
+.section:hover { box-shadow:0 8px 32px rgba(0,0,0,0.3); }
+.section h2 { font-size:1.4rem; font-weight:700; color:#60a5fa; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+.section h2 .num { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; background:#1e40af; border-radius:8px; font-size:14px; color:#fff; flex-shrink:0; }
+.section h3 { font-size:1.1rem; font-weight:600; color:#c7d2fe; margin:18px 0 10px; }
+.section p { color:#cbd5e1; margin-bottom:10px; }
+.section ul, .section ol { color:#cbd5e1; margin:8px 0 12px 20px; }
+.section li { margin:4px 0; }
+table { width:100%; border-collapse:collapse; margin:14px 0; border-radius:10px; overflow:hidden; font-size:14px; }
+th { background:#1e40af; color:#bfdbfe; font-weight:600; padding:10px 14px; text-align:left; }
+td { padding:9px 14px; border-bottom:1px solid #334155; color:#cbd5e1; }
+tr:last-child td { border-bottom:none; }
+tr:hover td { background:#1a2a42; }
+tr:nth-child(even) td { background:#1a2538; }
+pre { background:#0f172a; padding:15px; border-radius:10px; overflow-x:auto; font-size:13px; color:#e2e8f0; border:1px solid #334155; margin:10px 0; }
+code { background:#1e293b; color:#a5b4fc; padding:2px 6px; border-radius:4px; font-size:0.9em; }
+.example { background:linear-gradient(135deg,#0f2e1a,#0a1f12); border-left:4px solid #22c55e; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.example strong { color:#86efac; }
+.highlight { background:linear-gradient(135deg,#2e1f0a,#1f1508); border-left:4px solid #f59e0b; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.highlight strong { color:#fcd34d; }
+.hack { background:linear-gradient(135deg,#2a0f0f,#1a0808); border-left:4px solid #ef4444; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.hack strong { color:#fca5a5; }
+.qa { background:linear-gradient(135deg,#1a1a2e,#16213e); border-left:4px solid #818cf8; padding:14px 18px; border-radius:0 10px 10px 0; margin:10px 0; }
+.qa strong { color:#a5b4fc; }
+.qa .q { color:#fbbf24; font-weight:600; }
+.qa .a { color:#86efac; }
+.trick-box { background:linear-gradient(135deg,#1e1b4b,#172554); border:1px solid #4338ca; padding:16px 20px; border-radius:10px; margin:14px 0; }
+.trick-box strong { color:#a5b4fc; }
+.trick-box ul { margin:6px 0 0 16px; }
+.trick-box li { color:#c7d2fe; }
+.video-link { display:inline-flex; align-items:center; gap:6px; background:#312e81; color:#a5b4fc; padding:6px 14px; border-radius:8px; font-size:13px; font-weight:600; text-decoration:none; margin:4px 4px 4px 0; transition:background 0.2s; }
+.video-link:hover { background:#4338ca; color:#e0e7ff; }
+.video-link.hindi { background:#7c3aed; color:#ddd6fe; }
+.video-link.hindi:hover { background:#6d28d9; }
+@media (max-width:600px) { .container { padding:16px; } .section { padding:20px; } table { font-size:12px; } th,td { padding:6px 8px; } }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>Unit 6: Ruby on Rails &amp; EJB</h1>
+<div class="sub">Ruby Language &bull; Rails Framework &bull; Enterprise JavaBeans</div>
+<div class="co-badge">CO4</div>
+</div>
+
+<div class="section">
+<h2><span class="num">T</span>Table of Contents</h2>
+<ol>
+<li>Ruby Origins &amp; Basics</li>
+<li>Ruby Control Structures</li>
+<li>Ruby Arrays, Hashes, Symbols</li>
+<li>Ruby Methods &amp; Classes</li>
+<li>Ruby Blocks, Iterators, Pattern Matching</li>
+<li>Rails MVC Architecture</li>
+<li>ActiveRecord &amp; Migrations</li>
+<li>Rails with AJAX (UJS)</li>
+<li>EJB Overview</li>
+<li>Real-Life Applications</li>
+<li>Q&amp;A</li>
+<li>YouTube References</li>
+<li>Tricks &amp; Tips</li>
+<li>Recap</li>
+</ol>
+</div>
+
+<div class="section">
+<h2><span class="num">1</span>Ruby Origins &amp; Basics</h2>
+<p><strong>Ruby</strong> was created by Yukihiro "Matz" Matsumoto in 1995. It is a dynamic, object-oriented, interpreted language emphasizing simplicity and productivity.</p>
+
+<h3>Key Principles</h3>
+<ul>
+<li><strong>Everything is an object</strong> &mdash; even numbers and <code>nil</code></li>
+<li><strong>Principle of Least Surprise (POLS)</strong> &mdash; behaves as expected</li>
+<li><strong>DRY</strong> (Don't Repeat Yourself)</li>
+<li><strong>Convention over Configuration</strong> (especially in Rails)</li>
+</ul>
+
+<h3>Basic I/O &amp; Variables</h3>
+<div class="example"><pre>
+# Output
+puts "Hello, World!"   # with newline
+print "No newline"
+p "Inspect mode"       # calls .inspect
+
+# Input
+print "Enter name: "
+name = gets.chomp      # removes trailing newline
+puts "Hello #{name}!"  # string interpolation
+
+# Variables (no declaration needed)
+age = 25
+price = 99.99
+name = "Robin"
+is_admin = true
+nothing = nil          # null equivalent
+</pre></div>
+
+<h3>String &amp; Number Methods</h3>
+<div class="example"><pre>
+# Strings
+str = "  Ruby is fun  "
+str.upcase            # "  RUBY IS FUN  "
+str.strip             # "Ruby is fun"
+str.length            # 16
+str.include?("Ruby")  # true
+str.gsub("fun", "awesome")
+
+# Numbers
+x = 42
+x.even?               # true
+x.to_s                # "42"
+3.times { puts "Ho!" }   # 3 times
+</pre></div>
+
+<h3>Ranges</h3>
+<div class="example"><pre>
+(1..5).to_a    # [1, 2, 3, 4, 5] (inclusive)
+(1...5).to_a   # [1, 2, 3, 4]    (exclusive)
+('a'..'e').to_a # ["a", "b", "c", "d", "e"]
+</pre></div>
+</div>
+
+<div class="section">
+<h2><span class="num">2</span>Ruby Control Structures</h2>
+
+<div class="example"><pre>
+# if / elsif / else / end
+if age >= 18
+  puts "Adult"
+elsif age > 12
+  puts "Teen"
+else
+  puts "Child"
+end
+
+# unless (opposite of if)
+unless age < 18
+  puts "Can vote"
+end
+
+# while
+i = 0
+while i < 5
+  puts i
+  i += 1
+end
+
+# until (opposite of while)
+j = 0
+until j == 5
+  puts j
+  j += 1
+end
+
+# for loop
+for num in 1..5
+  puts num
+end
+
+# Modifier form (inline)
+puts "Adult" if age >= 18
+puts "Minor" unless age >= 18
+</pre></div>
+
+<div class="highlight"><strong>Ruby style:</strong> Use <code>each</code> iterator instead of <code>for</code>. Modifier forms (<code>if</code>/<code>unless</code> at end) are idiomatic.</div>
+</div>
+
+<div class="section">
+<h2><span class="num">3</span>Ruby Arrays, Hashes, Symbols</h2>
+
+<h3>Arrays</h3>
+<div class="example"><pre>
+# Creation
+fruits = ["Apple", "Banana", "Mango"]
+mixed = [1, "hello", 3.14, true]
+nums = Array.new(3, 0)  # [0, 0, 0]
+
+# Access
+fruits[0]         # "Apple"
+fruits.first      # "Apple"
+fruits.last       # "Mango"
+fruits[-1]        # "Mango"
+
+# Manipulation
+fruits &lt;&lt; "Orange"      # append
+fruits.push("Grape")
+fruits.pop()             # remove last
+fruits.shift()           # remove first
+fruits.unshift("Kiwi")   # add to beginning
+
+# Iteration
+fruits.each { |f| puts f }
+fruits.each_with_index { |f, i| puts "#{i}: #{f}" }
+</pre></div>
+
+<h3>Hashes</h3>
+<div class="example"><pre>
+# Creation
+cow = { "name" => "Bossy", "breed" => "Holstein", "age" => 5 }
+cow = { name: "Bossy", breed: "Holstein", age: 5 }  # symbol keys
+
+# Access
+cow[:name]       # "Bossy"
+cow[:breed]      # "Holstein"
+
+# Manipulation
+cow[:color] = "Black & White"
+cow.delete(:age)
+cow.keys          # [:name, :breed, :color]
+cow.values        # ["Bossy", "Holstein", "Black & White"]
+cow.each { |k, v| puts "#{k}: #{v}" }
+</pre></div>
+
+<h3>Symbols</h3>
+<div class="highlight"><strong>Symbols (<code>:name</code>)</strong> are immutable, lightweight identifiers. Unlike strings, two identical symbols share the same memory object. Used extensively as hash keys and method references.</div>
+</div>
+
+<div class="section">
+<h2><span class="num">4</span>Ruby Methods &amp; Classes</h2>
+
+<h3>Methods</h3>
+<div class="example"><pre>
+# Definition
+def greet(name = "World")
+  "Hello #{name}!"
+end
+puts greet("Robin")  # Hello Robin!
+
+# Explicit return (optional — last expression returned)
+def add(a, b)
+  a + b  # implicit return
+end
+
+# Multiple return values
+def swap(a, b)
+  [b, a]
+end
+x, y = swap(1, 2)  # x=2, y=1
+
+# Predicate methods (end with ?)
+def adult?(age)
+  age >= 18
+end
+
+# Bang methods (end with !, modify in place)
+str = "hello"
+str.upcase!   # modifies original
+</pre></div>
+
+<h3>Classes</h3>
+<div class="example"><pre>
+class Cow
+  attr_accessor :name, :breed, :age  # getters + setters
+  attr_reader :id                     # read-only
+
+  @@count = 0  # class variable
+
+  def initialize(name, breed, age)
+    @name = name    # instance variable
+    @breed = breed
+    @age = age
+    @id = @@count += 1
+  end
+
+  def moo
+    "#{@name} says Moo!"
+  end
+
+  def self.total_count  # class method
+    @@count
+  end
+
+  def to_s
+    "Cow ##{@id}: #{@name} (#{@breed})"
+  end
+end
+
+# Usage
+bossy = Cow.new("Bossy", "Holstein", 5)
+puts bossy.moo          # Bossy says Moo!
+bossy.age = 6           # setter from attr_accessor
+puts bossy.age          # 6
+puts Cow.total_count    # 1
+</pre></div>
+
+<h3>Inheritance</h3>
+<div class="example"><pre>
+class Animal
+  def speak
+    "Some sound"
+  end
+end
+
+class Cow &lt; Animal
+  def speak  # override
+    "Moo!"
+  end
+end
+
+class Calf &lt; Cow
+  def speak
+    super + " (bleat)"  # call parent then extend
+  end
+end
+</pre></div>
+</div>
+
+<div class="section">
+<h2><span class="num">5</span>Ruby Blocks, Iterators, Pattern Matching</h2>
+
+<h3>Blocks</h3>
+<div class="example"><pre>
+# do..end block (multi-line)
+[1, 2, 3].each do |n|
+  puts n * 2
+end
+
+# {} block (single-line)
+[1, 2, 3].each { |n| puts n * 2 }
+
+# Custom method with yield
+def repeat(times)
+  times.times { yield if block_given? }
+end
+repeat(3) { puts "Moo!" }
+</pre></div>
+
+<h3>Key Iterators</h3>
+<table>
+<tr><th>Method</th><th>Purpose</th><th>Example</th></tr>
+<tr><td><code>each</code></td><td>Iterate over elements</td><td><code>arr.each { |x| puts x }</code></td></tr>
+<tr><td><code>map</code> / <code>collect</code></td><td>Transform each element</td><td><code>arr.map { |x| x * 2 }</code></td></tr>
+<tr><td><code>select</code></td><td>Filter elements (like grep)</td><td><code>arr.select { |x| x.even? }</code></td></tr>
+<tr><td><code>reject</code></td><td>Opposite of select</td><td><code>arr.reject { |x| x.odd? }</code></td></tr>
+<tr><td><code>reduce</code> / <code>inject</code></td><td>Accumulate</td><td><code>arr.reduce(0) { |sum, x| sum + x }</code></td></tr>
+<tr><td><code>find</code> / <code>detect</code></td><td>First match</td><td><code>arr.find { |x| x > 3 }</code></td></tr>
+</table>
+
+<div class="example"><pre>
+# Examples
+cows = [
+  { name: "Bossy", age: 5 },
+  { name: "Bella", age: 2 },
+  { name: "Daisy", age: 7 }
+]
+
+adults = cows.select { |c| c[:age] > 3 }
+names = cows.map { |c| c[:name] }
+total_age = cows.reduce(0) { |sum, c| sum + c[:age] }
+</pre></div>
+
+<h3>Pattern Matching (Regular Expressions)</h3>
+<div class="example"><pre>
+str = "The cow is in the barn"
+
+# Match operator =~
+if str =~ /cow/
+  puts "Found cow at position #{$`}"
+end
+
+# match method
+match_data = str.match(/cow/)
+puts match_data[0]            # "cow"
+
+# gsub (global substitution)
+result = str.gsub(/cow/, "buffalo")
+puts result                   # "The buffalo is in the barn"
+
+# scan (find all matches)
+str.scan(/\w+/) { |word| puts word }
+</pre></div>
+</div>
+
+<div class="section">
+<h2><span class="num">6</span>Rails MVC Architecture</h2>
+<p>Ruby on Rails is a full-stack web framework following <strong>Convention over Configuration</strong> (CoC) and <strong>Don't Repeat Yourself</strong> (DRY).</p>
+
+<table>
+<tr><th>Layer</th><th>Description</th><th>Directory</th></tr>
+<tr><td><strong>Model</strong></td><td>Business logic &amp; database interaction</td><td><code>app/models/</code></td></tr>
+<tr><td><strong>View</strong></td><td>HTML templates (.erb, .haml, .slim)</td><td><code>app/views/</code></td></tr>
+<tr><td><strong>Controller</strong></td><td>Processes requests, interacts with models, renders views</td><td><code>app/controllers/</code></td></tr>
+</table>
+
+<h3>RESTful Routes</h3>
+<div class="example"><pre>
+# config/routes.rb
+Rails.application.routes.draw do
+  resources :cows
+  # Generates:
+  # GET    /cows          cows#index
+  # GET    /cows/new      cows#new
+  # POST   /cows          cows#create
+  # GET    /cows/:id      cows#show
+  # GET    /cows/:id/edit  cows#edit
+  # PATCH  /cows/:id      cows#update
+  # DELETE /cows/:id      cows#destroy
+end
+</pre></div>
+
+<div class="example">
+<strong>Rails Controller:</strong><pre>
+class CowsController &lt; ApplicationController
+  def index
+    @cows = Cow.all
+  end
+  def show
+    @cow = Cow.find(params[:id])
+  end
+  def create
+    @cow = Cow.new(cow_params)
+    if @cow.save
+      redirect_to @cow
+    else
+      render :new
+    end
+  end
+  private
+  def cow_params
+    params.require(:cow).permit(:name, :breed, :age)
+  end
+end
+</pre></div>
+</div>
+
+<div class="section">
+<h2><span class="num">7</span>ActiveRecord &amp; Migrations</h2>
+<p><strong>ActiveRecord</strong> is Rails' ORM (Object-Relational Mapping). It maps database tables to Ruby classes automatically.</p>
+
+<h3>Migrations</h3>
+<div class="example"><pre>
+# Generate: rails generate migration CreateCows
+class CreateCows &lt; ActiveRecord::Migration[7.0]
+  def change
+    create_table :cows do |t|
+      t.string :name
+      t.string :breed
+      t.integer :age
+      t.timestamps  # created_at, updated_at
+    end
+  end
+end
+
+# Run: rails db:migrate
+# Rollback: rails db:rollback
+</pre></div>
+
+<h3>Model &amp; Queries</h3>
+<div class="example"><pre>
+class Cow &lt; ApplicationRecord
+  validates :name, presence: true, uniqueness: true
+  validates :age, numericality: { greater_than: 0 }
+  scope :adults, -&gt; { where("age >= ?", 3) }
+end
+
+# Usage in Rails console
+cows = Cow.all
+cow = Cow.find(1)
+cow = Cow.find_by(name: "Bossy")
+adult_cows = Cow.where("age > ?", 3).order(name: :asc)
+cow = Cow.create(name: "Bella", breed: "Jersey", age: 2)
+cow.update(age: 3)
+cow.destroy
+</pre></div>
+
+<div class="highlight"><strong>Naming convention:</strong> Model class <code>Cow</code> maps to table <code>cows</code>. Foreign key <code>farm_id</code> links to <code>Farm</code> model.</div>
+</div>
+
+<div class="section">
+<h2><span class="num">8</span>Rails with AJAX (UJS)</h2>
+<p>Rails UJS (Unobtrusive JavaScript) allows AJAX requests without writing custom JavaScript.</p>
+
+<div class="example"><pre>
+&lt;!-- AJAX form --&gt;
+&lt;%= form_with model: @cow, remote: true do |f| %&gt;
+  &lt;%= f.label :name %&gt;
+  &lt;%= f.text_field :name %&gt;
+  &lt;%= f.submit "Save Cow" %&gt;
+&lt;% end %&gt;
+
+&lt;!-- AJAX link to delete --&gt;
+&lt;%= link_to "Delete", @cow, method: :delete, remote: true,
+    data: { confirm: "Sure?" } %&gt;
+</pre></div>
+
+<h3>Responding with JS</h3>
+<div class="example"><pre>
+# app/controllers/cows_controller.rb
+def create
+  @cow = Cow.new(cow_params)
+  if @cow.save
+    respond_to do |format|
+      format.html { redirect_to @cow }
+      format.js   # renders create.js.erb
+    end
+  end
+end
+
+# app/views/cows/create.js.erb
+$("#cow-list").append("&lt;tr&gt;&lt;td&gt;&lt;%= @cow.name %&gt;&lt;/td&gt;&lt;/tr&gt;");
+$("#cow-form")[0].reset();
+</pre></div>
+
+<div class="highlight"><strong>Turbo (Rails 7+):</strong> Modern Rails uses Turbo instead of UJS. Turbo Drive replaces page navigation, Turbo Frames update page parts, Turbo Streams broadcast WebSocket updates.</div>
+</div>
+
+<div class="section">
+<h2><span class="num">9</span>EJB Overview</h2>
+<p><strong>Enterprise JavaBeans (EJB)</strong> is a server-side component architecture for building enterprise Java applications. Part of Jakarta EE.</p>
+
+<table>
+<tr><th>Bean Type</th><th>Purpose</th><th>Key Annotation</th></tr>
+<tr><td><strong>Session Bean</strong></td><td>Business logic (calculations, workflows, transactions)</td><td><code>@Stateless</code>, <code>@Stateful</code>, <code>@Singleton</code></td></tr>
+<tr><td><strong>Entity Bean</strong></td><td>Persistence (deprecated, replaced by JPA entities)</td><td><code>@Entity</code> (JPA)</td></tr>
+<tr><td><strong>Message-Driven Bean (MDB)</strong></td><td>Asynchronous message processing (JMS)</td><td><code>@MessageDriven</code></td></tr>
+</table>
+
+<h3>Session Bean Types</h3>
+<table>
+<tr><th>Type</th><th>State</th><th>Use Case</th></tr>
+<tr><td>Stateless</td><td>No conversational state</td><td>Stateless services (e.g., email sender)</td></tr>
+<tr><td>Stateful</td><td>Maintains per-client state</td><td>Shopping cart</td></tr>
+<tr><td>Singleton</td><td>Single instance per app</td><td>Configuration, counters</td></tr>
+</table>
+
+<div class="example">
+<strong>Stateless Session Bean:</strong><pre>
+import javax.ejb.Stateless;
+
+@Stateless
+public class CowService {
+  public String getCowName(int id) {
+    return CowDAO.findById(id).getName();
+  }
+  public void addCow(String name, String breed) {
+    // business logic with transaction management
+  }
+}
+</pre></div>
+
+<div class="example">
+<strong>Message-Driven Bean:</strong><pre>
+import javax.ejb.MessageDriven;
+import javax.jms.MessageListener;
+
+@MessageDriven(mappedName = "jms/CowQueue")
+public class CowMessageBean implements MessageListener {
+  public void onMessage(Message msg) {
+    TextMessage tm = (TextMessage) msg;
+    System.out.println("Received: " + tm.getText());
+  }
+}
+</pre></div>
+
+<div class="highlight"><strong>EJB vs Spring:</strong> EJB is the Java EE standard with declarative transactions and security. Spring Boot is lighter, more flexible, and more popular in modern development.</div>
+</div>
+
+<div class="section">
+<h2><span class="num">10</span>Real-Life Applications</h2>
+<ul>
+<li><strong>Ruby:</strong> Chef (configuration management), Metasploit, Vagrant</li>
+<li><strong>Ruby on Rails:</strong> GitHub, Shopify, AirBnB (early), Basecamp, Twitter (early), Hulu, Zendesk</li>
+<li><strong>EJB:</strong> Enterprise banking systems, insurance platforms, telecom OSS/BSS (legacy)</li>
+</ul>
+</div>
+
+<div class="section">
+<h2><span class="num">11</span>Q&amp;A</h2>
+
+<div class="qa"><strong class="q">Q1:</strong> What makes Ruby different from Java?</div>
+<div class="qa"><strong class="a">A:</strong> Ruby is dynamically typed, interpreted, everything is an object, uses duck typing, and emphasizes developer happiness with concise, readable code.</div>
+
+<div class="qa"><strong class="q">Q2:</strong> What is the difference between symbols and strings in Ruby?</div>
+<div class="qa"><strong class="a">A:</strong> Symbols (<code>:name</code>) are immutable, unique, and use less memory. Strings are mutable and two identical strings can be different objects.</div>
+
+<div class="qa"><strong class="q">Q3:</strong> What is <code>attr_accessor</code> in Ruby?</div>
+<div class="qa"><strong class="a">A:</strong> It generates getter and setter methods for instance variables. <code>attr_reader</code> generates only getter, <code>attr_writer</code> only setter.</div>
+
+<div class="qa"><strong class="q">Q4:</strong> What is the role of <code>yield</code> in Ruby methods?</div>
+<div class="qa"><strong class="a">A:</strong> <code>yield</code> calls the block passed to the method. Use <code>block_given?</code> to check if a block was provided.</div>
+
+<div class="qa"><strong class="q">Q5:</strong> What is the difference between <code>map</code> and <code>each</code> in Ruby?</div>
+<div class="qa"><strong class="a">A:</strong> <code>each</code> iterates and returns the original collection. <code>map</code> returns a new array with the transformed results.</div>
+
+<div class="qa"><strong class="q">Q6:</strong> What is Convention over Configuration in Rails?</div>
+<div class="qa"><strong class="a">A:</strong> Rails makes assumptions about naming and structure (e.g., table <code>cows</code> &harr; model <code>Cow</code>, controller <code>CowsController</code>) so developers write less configuration.</div>
+
+<div class="qa"><strong class="q">Q7:</strong> What are Rails migrations?</div>
+<div class="qa"><strong class="a">A:</strong> Migrations are Ruby classes that define database schema changes (create table, add column, etc.) in a version-controlled, reversible way.</div>
+
+<div class="qa"><strong class="q">Q8:</strong> How does Rails handle AJAX requests?</div>
+<div class="qa"><strong class="a">A:</strong> By using <code>remote: true</code> on forms/links, Rails sends AJAX requests. The server responds with JavaScript (<code>.js.erb</code>) that updates the DOM.</div>
+
+<div class="qa"><strong class="q">Q9:</strong> What is the difference between Stateless and Stateful Session Beans?</div>
+<div class="qa"><strong class="a">A:</strong> Stateless beans do not maintain conversational state across method calls. Stateful beans maintain state specific to a client session.</div>
+
+<div class="qa"><strong class="q">Q10:</strong> What is a Message-Driven Bean (MDB)?</div>
+<div class="qa"><strong class="a">A:</strong> MDBs asynchronously process messages from JMS queues/topics. They implement <code>MessageListener</code> and are similar to JMS consumers.</div>
+
+<div class="qa"><strong class="q">Q11:</strong> What does <code>resources :cows</code> generate in Rails routes?</div>
+<div class="qa"><strong class="a">A:</strong> Seven RESTful routes: index, new, create, show, edit, update (PATCH), destroy (DELETE) for the CowsController.</div>
+
+<div class="qa"><strong class="q">Q12:</strong> What is the difference between Ruby blocks and procs?</div>
+<div class="qa"><strong class="a">A:</strong> Blocks are not objects (cannot be saved to variables). Procs (<code>Proc.new</code>) are objects that capture blocks and can be passed around.</div>
+</div>
+
+<div class="section">
+<h2><span class="num">12</span>YouTube References</h2>
+<a class="video-link" href="https://youtu.be/t_ispmWmdjY" target="_blank">Ruby Programming Full Course</a>
+<a class="video-link" href="https://youtu.be/Dji9MAC0kL4" target="_blank">Ruby on Rails Tutorial</a>
+<a class="video-link hindi" href="https://youtu.be/RjBIsxRwn8c" target="_blank">Ruby on Rails (Hindi)</a>
+<a class="video-link" href="https://youtu.be/WGt3HuJdd_0" target="_blank">Rails AJAX + UJS</a>
+<a class="video-link" href="https://youtu.be/Z0k4Lqp7WCM" target="_blank">EJB 3 Tutorial</a>
+<a class="video-link" href="https://youtu.be/GzI-L4c0zXs" target="_blank">Ruby Blocks &amp; Iterators</a>
+</div>
+
+<div class="section">
+<h2><span class="num">13</span>Tricks &amp; Tips</h2>
+<div class="trick-box">
+<strong>Ruby vs Java Syntax Comparison:</strong>
+<table>
+<tr><th>Concept</th><th>Ruby</th><th>Java</th></tr>
+<tr><td>Variable declaration</td><td><code>x = 5</code></td><td><code>int x = 5;</code></td></tr>
+<tr><td>String concat</td><td><code>"Hello #{name}"</code></td><td><code>"Hello " + name</code></td></tr>
+<tr><td>Array creation</td><td><code>[1, 2, 3]</code></td><td><code>new int[]{1,2,3}</code></td></tr>
+<tr><td>Hash / Map</td><td><code>{ a: 1 }</code></td><td><code>Map.of("a",1)</code></td></tr>
+<tr><td>For loop</td><td><code>arr.each { |x| }</code></td><td><code>for (int x: arr) {}</code></td></tr>
+<tr><td>Method def</td><td><code>def foo(x)</code></td><td><code>void foo(int x) {}</code></td></tr>
+<tr><td>Getter/setter</td><td><code>attr_accessor :x</code></td><td>Write getX()/setX() manually</td></tr>
+<tr><td>Constructor</td><td><code>def initialize</code></td><td><code>ClassName()</code></td></tr>
+<tr><td>Interface</td><td>Duck typing</td><td><code>implements Interface</code></td></tr>
+<tr><td>Boolean methods</td><td><code>valid?</code></td><td><code>isValid()</code></td></tr>
+</table>
+</div>
+
+<div class="trick-box">
+<strong>Pro Tips:</strong>
+<ul>
+<li><strong>Rails console:</strong> <code>rails c</code> gives you an interactive Ruby environment with full app access. Use <code>reload!</code> to reflect code changes.</li>
+<li><strong>Ruby debug:</strong> Use <code>binding.irb</code> or <code>byebug</code> to pause execution and inspect variables.</li>
+<li><strong>Rails generators:</strong> <code>rails generate scaffold Cow name breed age:integer</code> creates model, migration, controller, views &mdash; all at once.</li>
+<li><strong>Hash default values:</strong> <code>Hash.new(0)</code> returns 0 for missing keys instead of nil.</li>
+<li><strong>Safe navigation:</strong> <code>user&.profile&.name</code> returns nil if any intermediate value is nil (like Java's Optional).</li>
+<li><strong>EJB lookup:</strong> Use JNDI to look up EJBs: <code>InitialContext.lookup("java:global/app/CowService")</code>.</li>
+</ul>
+</div>
+</div>
+
+<div class="section">
+<h2><span class="num">14</span>Recap Table</h2>
+<table>
+<tr><th>Topic</th><th>Key Points</th></tr>
+<tr><td>Ruby Basics</td><td><code>puts</code>, <code>gets.chomp</code>, string interpolation <code>#{}</code>, everything is an object</td></tr>
+<tr><td>Control</td><td><code>if/unless/while/until/each</code>, modifier forms</td></tr>
+<tr><td>Arrays</td><td><code>&lt;&lt;</code>, <code>each</code>, <code>map</code>, <code>select</code>, <code>reduce</code></td></tr>
+<tr><td>Hashes</td><td><code>{ key: value }</code>, symbol keys, iteration</td></tr>
+<tr><td>Classes</td><td><code>initialize</code>, <code>attr_accessor</code>, instance <code>@</code> / class <code>@@</code> variables</td></tr>
+<tr><td>Blocks</td><td><code>do..end</code>, <code>{ }</code>, <code>yield</code>, <code>block_given?</code></td></tr>
+<tr><td>Pattern Matching</td><td><code>=~</code>, <code>.match</code>, <code>.gsub</code>, <code>.scan</code></td></tr>
+<tr><td>Rails MVC</td><td>Model (ActiveRecord), View (ERB), Controller, routes</td></tr>
+<tr><td>Rails AJAX</td><td><code>remote: true</code>, <code>format.js</code>, <code>*.js.erb</code></td></tr>
+<tr><td>EJB</td><td>Session Beans (Stateless/Stateful/Singleton), MDB, JPA</td></tr>
+</table>
+</div>
+
+</div>
+</body>
+</html>

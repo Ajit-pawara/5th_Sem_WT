@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Exp 6 - Area/Perimeter Calculator (Functions)</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI',sans-serif; background: linear-gradient(135deg,#0f172a,#1e293b); color: #e2e8f0; min-height: 100vh; padding: 20px; }
+.container { max-width: 1100px; margin: 0 auto; }
+.header { background: #1e293b; border:1px solid #334155; border-radius:16px; padding:30px 35px; margin-bottom:25px; text-align:center; }
+.header h1 { font-size:2rem; background:linear-gradient(135deg,#60a5fa,#a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:8px; }
+.header .sub { color:#94a3b8; font-size:0.95rem; }
+.co-badge { display:inline-block; background:linear-gradient(135deg,#1e40af,#7c3aed); color:#fff; padding:4px 16px; border-radius:20px; font-size:0.85rem; margin-top:8px; }
+.section { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:25px 30px; margin-bottom:20px; }
+.section:hover { box-shadow:0 8px 32px rgba(0,0,0,0.3); }
+.section h2 { font-size:1.4rem; font-weight:700; color:#60a5fa; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+.section h2 .num { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; background:#1e40af; border-radius:8px; font-size:14px; color:#fff; flex-shrink:0; }
+.section h3 { font-size:1.1rem; font-weight:600; color:#c7d2fe; margin:18px 0 10px; }
+.section p { color:#cbd5e1; margin-bottom:10px; }
+.section ul, .section ol { color:#cbd5e1; margin:8px 0 12px 20px; }
+table { width:100%; border-collapse:collapse; margin:14px 0; border-radius:10px; overflow:hidden; font-size:14px; }
+th { background:#1e40af; color:#bfdbfe; font-weight:600; padding:10px 14px; text-align:left; }
+td { padding:9px 14px; border-bottom:1px solid #334155; color:#cbd5e1; }
+tr:last-child td { border-bottom:none; }
+tr:hover td { background:#1a2a42; }
+tr:nth-child(even) td { background:#1a2538; }
+pre { background:#0f172a; padding:15px; border-radius:10px; overflow-x:auto; font-size:13px; color:#e2e8f0; border:1px solid #334155; margin:10px 0; }
+code { background:#1e293b; color:#a5b4fc; padding:2px 6px; border-radius:4px; font-size:0.9em; }
+.example { background:linear-gradient(135deg,#0f2e1a,#0a1f12); border-left:4px solid #22c55e; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.example strong { color:#86efac; }
+.highlight { background:linear-gradient(135deg,#2e1f0a,#1f1508); border-left:4px solid #f59e0b; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.highlight strong { color:#fcd34d; }
+.qa { background:linear-gradient(135deg,#1a1a2e,#16213e); border-left:4px solid #818cf8; padding:14px 18px; border-radius:0 10px 10px 0; margin:10px 0; }
+.qa strong { color:#a5b4fc; }
+.qa .q { color:#fbbf24; font-weight:600; }
+.qa .a { color:#86efac; }
+.trick-box { background:linear-gradient(135deg,#1e1b4b,#172554); border:1px solid #4338ca; padding:16px 20px; border-radius:10px; margin:14px 0; }
+.trick-box strong { color:#a5b4fc; }
+.trick-box ul { margin:6px 0 0 16px; }
+.video-link { display:inline-flex; align-items:center; gap:6px; background:#312e81; color:#a5b4fc; padding:6px 14px; border-radius:8px; font-size:13px; font-weight:600; text-decoration:none; margin:4px; transition:background 0.2s; }
+.video-link:hover { background:#4338ca; color:#e0e7ff; }
+.video-link.hindi { background:#7c3aed; color:#ddd6fe; }
+@media (max-width:600px) { .container { padding:16px; } .section { padding:20px; } table { font-size:12px; } th,td { padding:6px 8px; } }
+.calc-card { background:linear-gradient(135deg,#172554,#1e1b4b);border:1px solid #3730a3;border-radius:12px;padding:18px 22px;margin:12px 0; }
+.calc-card h3 { color:#a5b4fc;margin-bottom:10px; }
+.calc-card label { display:block;color:#cbd5e1;font-size:13px;margin:6px 0 3px; }
+.calc-card input { background:#0f172a;border:1px solid #334155;color:#e2e8f0;padding:8px 12px;border-radius:6px;width:180px;font-size:13px; }
+.calc-card .btn { background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;border:none;padding:7px 18px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;margin-top:8px; }
+.calc-card .result { display:inline-block;background:#0f172a;border:1px solid #334155;padding:8px 16px;border-radius:6px;margin-top:8px;font-size:14px;color:#86efac; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>Experiment 6: Area / Perimeter Calculator (Functions)</h1>
+<p class="sub">IT3510 &mdash; Web Technology Lab</p>
+<span class="co-badge">Exp 6 &bull; JavaScript Functions</span>
+</div>
+
+<div class="section">
+<h2><span class="num">1</span>Objective</h2>
+<p>To design an interactive HTML page that uses JavaScript functions to calculate the area and perimeter of three geometric shapes: Circle, Rectangle, and Square. Each shape has dedicated input fields and a named function performing the computation using formulas and <code>Math.PI</code>.</p>
+</div>
+
+<div class="section">
+<h2><span class="num">2</span>Theory</h2>
+<p>Functions in JavaScript are reusable blocks of code that perform a specific task. They help in organizing code, avoiding repetition, and improving maintainability.</p>
+
+<h3>2.1 Function Declaration vs Expression vs Arrow</h3>
+<ul>
+<li><strong>Function Declaration:</strong> Defined with the <code>function</code> keyword followed by a name. Fully hoisted — can be called before declaration. Example: <code>function greet() { }</code>.</li>
+<li><strong>Function Expression:</strong> A function stored in a variable. Not hoisted — must be defined before use. Example: <code>const greet = function() { }</code>.</li>
+<li><strong>Arrow Function (ES6):</strong> Compact syntax using <code>=&gt;</code>. Does not have its own <code>this</code> binding. Example: <code>const greet = () =&gt; { }</code>.</li>
+</ul>
+<div class="example"><strong>Example:</strong> <code>function add(a, b) { return a + b; }</code> is a declaration; <code>const add = (a, b) =&gt; a + b;</code> is an arrow function.</div>
+
+<h3>2.2 Parameters, Arguments, and Return Values</h3>
+<ul>
+<li><strong>Parameters:</strong> Variables listed in the function definition that receive values when the function is called.</li>
+<li><strong>Arguments:</strong> Actual values passed to the function during invocation.</li>
+<li><strong>Return Statement:</strong> The <code>return</code> statement specifies the value a function outputs. If omitted, the function returns <code>undefined</code>.</li>
+</ul>
+
+<h3>2.3 Scope in Functions</h3>
+<ul>
+<li><strong>Global Scope:</strong> Variables declared outside any function are accessible everywhere.</li>
+<li><strong>Local (Function) Scope:</strong> Variables declared inside a function are only accessible within that function.</li>
+<li><strong>Block Scope:</strong> <code>let</code> and <code>const</code> are scoped to the nearest enclosing block <code>{ }</code>.</li>
+</ul>
+
+<h3>2.4 The Math Object and PI</h3>
+<p>The <code>Math</code> object provides mathematical constants and functions. <code>Math.PI</code> returns the value of pi (approximately 3.141592653589793). Other useful methods include <code>Math.pow()</code>, <code>Math.sqrt()</code>, <code>Math.round()</code>, <code>Math.floor()</code>, and <code>Math.ceil()</code>.</p>
+
+<h3>2.5 Geometric Formulas Used</h3>
+<table>
+<tr><th>Shape</th><th>Area Formula</th><th>Perimeter Formula</th></tr>
+<tr><td>Circle</td><td><code>&pi; * r&sup2;</code> or <code>Math.PI * r ** 2</code></td><td><code>2 * &pi; * r</code> (Circumference)</td></tr>
+<tr><td>Rectangle</td><td><code>length * width</code></td><td><code>2 * (length + width)</code></td></tr>
+<tr><td>Square</td><td><code>side * side</code> or <code>side ** 2</code></td><td><code>4 * side</code></td></tr>
+</table>
+
+<h3>2.6 Summary Table of Function Concepts</h3>
+<table>
+<tr><th>Concept</th><th>Description</th></tr>
+<tr><td>Function Declaration</td><td>Defined with <code>function</code> keyword: <code>function name(params) { }</code></td></tr>
+<tr><td>Function Expression</td><td>Stored in a variable: <code>const fn = function() { }</code></td></tr>
+<tr><td>Arrow Function</td><td>ES6 shorthand: <code>const fn = () => { }</code></td></tr>
+<tr><td>Parameters &amp; Arguments</td><td>Values passed to a function at call time</td></tr>
+<tr><td>Return Value</td><td>Function outputs a result using <code>return</code></td></tr>
+<tr><td>Scope (Global/Local)</td><td>Variables declared inside a function are local to it</td></tr>
+<tr><td><code>Math.PI</code></td><td>Built-in constant for &pi; (3.14159...)</td></tr>
+<tr><td>Area of Circle</td><td><code>&pi; * r * r</code> or <code>Math.PI * r ** 2</code></td></tr>
+<tr><td>Perimeter of Circle</td><td><code>2 * &pi; * r</code></td></tr>
+<tr><td>Area of Rectangle</td><td><code>length * width</code></td></tr>
+<tr><td>Perimeter of Rectangle</td><td><code>2 * (length + width)</code></td></tr>
+<tr><td>Area of Square</td><td><code>side * side</code></td></tr>
+<tr><td>Perimeter of Square</td><td><code>4 * side</code></td></tr>
+</table>
+<div class="highlight"><strong>Key Formulas:</strong><br>Circle &rarr; Area = &pi;r&sup2; , Perimeter (Circumference) = 2&pi;r<br>Rectangle &rarr; Area = l &times; w , Perimeter = 2(l + w)<br>Square &rarr; Area = s&sup2; , Perimeter = 4s</div>
+</div>
+
+<div class="section">
+<h2><span class="num">3</span>Program Code</h2>
+<pre>
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;Area/Perimeter Calculator&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;Choose a Shape&lt;/h2&gt;
+
+&lt;h3&gt;Circle&lt;/h3&gt;
+&lt;input type="number" id="circleR" placeholder="Radius"&gt;
+&lt;button onclick="calcCircle()"&gt;Calculate&lt;/button&gt;
+&lt;p id="circleOut"&gt;&lt;/p&gt;
+
+&lt;h3&gt;Rectangle&lt;/h3&gt;
+&lt;input type="number" id="rectL" placeholder="Length"&gt;
+&lt;input type="number" id="rectW" placeholder="Width"&gt;
+&lt;button onclick="calcRect()"&gt;Calculate&lt;/button&gt;
+&lt;p id="rectOut"&gt;&lt;/p&gt;
+
+&lt;h3&gt;Square&lt;/h3&gt;
+&lt;input type="number" id="sqSide" placeholder="Side"&gt;
+&lt;button onclick="calcSquare()"&gt;Calculate&lt;/button&gt;
+&lt;p id="sqOut"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+function calcCircle() {
+  let r = parseFloat(document.getElementById("circleR").value);
+  if (isNaN(r) || r <= 0) {
+    document.getElementById("circleOut").innerHTML = "Invalid input.";
+    return;
+  }
+  let area = Math.PI * r * r;
+  let peri = 2 * Math.PI * r;
+  document.getElementById("circleOut").innerHTML =
+    "Area = " + area.toFixed(2) + " | Perimeter = " + peri.toFixed(2);
+}
+
+function calcRect() {
+  let l = parseFloat(document.getElementById("rectL").value);
+  let w = parseFloat(document.getElementById("rectW").value);
+  if (isNaN(l) || isNaN(w) || l <= 0 || w <= 0) {
+    document.getElementById("rectOut").innerHTML = "Invalid input.";
+    return;
+  }
+  document.getElementById("rectOut").innerHTML =
+    "Area = " + (l * w).toFixed(2) + " | Perimeter = " + (2 * (l + w)).toFixed(2);
+}
+
+function calcSquare() {
+  let s = parseFloat(document.getElementById("sqSide").value);
+  if (isNaN(s) || s <= 0) {
+    document.getElementById("sqOut").innerHTML = "Invalid input.";
+    return;
+  }
+  document.getElementById("sqOut").innerHTML =
+    "Area = " + (s * s).toFixed(2) + " | Perimeter = " + (4 * s).toFixed(2);
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+</div>
+
+<div class="section">
+<h2><span class="num">4</span>Output &mdash; Live Demo</h2>
+
+<div class="calc-card">
+<h3>&#128308; Circle</h3>
+<label>Radius:</label>
+<input type="number" id="circleR" placeholder="e.g. 5" step="any">
+<button class="btn" onclick="calcCircle()">Calculate</button>
+<span class="result" id="circleOut">--</span>
+</div>
+
+<div class="calc-card">
+<h3>&#128997; Rectangle</h3>
+<label>Length:</label>
+<input type="number" id="rectL" placeholder="e.g. 10" step="any">
+<label>Width:</label>
+<input type="number" id="rectW" placeholder="e.g. 6" step="any">
+<button class="btn" onclick="calcRect()">Calculate</button>
+<span class="result" id="rectOut">--</span>
+</div>
+
+<div class="calc-card">
+<h3>&#11035; Square</h3>
+<label>Side:</label>
+<input type="number" id="sqSide" placeholder="e.g. 7" step="any">
+<button class="btn" onclick="calcSquare()">Calculate</button>
+<span class="result" id="sqOut">--</span>
+</div>
+
+<script>
+function calcCircle() {
+  let r = parseFloat(document.getElementById("circleR").value);
+  if (isNaN(r) || r <= 0) { document.getElementById("circleOut").innerHTML = "Invalid input"; return; }
+  document.getElementById("circleOut").innerHTML = "Area = " + (Math.PI * r * r).toFixed(2) + " , Perimeter = " + (2 * Math.PI * r).toFixed(2);
+}
+function calcRect() {
+  let l = parseFloat(document.getElementById("rectL").value);
+  let w = parseFloat(document.getElementById("rectW").value);
+  if (isNaN(l) || isNaN(w) || l <= 0 || w <= 0) { document.getElementById("rectOut").innerHTML = "Invalid input"; return; }
+  document.getElementById("rectOut").innerHTML = "Area = " + (l * w).toFixed(2) + " , Perimeter = " + (2 * (l + w)).toFixed(2);
+}
+function calcSquare() {
+  let s = parseFloat(document.getElementById("sqSide").value);
+  if (isNaN(s) || s <= 0) { document.getElementById("sqOut").innerHTML = "Invalid input"; return; }
+  document.getElementById("sqOut").innerHTML = "Area = " + (s * s).toFixed(2) + " , Perimeter = " + (4 * s).toFixed(2);
+}
+</script>
+</div>
+
+<div class="section">
+<h2><span class="num">5</span>Real-Life Applications</h2>
+<ul>
+<li><strong>Construction &amp; Estimation:</strong> Calculating floor area, wall perimeter for paint, tiles, and carpeting.</li>
+<li><strong>Graphic Design &amp; UI Tools:</strong> Measuring canvas dimensions, object boundaries in Figma, Canva, and Photoshop.</li>
+<li><strong>CAD Software:</strong> AutoCAD and SolidWorks use area/perimeter for part design and material estimation.</li>
+<li><strong>Agriculture:</strong> Computing land area for crop planning, fencing length using perimeter.</li>
+<li><strong>Packaging Industry:</strong> Determining box dimensions, material required for manufacturing cartons.</li>
+</ul>
+</div>
+
+<div class="section">
+<h2><span class="num">6</span>Viva Questions &amp; Answers</h2>
+<div class="qa"><p><span class="q">Q1:</span> What is the difference between a function declaration and a function expression?</p><p><span class="a">A:</span> Function declarations are hoisted (can be called before definition); function expressions are not hoisted and are assigned to variables.</p></div>
+<div class="qa"><p><span class="q">Q2:</span> What is variable scope in JavaScript?</p><p><span class="a">A:</span> Scope determines where variables are accessible. Global scope is accessible everywhere; local/function scope is only inside the function. <code>let</code> and <code>const</code> also have block scope.</p></div>
+<div class="qa"><p><span class="q">Q3:</span> Can a JavaScript function return multiple values?</p><p><span class="a">A:</span> Not directly, but you can return an array <code>[area, perimeter]</code> or an object <code>{area, perimeter}</code> to achieve the same effect.</p></div>
+<div class="qa"><p><span class="q">Q4:</span> What happens if you call a function without passing all required parameters?</p><p><span class="a">A:</span> Missing parameters become <code>undefined</code>, which may cause errors or unexpected behavior unless default parameters are used.</p></div>
+<div class="qa"><p><span class="q">Q5:</span> What is a parameter vs an argument?</p><p><span class="a">A:</span> Parameters are variables listed in the function definition; arguments are the actual values passed when calling the function.</p></div>
+<div class="qa"><p><span class="q">Q6:</span> What is <code>Math.PI</code>?</p><p><span class="a">A:</span> It is a built-in JavaScript constant representing the mathematical constant pi (&pi;) with approximately 15 decimal digits of precision (3.141592653589793).</p></div>
+<div class="qa"><p><span class="q">Q7:</span> How does <code>.toFixed(2)</code> work?</p><p><span class="a">A:</span> It formats a number to a fixed number of decimal places (2 here) and returns a string. It rounds the result if necessary.</p></div>
+<div class="qa"><p><span class="q">Q8:</span> Can we define a function inside another function?</p><p><span class="a">A:</span> Yes, nested (inner) functions have access to the outer function's variables due to closure scope.</p></div>
+<div class="qa"><p><span class="q">Q9:</span> What are default parameters in JavaScript?</p><p><span class="a">A:</span> Default parameters allow function parameters to have default values if no argument is passed or if <code>undefined</code> is passed. Example: <code>function add(a = 0, b = 0) { }</code>.</p></div>
+<div class="qa"><p><span class="q">Q10:</span> What is a callback function?</p><p><span class="a">A:</span> A callback is a function passed as an argument to another function, to be executed later. Example: <code>setTimeout(function() { }, 1000)</code>.</p></div>
+</div>
+
+<div class="section">
+<h2><span class="num">7</span>YouTube Videos for Reference</h2>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+<span class="video-link">&#9654; JS Functions Explained</span>
+<span class="video-link">&#9654; Math.PI &amp; Math Methods</span>
+<span class="video-link hindi">&#9654; JS Functions Hindi</span>
+<span class="video-link">&#9654; Area Calculator Project</span>
+</div>
+<p style="margin-top:10px;color:#64748b;font-size:0.85rem;">Search YouTube for: <em>"JavaScript functions tutorial"</em> or <em>"JS area perimeter calculator"</em></p>
+</div>
+
+<div class="section">
+<h2><span class="num">8</span>Important Tricks &amp; Tips</h2>
+<div class="trick-box">
+<strong>&#9889; Trick 1: Validate numeric input upfront</strong>
+<ul><li>Always check <code>isNaN()</code> and ensure values are positive for geometric dimensions to avoid incorrect results.</li></ul>
+</div>
+<div class="trick-box">
+<strong>&#9889; Trick 2: Use <code>Math.PI</code> instead of hardcoding 3.14</strong>
+<ul><li><code>Math.PI</code> gives 15-digit precision, making calculations much more accurate than manually typing 3.14.</li></ul>
+</div>
+<div class="trick-box">
+<strong>&#9889; Trick 3: Return objects for multiple outputs</strong>
+<ul><li>Instead of two separate functions for area and perimeter, return <code>{area, perimeter}</code> from one function and destructure it.</li></ul>
+</div>
+</div>
+
+<div class="section">
+<h2><span class="num">9</span>Conclusion</h2>
+<p>This experiment successfully demonstrated the use of JavaScript functions to compute area and perimeter for three geometric shapes: Circle, Rectangle, and Square. Each shape is handled by a dedicated named function (<code>calcCircle()</code>, <code>calcRect()</code>, <code>calcSquare()</code>) that:</p>
+<ul>
+<li>Accepts user input via <code>parseFloat()</code> conversion from input fields.</li>
+<li>Validates input using <code>isNaN()</code> and positive value checks to prevent invalid calculations.</li>
+<li>Applies the correct mathematical formula using <code>Math.PI</code> for circle calculations.</li>
+<li>Formats output using <code>.toFixed(2)</code> for clean two-decimal display.</li>
+<li>Displays results dynamically using <code>innerHTML</code>.</li>
+</ul>
+<p>The experiment reinforced key concepts: function declaration and invocation, parameter passing, return values, variable scope, and input validation. Functions improve code reusability, modularity, and maintainability — core principles in software engineering. Understanding functions is essential before moving to advanced topics like closures, callbacks, and async programming.</p>
+</div>
+
+</div>
+</body>
+</html>

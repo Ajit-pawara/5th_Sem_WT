@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Faculty portrait">
+  <defs>
+    <linearGradient id="bgg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff5e2"/><stop offset="1" stop-color="#ffe9c7"/></linearGradient>
+    <linearGradient id="shg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/></linearGradient>
+    <clipPath id="clg3"><rect width="120" height="120" rx="0"/></clipPath>
+  </defs>
+  <g clip-path="url(#clg3)">
+    <rect width="120" height="120" fill="url(#bgg3)"/>
+    <circle cx="18" cy="16" r="26" fill="#fff" opacity=".35"/>
+    <circle cx="104" cy="104" r="30" fill="#fff" opacity=".3"/>
+    <!-- shoulders -->
+    <path d="M60 78c22 0 38 12 42 30l2 12H16l2-12c4-18 20-30 42-30z" fill="url(#shg3)"/>
+    <path d="M60 78c-6 0-11 1-16 2l16 18 16-18c-5-1-10-2-16-2z" fill="#fff" opacity=".92"/>
+    <path d="M52 92h16l-4 6h-8z" fill="#fff" opacity=".7"/>
+    <!-- neck -->
+    <path d="M52 62h16v18c0 4-16 4-16 0z" fill="#c98f5f"/>
+    <path d="M52 62h16v8c-5 4-11 4-16 0z" fill="#000" opacity=".12"/>
+    <!-- head -->
+    <ellipse cx="60" cy="46" rx="21" ry="23" fill="#c98f5f"/>
+    <ellipse cx="39" cy="48" rx="3.4" ry="4.6" fill="#c98f5f"/>
+    <ellipse cx="81" cy="48" rx="3.4" ry="4.6" fill="#c98f5f"/>
+    <!-- eyes -->
+    <ellipse cx="52" cy="46" rx="2.5" ry="3" fill="#2b2b3a"/>
+    <ellipse cx="68" cy="46" rx="2.5" ry="3" fill="#2b2b3a"/>
+    <circle cx="53" cy="45" r="1" fill="#fff"/>
+    <circle cx="69" cy="45" r="1" fill="#fff"/>
+    <!-- brows -->
+    <path d="M47 40c2-1.6 5-1.8 8-.6" stroke="#241a12" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    <path d="M65 39.4c3-1.2 6-1 8 .6" stroke="#241a12" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    <!-- nose + smile -->
+    <path d="M60 50v4" stroke="#000" stroke-opacity=".18" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M54 58c3.5 3.4 8.5 3.4 12 0" stroke="#b4553f" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <!-- hair -->
+    <g fill="#241a12"><path d="M42 41c0-9 6-15 18-15s18 6 18 15c0 2-1 3-1 3-2-7-8-10-17-10s-15 3-17 10c0 0-1-1-1-3z"/></g>
+    <g fill="none" stroke="#3a3a4d" stroke-width="1.8">
+      <rect x="44" y="41" width="13" height="10" rx="4"/><rect x="63" y="41" width="13" height="10" rx="4"/>
+      <path d="M57 45h6M44 44l-4-1M76 44l4-1"/></g>
+  </g>
+</svg>

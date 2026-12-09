@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Technology Lab — Viva Master Guide</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2e;--panel2:#18233b;--text:#edf2ff;--muted:#a8b4cf;--blue:#7cb7ff;--cyan:#72e4dc;--gold:#ffd479;--line:#2a3958;--green:#9ce6bd}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(150deg,#080d19,#101a30 60%,#0a1424);color:var(--text);font:16px/1.7 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:var(--blue)}.wrap{max-width:1100px;margin:auto;padding:24px}
+.hero{padding:36px 28px;border:1px solid var(--line);border-radius:24px;background:radial-gradient(circle at 90% 0%,#263d67 0,transparent 38%),linear-gradient(135deg,#172642,#11192c);box-shadow:0 18px 60px #0003}
+.eyebrow{color:var(--cyan);font-weight:800;text-transform:uppercase;letter-spacing:.13em;font-size:.78rem}.hero h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.12;margin:10px 0}.hero p{max-width:760px;color:var(--muted);font-size:1.08rem}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.chip{border:1px solid #40577e;background:#1b2a45;border-radius:999px;padding:5px 11px;font-size:.83rem;color:#dbe8ff}
+.layout{display:grid;grid-template-columns:255px minmax(0,1fr);gap:22px;margin-top:22px}.toc{align-self:start;position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}.toc h2{font-size:1rem;margin:0 0 10px;color:var(--cyan)}.toc a{display:block;text-decoration:none;padding:6px 8px;border-radius:8px;color:var(--muted);font-size:.9rem}.toc a:hover{background:var(--panel2);color:white}
+main{min-width:0}.card{background:linear-gradient(160deg,var(--panel),#10182a);border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:18px;scroll-margin-top:20px}.card h2{font-size:1.45rem;line-height:1.3;margin:0 0 12px;color:var(--blue)}.card h3{font-size:1.05rem;margin:22px 0 6px;color:var(--cyan)}.card p{margin:8px 0}.muted{color:var(--muted)}.lead{font-size:1.03rem}.remember{border-left:4px solid var(--gold);background:#292519;padding:12px 15px;border-radius:0 10px 10px 0;margin:14px 0}.example{border-left:4px solid var(--green);background:#142a29;padding:12px 15px;border-radius:0 10px 10px 0;margin:14px 0}.answer{border:1px solid #2c4565;background:#111e32;padding:13px 15px;border-radius:12px;margin:10px 0}.answer b{color:var(--gold)}code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}code{color:#b7d5ff;background:#0a1120;padding:2px 5px;border-radius:5px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#080e1a;border:1px solid #24314a;border-radius:12px;padding:14px;color:#dce9ff;font-size:.9rem}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.94rem}th,td{text-align:left;border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top}th{color:var(--cyan);background:#17233a}ul,ol{padding-left:23px}li{margin:4px 0}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mini{padding:13px;background:var(--panel2);border:1px solid var(--line);border-radius:12px}.mini strong{color:var(--gold)}.tag{display:inline-block;color:var(--cyan);font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em}.search{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#0a1120;color:var(--text);font:inherit;margin:8px 0 14px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.btn{border:1px solid #47648f;background:#1d3456;color:white;border-radius:10px;padding:9px 13px;font:inherit;cursor:pointer}.btn:hover{background:#294875}.footer{text-align:center;color:var(--muted);padding:20px}.hidden{display:none!important}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.toc{position:static;max-height:none}.two{grid-template-columns:1fr}.wrap{padding:14px}.hero,.card{padding:20px}}
+@media print{body{background:white;color:#111;font-size:11pt}.hero,.card,.toc{background:white;color:#111;box-shadow:none;border:1px solid #bbb}.hero p,.muted,.toc a{color:#333}.layout{display:block}.toc{position:static;max-height:none}.toc a{display:inline-block}.card{break-inside:avoid}code,pre{color:#111;background:#f5f5f5}.remember,.example,.answer{background:#f8f8f8;color:#111}.actions,.search{display:none}a{color:#111}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow">IT3510 · Web Technology Lab</div>
+<h1>Viva Master Guide</h1>
+<p>A full, plain-language guide to your 12 experiments and Online Bookstore mini project. Learn what each technology does, how the code behaves, where it is used, and how to explain it aloud in a viva.</p>
+<div class="chips"><span class="chip">12 Experiments</span><span class="chip">Simple explanations</span><span class="chip">Code examples</span><span class="chip">Viva Q&A</span><span class="chip">Responsive · Mobile friendly</span></div>
+<div class="actions"><button class="btn" onclick="window.print()">Print / Save as PDF</button><button class="btn" onclick="document.querySelector('#viva').scrollIntoView({behavior:'smooth'})">Go to viva questions</button></div>
+</header>
+
+<div class="layout">
+<nav class="toc" aria-label="Table of contents">
+<h2>On this page</h2>
+<input class="search" id="filter" placeholder="Search topics…" aria-label="Search topics">
+<a href="#how">How to use this guide</a>
+<a href="#exp1">1 · Basic HTML</a><a href="#exp2">2 · CSS</a><a href="#exp3">3 · Bootstrap</a>
+<a href="#exp4">4 · HTML5 Form Validation</a><a href="#exp5">5 · JavaScript Arithmetic</a>
+<a href="#exp6">6 · Functions Calculator</a><a href="#exp7">7 · Dynamic JavaScript</a>
+<a href="#exp8">8 · Event Handling</a><a href="#exp9">9 · Servlet Sessions</a>
+<a href="#exp10">10 · JSP + JavaBean</a><a href="#exp11">11 · Rails CRUD</a>
+<a href="#exp12">12 · Online Bookstore</a><a href="#viva">Important viva questions</a><a href="#plan">Last-night plan</a>
+</nav>
+<main id="content">
+<section class="card" id="how">
+<h2>Start here: how to answer in a viva</h2>
+<p class="lead">For almost any question, use this four-step pattern: <b>definition → purpose → how it works → example.</b> You don't need a long speech; you need a correct explanation.</p>
+<div class="two"><div class="mini"><strong>Weak answer</strong><p>“Bootstrap is for websites.”</p></div><div class="mini"><strong>Better answer</strong><p>“Bootstrap is a CSS framework with ready-made components and a responsive grid. It helps build layouts that adapt to mobile and desktop screens.”</p></div></div>
+<div class="remember"><b>Important:</b> Your uploaded files describe both individual experiments and a mini project. In the viva, describe what your actual code does. Don't claim a feature is implemented if you only studied or planned it.</div>
+</section>
+
+<section class="card" id="exp1">
+<span class="tag">Experiment 1</span><h2>Basic HTML Elements</h2>
+<p><b>Objective:</b> Build a structured webpage using headings, paragraphs, images, links, lists, tables and forms.</p>
+<h3>What HTML actually does</h3><p>HTML means <b>HyperText Markup Language</b>. It describes the meaning and structure of content. The browser reads the tags and builds a document tree, then displays the page. HTML is not a programming language in the usual sense: it marks up content rather than implementing general-purpose logic.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;My Profile&lt;/h1&gt;
+  &lt;p&gt;I am learning web technology.&lt;/p&gt;
+  &lt;a href="https://example.com"&gt;Visit site&lt;/a&gt;
+  &lt;img src="photo.jpg" alt="Profile photo"&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+<ul><li><code>&lt;head&gt;</code> stores metadata and links to styles/scripts; it is not the main visible page content.</li><li><code>&lt;body&gt;</code> contains the page content shown by the browser.</li><li><code>href</code> gives a link destination; <code>src</code> gives a resource location; <code>alt</code> describes an image for accessibility and when it fails to load.</li><li>Semantic tags such as <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code> and <code>&lt;footer&gt;</code> describe the role of a section.</li><li>Void elements such as <code>&lt;img&gt;</code>, <code>&lt;br&gt;</code> and <code>&lt;input&gt;</code> do not wrap content and do not need closing tags.</li></ul>
+<div class="example"><b>Real-life example:</b> An online shop uses headings for product names, images for product photos, links to open product pages, and forms to collect delivery details.</div>
+<div class="answer"><b>Viva: Tag vs element?</b><br>A tag is the markup, such as <code>&lt;p&gt;</code>. An element is the complete unit, including opening tag, content and closing tag: <code>&lt;p&gt;Hello&lt;/p&gt;</code>.</div>
+<div class="answer"><b>Viva: Why use semantic HTML?</b><br>It gives content meaningful structure, improves accessibility, and helps browsers and search engines understand the page.</div>
+</section>
+
+<section class="card" id="exp2">
+<span class="tag">Experiment 2</span><h2>CSS Properties and External Stylesheet</h2>
+<p><b>Objective:</b> Style an HTML page using font, color, background, margin, padding, border and related CSS properties.</p>
+<h3>How CSS works</h3><p>CSS means <b>Cascading Style Sheets</b>. HTML says what the content is; CSS says how it should look. A CSS rule selects an element and applies declarations to it.</p>
+<pre>/* style.css */
+body {
+  font-family: Arial, sans-serif;
+  color: #182238;
+  background: #f3f6fb;
+}
+.card {
+  margin: 20px;       /* outside the border */
+  padding: 16px;      /* inside the border */
+  border: 1px solid #ccd5e4;
+  border-radius: 12px;
+}</pre>
+<table><tr><th>Method</th><th>Where it is written</th><th>Typical use</th></tr><tr><td>Inline</td><td><code>style="color:red"</code> on an element</td><td>One-off styling; harder to maintain</td></tr><tr><td>Internal</td><td>Inside a <code>&lt;style&gt;</code> tag</td><td>Styles for one HTML document</td></tr><tr><td>External</td><td>Separate <code>.css</code> file linked with <code>&lt;link rel="stylesheet" href="style.css"&gt;</code></td><td>Best for sharing and maintaining styles across pages</td></tr></table>
+<h3>Box model — easy to remember</h3><p>From inside to outside: <b>content → padding → border → margin.</b> Content is the text/image; padding is the breathing room around it inside the border; border outlines it; margin separates it from other elements.</p>
+<p><b>Selectors:</b> <code>p</code> selects paragraph tags, <code>.card</code> selects class="card", and <code>#header</code> selects id="header". Flexbox is mainly for one-dimensional layout; Grid handles rows and columns in two dimensions.</p>
+<div class="answer"><b>Viva: Why is external CSS preferred?</b><br>One stylesheet can style many pages. A change to the stylesheet can update the site's look consistently, and HTML remains cleaner.</div>
+<div class="answer"><b>Viva: Margin vs padding?</b><br>Margin is outside the border; padding is between content and border.</div>
+</section>
+
+<section class="card" id="exp3">
+<span class="tag">Experiment 3</span><h2>Responsive Webpage with Bootstrap</h2>
+<p><b>Objective:</b> Use Bootstrap containers, rows, columns and components to create a page that works on different screen sizes.</p>
+<p><b>Bootstrap</b> is a front-end CSS framework. Instead of writing every button, card or layout from scratch, you apply predefined classes. Its grid is based on 12 columns and is mobile-first: layouts can change at defined screen-width breakpoints.</p>
+<pre>&lt;div class="container"&gt;
+  &lt;div class="row"&gt;
+    &lt;div class="col-md-6"&gt;Left section&lt;/div&gt;
+    &lt;div class="col-md-6"&gt;Right section&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+<p>At medium screens and above, each <code>col-md-6</code> spans 6 of 12 columns, or half the row. Below the medium breakpoint, the columns normally stack vertically.</p>
+<table><tr><th>Class</th><th>Meaning</th></tr><tr><td><code>.container</code></td><td>Centered content with responsive maximum widths.</td></tr><tr><td><code>.container-fluid</code></td><td>Full-width container.</td></tr><tr><td><code>.row</code></td><td>Wrapper for grid columns.</td></tr><tr><td><code>.col-md-6</code></td><td>Half-width column at the medium breakpoint and above.</td></tr><tr><td><code>.btn btn-primary</code></td><td>Pre-styled primary button.</td></tr><tr><td><code>.card</code></td><td>Reusable content box.</td></tr></table>
+<div class="answer"><b>Viva: What is responsive design?</b><br>A responsive page adjusts its layout to screen size so it remains usable on mobile, tablet and desktop.</div>
+<div class="answer"><b>Viva: What is the difference between container and container-fluid?</b><br><code>.container</code> uses responsive maximum widths; <code>.container-fluid</code> takes the full available width.</div>
+</section>
+
+<section class="card" id="exp4">
+<span class="tag">Experiment 4</span><h2>HTML5 Form with Validation</h2>
+<p><b>Objective:</b> Collect user input and check it before processing it.</p>
+<p>A form groups controls such as text inputs, email fields, passwords, radio buttons and submit buttons. The <code>name</code> attribute identifies a field when form data is submitted; the <code>id</code> is often used to connect labels and select the element in CSS/JavaScript.</p>
+<pre>&lt;form&gt;
+  &lt;label for="email"&gt;Email&lt;/label&gt;
+  &lt;input id="email" name="email" type="email" required&gt;
+  &lt;input name="age" type="number" min="18" required&gt;
+  &lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;</pre>
+<p>Attributes such as <code>required</code>, <code>type="email"</code>, <code>min</code>, <code>max</code> and <code>minlength</code> provide browser-side checks. JavaScript can add custom rules and messages.</p>
+<div class="remember"><b>Crucial distinction:</b> Client-side validation improves user experience, but it can be bypassed. The server must validate the data again before trusting it or saving it to a database.</div>
+<div class="answer"><b>Viva: Why do we validate forms?</b><br>To catch missing or incorrectly formatted data early, guide users, and reduce invalid submissions. Server-side validation is still necessary for security and correctness.</div>
+<div class="answer"><b>Viva: GET vs POST?</b><br>GET normally requests/retrieves data and places parameters in the URL. POST sends submitted data in the request body. POST is not automatically secure; HTTPS and proper server handling are still needed.</div>
+</section>
+
+<section class="card" id="exp5">
+<span class="tag">Experiment 5</span><h2>JavaScript Arithmetic Operators</h2>
+<p><b>Objective:</b> Perform calculations using JavaScript arithmetic operators and display the result on a webpage.</p>
+<p>JavaScript is a scripting language that can run in the browser. Arithmetic operators calculate values; variables hold values that the program can reuse.</p>
+<table><tr><th>Operator</th><th>Meaning</th><th>Example</th></tr><tr><td><code>+</code></td><td>Addition (also string concatenation)</td><td><code>5 + 2 = 7</code></td></tr><tr><td><code>-</code></td><td>Subtraction</td><td><code>5 - 2 = 3</code></td></tr><tr><td><code>*</code></td><td>Multiplication</td><td><code>5 * 2 = 10</code></td></tr><tr><td><code>/</code></td><td>Division</td><td><code>5 / 2 = 2.5</code></td></tr><tr><td><code>%</code></td><td>Remainder</td><td><code>5 % 2 = 1</code></td></tr><tr><td><code>**</code></td><td>Exponent/power</td><td><code>5 ** 2 = 25</code></td></tr></table>
+<pre>const a = 10;
+const b = 3;
+console.log(a + b); // 13
+console.log(a % b); // 1: remainder after 10 / 3
+console.log(a ** b); // 1000</pre>
+<p><b>Important:</b> When reading a value from an HTML input, JavaScript often receives a string. Convert it to a number with <code>Number(input.value)</code> before doing arithmetic. Otherwise, <code>"2" + "3"</code> can produce <code>"23"</code> instead of <code>5</code>.</p>
+<div class="answer"><b>Viva: What is the difference between == and ===?</b><br><code>==</code> may convert types before comparison; <code>===</code> compares without that type conversion. Prefer <code>===</code> when you want predictable comparisons.</div>
+</section>
+
+<section class="card" id="exp6">
+<span class="tag">Experiment 6</span><h2>Area and Perimeter Calculator Using Functions</h2>
+<p><b>Objective:</b> Use functions to calculate area or perimeter from user-provided dimensions.</p>
+<p>A function is a reusable block of code that can accept inputs (parameters), perform a task and return a result. Keeping formulas in functions avoids repeating logic and makes the program easier to test.</p>
+<table><tr><th>Shape</th><th>Area</th><th>Perimeter</th></tr><tr><td>Rectangle</td><td><code>length × width</code></td><td><code>2 × (length + width)</code></td></tr><tr><td>Square</td><td><code>side × side</code></td><td><code>4 × side</code></td></tr><tr><td>Circle</td><td><code>π × radius²</code></td><td><code>2 × π × radius</code></td></tr></table>
+<pre>function rectangleArea(length, width) {
+  return length * width;
+}
+
+function rectanglePerimeter(length, width) {
+  return 2 * (length + width);
+}
+
+console.log(rectangleArea(5, 3));      // 15
+console.log(rectanglePerimeter(5, 3)); // 16</pre>
+<p>Here, <code>length</code> and <code>width</code> are parameters. The values 5 and 3 are arguments. <code>return</code> sends the result back to the place that called the function.</p>
+<div class="answer"><b>Viva: Why use a function instead of writing the formula every time?</b><br>It reduces duplication, improves readability, allows reuse, and makes calculations easier to test and maintain.</div>
+<div class="answer"><b>Viva: What is the difference between parameter and argument?</b><br>A parameter is the variable named in the function definition; an argument is the actual value passed when calling the function.</div>
+</section>
+
+<section class="card" id="exp7">
+<span class="tag">Experiment 7</span><h2>Dynamic Content with JavaScript</h2>
+<p><b>Objective:</b> Change page content or appearance after the page has loaded, without manually editing the HTML file.</p>
+<p>The <b>DOM (Document Object Model)</b> is the browser's object representation of an HTML document. JavaScript can select elements, read or change text, alter styles, add classes, and create new elements.</p>
+<pre>&lt;p id="message"&gt;Original text&lt;/p&gt;
+&lt;button id="changeBtn"&gt;Change text&lt;/button&gt;
+
+&lt;script&gt;
+document.getElementById("changeBtn").addEventListener("click", function () {
+  document.getElementById("message").textContent = "Text changed!";
+});
+&lt;/script&gt;</pre>
+<p>When the button is clicked, the event handler selects the paragraph and updates its <code>textContent</code>. The browser redraws the changed content. Useful DOM methods include <code>getElementById()</code>, <code>querySelector()</code>, <code>createElement()</code> and <code>appendChild()</code>.</p>
+<div class="answer"><b>Viva: innerHTML vs textContent?</b><br><code>textContent</code> treats the assigned value as text. <code>innerHTML</code> parses the value as HTML markup. For untrusted user input, prefer <code>textContent</code> to avoid introducing markup or script-injection risks.</div>
+</section>
+
+<section class="card" id="exp8">
+<span class="tag">Experiment 8</span><h2>JavaScript Event Handling</h2>
+<p><b>Objective:</b> Make a webpage respond to user actions.</p>
+<p>An event is something that happens in the browser, such as a click, a form submission, a key press or a value change. An event listener connects an event to a function that should run when the event occurs.</p>
+<table><tr><th>Event</th><th>When it happens</th><th>Example</th></tr><tr><td><code>click</code></td><td>User clicks an element</td><td>Button click</td></tr><tr><td><code>submit</code></td><td>Form is submitted</td><td>Validate a registration form</td></tr><tr><td><code>change</code></td><td>Control value changes</td><td>Selecting a country</td></tr><tr><td><code>input</code></td><td>Input value changes as user types</td><td>Live search</td></tr><tr><td><code>keyup</code></td><td>Keyboard key is released</td><td>React after a key press</td></tr></table>
+<pre>const button = document.querySelector("#save");
+button.addEventListener("click", function () {
+  alert("Button clicked!");
+});</pre>
+<p><code>addEventListener()</code> is generally preferred because it can attach event handling without placing JavaScript directly in the HTML attribute.</p>
+<div class="answer"><b>Viva: What is an event handler?</b><br>A function that runs in response to a particular event.</div>
+<div class="answer"><b>Viva: What is the difference between input and submit events?</b><br>The input event occurs as the user changes a field's value; submit occurs when the form is submitted.</div>
+</section>
+
+<section class="card" id="exp9">
+<span class="tag">Experiment 9</span><h2>Session Handling Using Servlets</h2>
+<p><b>Objective:</b> Maintain user state across multiple HTTP requests using mechanisms such as <code>HttpSession</code>, cookies and URL rewriting.</p>
+<h3>Why is a session needed?</h3><p>HTTP is stateless: each request is independent by default. If a user logs in and opens another page, the server needs a way to associate the new request with that user's login state. Session tracking provides that link.</p>
+<ol><li>The browser sends a request to the web server.</li><li>A Servlet can call <code>request.getSession()</code> to obtain or create a session.</li><li>The server stores data such as a user ID using <code>session.setAttribute("userId", id)</code>.</li><li>On a later request, the same session can be retrieved and the value read using <code>session.getAttribute("userId")</code>.</li><li>When the user logs out, <code>session.invalidate()</code> can end the session.</li></ol>
+<pre>HttpSession session = request.getSession();
+session.setAttribute("username", "Robin");
+
+// On another request:
+HttpSession existing = request.getSession(false);
+if (existing != null) {
+    Object username = existing.getAttribute("username");
+}
+
+// Logout:
+session.invalidate();</pre>
+<table><tr><th>Technique</th><th>Where data/identifier is kept</th><th>Use</th></tr><tr><td>HttpSession</td><td>Session data on server; session ID identifies it</td><td>Login state, cart, preferences</td></tr><tr><td>Cookie</td><td>Small value stored by browser and sent with requests</td><td>Preferences or session identifier</td></tr><tr><td>URL rewriting</td><td>Session identifier may be encoded in a URL</td><td>Fallback when cookies aren't available; URLs must be handled carefully</td></tr><tr><td>Hidden form field</td><td>Value submitted in a form</td><td>Carry a value between form submissions</td></tr></table>
+<div class="remember"><b>Security point:</b> Don't store passwords in session attributes or cookies. Use secure session configuration, HTTPS, and server-side access checks. A cookie is not the same thing as a server-side session: a cookie may simply carry the session ID.</div>
+<div class="answer"><b>Viva: What is JSESSIONID?</b><br>In common Servlet containers, it is the name often used for the cookie that carries the session identifier. The server uses that ID to find the associated session.</div>
+</section>
+
+<section class="card" id="exp10">
+<span class="tag">Experiment 10</span><h2>JSP with JavaBean</h2>
+<p><b>Objective:</b> Generate dynamic web content using JSP and organize reusable data in a JavaBean.</p>
+<p><b>JSP (JavaServer Pages)</b> is a server-side technology for generating dynamic HTML. A JSP page is processed by the server; the browser receives the resulting HTML, not the JSP source code. A <b>JavaBean</b> is a reusable Java class designed to encapsulate data, typically using private fields, a no-argument constructor, and public getter/setter methods.</p>
+<pre>public class Book {
+    private String title;
+    private double price;
+
+    public Book() { }
+
+    public String getTitle() { return title; }
+    public void setTitle(String title) { this.title = title; }
+
+    public double getPrice() { return price; }
+    public void setPrice(double price) { this.price = price; }
+}</pre>
+<p>The class above stores book data. <code>getTitle()</code> reads the title; <code>setTitle(...)</code> changes it. A Servlet can create or retrieve a Book object and pass it to a JSP to display. This separates data from presentation.</p>
+<div class="two"><div class="mini"><strong>Servlet</strong><p>Receives request, performs processing, calls services/database, chooses the response or view.</p></div><div class="mini"><strong>JSP</strong><p>Renders the result as HTML for the browser. It should focus on presentation rather than heavy business logic.</p></div></div>
+<div class="answer"><b>Viva: Why use a JavaBean?</b><br>It encapsulates related data in a reusable object and makes it easier to pass data between application layers.</div>
+<div class="answer"><b>Viva: JSP vs Servlet?</b><br>A Servlet is a Java class suited to request processing and control flow. JSP is suited to producing dynamic HTML views. They often work together.</div>
+</section>
+
+<section class="card" id="exp11">
+<span class="tag">Experiment 11</span><h2>Ruby on Rails CRUD Application</h2>
+<p><b>Objective:</b> Understand how a Rails web application creates, reads, updates and deletes records.</p>
+<p><b>Ruby on Rails</b> is a web application framework written in Ruby. It conventionally uses <b>MVC</b> architecture, separating the Model, View and Controller responsibilities.</p>
+<div class="two"><div class="mini"><strong>Model</strong><p>Represents data and business rules; often interacts with the database.</p></div><div class="mini"><strong>View</strong><p>Displays the user interface, often as HTML templates.</p></div><div class="mini"><strong>Controller</strong><p>Handles incoming requests, calls models and chooses a response.</p></div><div class="mini"><strong>Route</strong><p>Maps a URL and HTTP method to a controller action.</p></div></div>
+<h3>CRUD in plain English</h3><table><tr><th>Operation</th><th>Meaning</th><th>Typical HTTP verb</th></tr><tr><td>Create</td><td>Add a new record</td><td>POST</td></tr><tr><td>Read</td><td>Display or retrieve records</td><td>GET</td></tr><tr><td>Update</td><td>Change an existing record</td><td>PATCH/PUT</td></tr><tr><td>Delete</td><td>Remove a record</td><td>DELETE</td></tr></table>
+<p>For example, a books application can create a book, list all books, show one book, edit its title, or delete it. Rails can generate conventional routes and controller actions for these operations.</p>
+<div class="answer"><b>Viva: What is MVC?</b><br>Model handles data and business rules, View handles presentation, and Controller handles requests and coordinates the Model and View.</div>
+<div class="answer"><b>Viva: Why use a framework?</b><br>A framework provides a consistent structure and reusable tools for routing, database access and common web tasks, reducing repetitive code.</div>
+</section>
+
+<section class="card" id="exp12">
+<span class="tag">Experiment 12 · Mini project</span><h2>Online Bookstore — understand the whole system</h2>
+<p><b>Objective from your experiment file:</b> Build a dynamic Online Bookstore that combines responsive UI, client-side scripting, server-side programming and database connectivity.</p>
+<h3>The three-tier architecture</h3>
+<table><tr><th>Tier</th><th>Technologies in your guide</th><th>Responsibility</th></tr><tr><td>Presentation / client</td><td>HTML5, CSS3, Bootstrap, JavaScript, jQuery</td><td>Displays pages, validates inputs, handles interaction and dynamic search.</td></tr><tr><td>Application / server</td><td>Java Servlets, JSP, JavaBeans</td><td>Handles requests, business logic, sessions and page rendering.</td></tr><tr><td>Data / database</td><td>MySQL, JDBC</td><td>Stores and retrieves users, books and cart information.</td></tr></table>
+<h3>How a login request should flow</h3><ol><li>The user enters their credentials in a form on the browser.</li><li>Client-side validation checks basic mistakes, such as empty fields. This does not prove the credentials are correct.</li><li>The request goes to a Servlet on the server.</li><li>The server validates the input and checks the user record in MySQL through JDBC.</li><li>If the credentials are valid, the server creates a session and stores necessary user information.</li><li>The server sends a response or redirects to the book catalogue.</li></ol>
+<h3>Features listed in your experiment</h3><ul><li><b>Registration and login:</b> Servlets and session management.</li><li><b>Book catalogue, search and filter:</b> JSP, JDBC and Bootstrap; SQL filtering may use <code>LIKE</code> or price ranges.</li><li><b>Shopping cart:</b> Cart items may be stored in a database for signed-in users; a cookie-based cart ID can support guests.</li><li><b>Admin book CRUD:</b> Add, view, update and delete book records, using JavaBeans and JDBC.</li><li><b>Responsive layout:</b> Bootstrap grid adapts the page to mobile, tablet and desktop.</li><li><b>Client-side validation and dynamic search:</b> JavaScript/jQuery and DOM manipulation.</li></ul>
+<h3>What JDBC does</h3><p>JDBC is the Java API for connecting to a database and executing SQL. In a typical flow, Java obtains a database connection, prepares a query, binds values, executes it and processes the result.</p>
+<pre>// Conceptual example — values are parameters, not concatenated SQL
+String sql = "SELECT * FROM books WHERE title LIKE ?";
+PreparedStatement ps = connection.prepareStatement(sql);
+ps.setString(1, "%" + searchText + "%");
+ResultSet rs = ps.executeQuery();</pre>
+<div class="remember"><b>Why PreparedStatement matters:</b> It separates SQL structure from input values and helps prevent SQL injection. It is safer than building SQL by joining raw user input into the query.</div>
+<div class="answer"><b>Viva: Explain the project in 30 seconds.</b><br>“The Online Bookstore is a three-tier web application. HTML, CSS and Bootstrap provide the interface; JavaScript and jQuery handle browser-side validation and dynamic interactions; Servlets, JSP and JavaBeans handle server-side processing; and JDBC connects the Java application to MySQL. The main features described in our lab are registration/login, browsing and searching books, a cart, and admin CRUD operations.”</div>
+<div class="answer"><b>Viva: What is the role of a JavaBean in the bookstore?</b><br>A Book JavaBean stores book properties, such as title and price, in a reusable object with getters and setters. The application can pass that object between processing and display layers.</div>
+<div class="answer"><b>Viva: How do you run the project according to the experiment guide?</b><br>Import the project into Eclipse as a Dynamic Web Project, configure a Tomcat server, add the MySQL JDBC driver, create the database/tables, then run the project on the server. The guide gives <code>http://localhost:8080/Bookstore</code> as the example local URL.</div>
+</section>
+
+<section class="card" id="viva">
+<h2>Important viva questions — practice aloud</h2>
+<p class="muted">Try answering each question before expanding the answer. Keep the response to two or four sentences unless the examiner asks for more detail.</p>
+<details class="answer"><summary><b>1. What is the difference between frontend and backend?</b></summary><p>Frontend is the part users see and interact with in the browser. Backend runs on the server and handles application logic, permissions and data operations.</p></details>
+<details class="answer"><summary><b>2. What is the difference between JavaScript and Java?</b></summary><p>They are different programming languages despite similar names. JavaScript commonly runs in browsers for web interactivity, while Java is a separate language often used for backend applications and Android-related development.</p></details>
+<details class="answer"><summary><b>3. What is the difference between JavaScript and jQuery?</b></summary><p>JavaScript is the language. jQuery is a library written in JavaScript that simplifies tasks such as selecting elements, handling events, animations and AJAX requests.</p></details>
+<details class="answer"><summary><b>4. What is client-side vs server-side processing?</b></summary><p>Client-side processing runs in the user's browser and is useful for fast interactions and preliminary validation. Server-side processing runs on the server and must enforce important rules because browser code can be modified or bypassed.</p></details>
+<details class="answer"><summary><b>5. What is a database?</b></summary><p>A database is an organized collection of data that can be stored, queried and updated. In the Online Bookstore, MySQL is the database technology named in the lab guide.</p></details>
+<details class="answer"><summary><b>6. What is SQL injection?</b></summary><p>It is a vulnerability where untrusted input changes the meaning of an SQL query. Use parameterized PreparedStatements, validate input and apply appropriate database permissions.</p></details>
+<details class="answer"><summary><b>7. What is the difference between a cookie and HttpSession?</b></summary><p>A cookie is stored in the browser. HttpSession stores application session data on the server; the browser commonly carries a session ID in a cookie so the server can find that data.</p></details>
+<details class="answer"><summary><b>8. What does a web server do?</b></summary><p>It accepts HTTP requests and sends responses. With a Servlet container such as Tomcat, it can also execute Java Servlets and process JSP pages.</p></details>
+<details class="answer"><summary><b>9. Why do we need Bootstrap if CSS already exists?</b></summary><p>CSS can do everything needed for styling, but Bootstrap provides reusable classes, components and a responsive grid. It can speed up development and make designs more consistent.</p></details>
+<details class="answer"><summary><b>10. What is the difference between == and === in JavaScript?</b></summary><p>Double equals may convert types before comparing. Triple equals compares type and value without that coercion, so it is usually the clearer choice.</p></details>
+<details class="answer"><summary><b>11. What is a function's return value?</b></summary><p>It is the value sent back by the function using <code>return</code>. The caller can store it, display it or use it in another calculation.</p></details>
+<details class="answer"><summary><b>12. What is MVC in Rails?</b></summary><p>Model manages data and business rules, View presents the interface, and Controller handles requests and coordinates the other two.</p></details>
+<details class="answer"><summary><b>13. What is the purpose of a form's name attribute?</b></summary><p>The name is the key used when the field's value is submitted as form data. An id is useful for labels, CSS and JavaScript element selection.</p></details>
+<details class="answer"><summary><b>14. What is the difference between GET and POST?</b></summary><p>GET is mainly used to retrieve data and typically puts query parameters in the URL. POST sends data in the request body and is commonly used to submit or create data. Neither replaces HTTPS.</p></details>
+<details class="answer"><summary><b>15. Explain the Online Bookstore architecture.</b></summary><p>It has a presentation tier for the UI, an application tier for server logic, and a database tier for persistent storage. These layers communicate so the user can browse books, log in and manage a cart or book records.</p></details>
+</section>
+
+<section class="card" id="plan">
+<h2>Last-night revision plan</h2>
+<ol><li><b>25 minutes:</b> Read experiments 1–8 and explain each in your own words.</li><li><b>20 minutes:</b> Focus on sessions, cookies, JSP, JavaBeans, CRUD and MVC.</li><li><b>20 minutes:</b> Practice explaining the Online Bookstore from browser to server to database.</li><li><b>15 minutes:</b> Answer the viva questions above without reading the answers.</li><li><b>Before sleeping:</b> Review keywords, not entire paragraphs. Get enough sleep to think clearly.</li></ol>
+<div class="remember"><b>Best way to sound confident:</b> don't rush. Define the term, explain why it is used, and give one concrete example. If you are unsure, say what you know accurately instead of guessing.</div>
+</section>
+<footer class="footer">Prepared from the uploaded Web Technology Lab experiment files and mini-project guide. Always match your explanation to the code you actually implemented.</footer>
+</main>
+</div>
+</div>
+<script>
+const filter = document.getElementById('filter');
+filter.addEventListener('input', () => {
+  const q = filter.value.toLowerCase().trim();
+  document.querySelectorAll('.toc a').forEach(a => {
+    a.classList.toggle('hidden', q && !a.textContent.toLowerCase().includes(q));
+  });
+  document.querySelectorAll('main .card').forEach(card => {
+    card.classList.toggle('hidden', q && !card.textContent.toLowerCase().includes(q));
+  });
+});
+</script>
+</body>
+</html>

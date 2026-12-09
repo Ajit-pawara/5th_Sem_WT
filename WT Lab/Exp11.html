@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exp 11 - Ruby on Rails CRUD Application</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI',sans-serif; background: linear-gradient(135deg,#0f172a,#1e293b); color: #e2e8f0; min-height: 100vh; padding: 20px; }
+.container { max-width: 1100px; margin: 0 auto; }
+.header { background: #1e293b; border:1px solid #334155; border-radius:16px; padding:30px 35px; margin-bottom:25px; text-align:center; }
+.header h1 { font-size:2rem; background:linear-gradient(135deg,#60a5fa,#a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:8px; }
+.header .sub { color:#94a3b8; font-size:0.95rem; }
+.co-badge { display:inline-block; background:linear-gradient(135deg,#1e40af,#7c3aed); color:#fff; padding:4px 16px; border-radius:20px; font-size:0.85rem; margin-top:8px; }
+.section { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:25px 30px; margin-bottom:20px; }
+.section:hover { box-shadow:0 8px 32px rgba(0,0,0,0.3); }
+.section h2 { font-size:1.4rem; font-weight:700; color:#60a5fa; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+.section h2 .num { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; background:#1e40af; border-radius:8px; font-size:14px; color:#fff; flex-shrink:0; }
+.section h3 { font-size:1.1rem; font-weight:600; color:#c7d2fe; margin:18px 0 10px; }
+.section p { color:#cbd5e1; margin-bottom:10px; }
+.section ul, .section ol { color:#cbd5e1; margin:8px 0 12px 20px; }
+table { width:100%; border-collapse:collapse; margin:14px 0; border-radius:10px; overflow:hidden; font-size:14px; }
+th { background:#1e40af; color:#bfdbfe; font-weight:600; padding:10px 14px; text-align:left; }
+td { padding:9px 14px; border-bottom:1px solid #334155; color:#cbd5e1; }
+tr:last-child td { border-bottom:none; }
+tr:hover td { background:#1a2a42; }
+tr:nth-child(even) td { background:#1a2538; }
+pre { background:#0f172a; padding:15px; border-radius:10px; overflow-x:auto; font-size:13px; color:#e2e8f0; border:1px solid #334155; margin:10px 0; }
+code { background:#1e293b; color:#a5b4fc; padding:2px 6px; border-radius:4px; font-size:0.9em; }
+.example { background:linear-gradient(135deg,#0f2e1a,#0a1f12); border-left:4px solid #22c55e; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.example strong { color:#86efac; }
+.highlight { background:linear-gradient(135deg,#2e1f0a,#1f1508); border-left:4px solid #f59e0b; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.highlight strong { color:#fcd34d; }
+.qa { background:linear-gradient(135deg,#1a1a2e,#16213e); border-left:4px solid #818cf8; padding:14px 18px; border-radius:0 10px 10px 0; margin:10px 0; }
+.qa strong { color:#a5b4fc; }
+.qa .q { color:#fbbf24; font-weight:600; }
+.qa .a { color:#86efac; }
+.trick-box { background:linear-gradient(135deg,#1e1b4b,#172554); border:1px solid #4338ca; padding:16px 20px; border-radius:10px; margin:14px 0; }
+.trick-box strong { color:#a5b4fc; }
+.trick-box ul { margin:6px 0 0 16px; }
+.video-link { display:inline-flex; align-items:center; gap:6px; background:#312e81; color:#a5b4fc; padding:6px 14px; border-radius:8px; font-size:13px; font-weight:600; text-decoration:none; margin:4px; transition:background 0.2s; }
+.video-link:hover { background:#4338ca; color:#e0e7ff; }
+.video-link.hindi { background:#7c3aed; color:#ddd6fe; }
+@media (max-width:600px) { .container { padding:16px; } .section { padding:20px; } table { font-size:12px; } th,td { padding:6px 8px; } }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>Experiment 11 &mdash; Ruby on Rails CRUD Application</h1>
+<div class="sub">IT3510 &bull; Web Technology Lab</div>
+<div class="co-badge">CO3 &bull; CO4</div>
+</div>
+
+<div class="section">
+<h2><span class="num">1</span>Objective</h2>
+<p>To develop a <strong>CRUD (Create, Read, Update, Delete)</strong> web application using <strong>Ruby on Rails</strong> framework, understanding MVC architecture, RESTful routing, ActiveRecord ORM, and Rails scaffolding.</p>
+</div>
+
+<div class="section">
+<h2><span class="num">2</span>Theory</h2>
+<table>
+<tr><th>Concept</th><th>Description</th></tr>
+<tr><td>Rails MVC</td><td><strong>Model</strong> (business logic + DB), <strong>View</strong> (HTML templates), <strong>Controller</strong> (request handling + response)</td></tr>
+<tr><td>ActiveRecord</td><td>ORM layer that maps database tables to Ruby classes. Handles CRUD without raw SQL.</td></tr>
+<tr><td>RESTful Routes</td><td>7 standard routes: index, show, new, create, edit, update, destroy</td></tr>
+<tr><td>Migrations</td><td>Version-controlled DSL for database schema changes (<code>create_table</code>, <code>add_column</code>, etc.)</td></tr>
+<tr><td>Scaffolding</td><td>Auto-generates Model, Views, Controller, Migrations, and Routes for a resource</td></tr>
+<tr><td>Convention over Configuration</td><td>Rails infers table names, primary keys, and file locations from naming conventions</td></tr>
+</table>
+<h3>Rails Project Setup Steps in Detail</h3>
+<ol>
+<li>Install Ruby: Use <code>ruby --version</code> to verify (Rails 7+ requires Ruby 3.0+)</li>
+<li>Install Rails: <code>gem install rails</code></li>
+<li>Create project: <code>rails new library_app</code></li>
+<li>Enter directory: <code>cd library_app</code></li>
+<li>Generate scaffold: <code>rails generate scaffold Book title:string author:string price:decimal isbn:string</code></li>
+<li>Run migration: <code>rails db:migrate</code></li>
+<li>Start server: <code>rails server</code> (or <code>rails s</code>)</li>
+<li>Open browser: <code>http://localhost:3000/books</code></li>
+</ol>
+
+<h3>RESTful Routes Generated by Scaffold</h3>
+<table>
+<tr><th>HTTP Verb</th><th>Path</th><th>Controller#Action</th><th>Purpose</th></tr>
+<tr><td>GET</td><td>/books</td><td>books#index</td><td>List all books</td></tr>
+<tr><td>GET</td><td>/books/new</td><td>books#new</td><td>Show new book form</td></tr>
+<tr><td>POST</td><td>/books</td><td>books#create</td><td>Create a new book</td></tr>
+<tr><td>GET</td><td>/books/:id</td><td>books#show</td><td>Show a single book</td></tr>
+<tr><td>GET</td><td>/books/:id/edit</td><td>books#edit</td><td>Show edit form</td></tr>
+<tr><td>PATCH/PUT</td><td>/books/:id</td><td>books#update</td><td>Update a book</td></tr>
+<tr><td>DELETE</td><td>/books/:id</td><td>books#destroy</td><td>Delete a book</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2><span class="num">3</span>Program Code</h2>
+<h3>Step 1: Create the Rails project and scaffold a Book model</h3>
+<pre>rails new library_app
+cd library_app
+rails generate scaffold Book title:string author:string price:decimal isbn:string
+rails db:migrate</pre>
+
+<h3>Generated Migration &mdash; db/migrate/XXXX_create_books.rb</h3>
+<pre>class CreateBooks &lt; ActiveRecord::Migration[7.0]
+  def change
+    create_table :books do |t|
+      t.string :title
+      t.string :author
+      t.decimal :price
+      t.string :isbn
+      t.timestamps
+    end
+  end
+end</pre>
+
+<h3>Model &mdash; app/models/book.rb</h3>
+<pre>class Book &lt; ApplicationRecord
+  validates :title, presence: true
+  validates :isbn, uniqueness: true, presence: true
+  validates :price, numericality: { greater_than_or_equal_to: 0 }
+end</pre>
+
+<h3>Controller &mdash; app/controllers/books_controller.rb</h3>
+<pre>class BooksController &lt; ApplicationController
+  before_action :set_book, only: %i[show edit update destroy]
+
+  def index
+    @books = Book.all
+  end
+
+  def show; end
+
+  def new
+    @book = Book.new
+  end
+
+  def edit; end
+
+  def create
+    @book = Book.new(book_params)
+    if @book.save
+      redirect_to @book, notice: "Book was successfully created."
+    else
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+  def update
+    if @book.update(book_params)
+      redirect_to @book, notice: "Book was successfully updated."
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
+  def destroy
+    @book.destroy
+    redirect_to books_url, notice: "Book was successfully destroyed."
+  end
+
+  private
+    def set_book
+      @book = Book.find(params[:id])
+    end
+
+    def book_params
+      params.require(:book).permit(:title, :author, :price, :isbn)
+    end
+end</pre>
+
+<h3>Routes &mdash; config/routes.rb</h3>
+<pre>Rails.application.routes.draw do
+  resources :books
+  root "books#index"
+end</pre>
+
+<h3>Show View (app/views/books/show.html.erb)</h3>
+<pre>&lt;h1&gt;&lt;%= @book.title %&gt;&lt;/h1&gt;
+&lt;p&gt;&lt;strong&gt;Author:&lt;/strong&gt; &lt;%= @book.author %&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Price:&lt;/strong&gt; &lt;%= number_to_currency(@book.price) %&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;ISBN:&lt;/strong&gt; &lt;%= @book.isbn %&gt;&lt;/p&gt;
+&lt;%= link_to "Edit", edit_book_path(@book), class: "btn btn-warning" %&gt;
+&lt;%= link_to "Back", books_path, class: "btn btn-secondary" %&gt;
+&lt;%= button_to "Delete", @book, method: :delete,
+    class: "btn btn-danger",
+    form: { data: { turbo_confirm: "Are you sure?" } } %&gt;</pre>
+
+<h3>New Book Form (app/views/books/new.html.erb)</h3>
+<pre>&lt;h1&gt;New Book&lt;/h1&gt;
+&lt;%= render "form", book: @book %&gt;
+&lt;%= link_to "Back", books_path %&gt;</pre>
+
+<h3>Form Partial (app/views/books/_form.html.erb)</h3>
+<pre>&lt;%= form_with(model: book, class: "contents") do |form| %&gt;
+  &lt;div&gt;
+    &lt;%= form.label :title %&gt;
+    &lt;%= form.text_field :title, class: "form-control" %&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;%= form.label :author %&gt;
+    &lt;%= form.text_field :author, class: "form-control" %&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;%= form.label :price %&gt;
+    &lt;%= form.number_field :price, step: 0.01, class: "form-control" %&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;%= form.label :isbn %&gt;
+    &lt;%= form.text_field :isbn, class: "form-control" %&gt;
+  &lt;/div&gt;
+  &lt;div class="mt-3"&gt;
+    &lt;%= form.submit class: "btn btn-primary" %&gt;
+  &lt;/div&gt;
+&lt;% end %&gt;</pre>
+
+<h3>View (app/views/books/index.html.erb) &mdash; Listing Books</h3>
+<pre>&lt;h1&gt;Books&lt;/h1&gt;
+&lt;%= link_to "New Book", new_book_path %&gt;
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th&gt;Title&lt;/th&gt;&lt;th&gt;Author&lt;/th&gt;&lt;th&gt;Price&lt;/th&gt;&lt;th&gt;ISBN&lt;/th&gt;&lt;th colspan="3"&gt;&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;% @books.each do |book| %&gt;
+      &lt;tr&gt;
+        &lt;td&gt;&lt;%= book.title %&gt;&lt;/td&gt;
+        &lt;td&gt;&lt;%= book.author %&gt;&lt;/td&gt;
+        &lt;td&gt;&lt;%= number_to_currency(book.price) %&gt;&lt;/td&gt;
+        &lt;td&gt;&lt;%= book.isbn %&gt;&lt;/td&gt;
+        &lt;td&gt;&lt;%= link_to "Show", book %&gt;&lt;/td&gt;
+        &lt;td&gt;&lt;%= link_to "Edit", edit_book_path(book) %&gt;&lt;/td&gt;
+        &lt;td&gt;&lt;%= button_to "Delete", book, method: :delete %&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;% end %&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</pre>
+</div>
+
+<div class="section">
+<h2><span class="num">4</span>Output</h2>
+<div class="example">
+<strong>Expected Output (after running <code>rails server</code>):</strong><br>
+1. Visit <code>http://localhost:3000/books</code> &rarr; Shows empty book listing with "New Book" link<br>
+2. Click "New Book" &rarr; Form with fields: Title, Author, Price, ISBN<br>
+3. Submit valid data &rarr; Redirects to show page with success notice<br>
+4. Edit a book &rarr; Pre-filled form, update successful &rarr; Redirect to show<br>
+5. Delete a book &rarr; Removes and redirects to index with notice<br>
+6. Validation errors (blank title, negative price) &rarr; Renders form with error messages
+</div>
+</div>
+
+<div class="section">
+<h2><span class="num">5</span>Real-Life Applications</h2>
+<ul>
+<li><strong>E-commerce product management</strong> &mdash; admin panels for adding/editing products</li>
+<li><strong>Content Management Systems (CMS)</strong> &mdash; managing articles, categories, users</li>
+<li><strong>Library management systems</strong> &mdash; CRUD for books, members, borrowing records</li>
+<li><strong>Inventory management</strong> &mdash; tracking stock levels, suppliers, orders</li>
+</ul>
+</div>
+
+<div class="section">
+<h2><span class="num">6</span>Viva Questions &amp; Answers</h2>
+<div class="qa"><strong>Q1.</strong> <span class="q">What is Rails scaffolding?</span><br><span class="a">Scaffolding is a code generator that automatically creates the model, migration, controller, views, and routes for a resource, providing a complete CRUD interface instantly.</span></div>
+<div class="qa"><strong>Q2.</strong> <span class="q">Explain Rails MVC architecture.</span><br><span class="a">Model handles data and business logic, Controller processes requests and coordinates, View renders HTML. The browser sends a request &rarr; router &rarr; controller &rarr; model &rarr; view &rarr; response.</span></div>
+<div class="qa"><strong>Q3.</strong> <span class="q">What is ActiveRecord?</span><br><span class="a">ActiveRecord is Rails' ORM (Object-Relational Mapping) layer. It maps database tables to Ruby classes, providing methods like <code>Book.find()</code>, <code>Book.where()</code>, <code>book.save()</code> without writing SQL.</span></div>
+<div class="qa"><strong>Q4.</strong> <span class="q">What is a migration in Rails?</span><br><span class="a">A migration is a Ruby DSL file that describes database schema changes (creating tables, adding columns) in a version-controlled, reversible way. Run with <code>rails db:migrate</code>.</span></div>
+<div class="qa"><strong>Q5.</strong> <span class="q">What are the 7 RESTful routes in Rails?</span><br><span class="a">index (GET), show (GET), new (GET), create (POST), edit (GET), update (PATCH/PUT), destroy (DELETE). Defined by <code>resources :books</code> in routes.</span></div>
+<div class="qa"><strong>Q6.</strong> <span class="q">What does <code>strong_params</code> do?</span><br><span class="a">It is a security feature that requires explicit permitting of parameters (<code>params.require(:book).permit(:title, :author)</code>), preventing mass-assignment vulnerabilities.</span></div>
+<div class="qa"><strong>Q7.</strong> <span class="q">How does Rails handle database migrations versioning?</span><br><span class="a">Each migration file has a timestamp prefix. Rails tracks which migrations have been applied in a <code>schema_migrations</code> table, allowing rollback and replay.</span></div>
+<div class="qa"><strong>Q8.</strong> <span class="q">Explain the Convention over Configuration principle.</span><br><span class="a">Rails assumes sensible defaults: a model named <code>Book</code> maps to the <code>books</code> table, primary key is <code>id</code>, foreign key is <code>model_id</code>. Developers only write configuration when they deviate from these conventions.</span></div>
+<div class="qa"><strong>Q9.</strong> <span class="q">What is the purpose of <code>before_action</code> in the controller?</span><br><span class="a"><code>before_action :set_book, only: %i[show edit update destroy]</code> runs the <code>set_book</code> method before those actions, reducing code duplication by loading the book record once.</span></div>
+<div class="qa"><strong>Q10.</strong> <span class="q">How do you add Bootstrap to a Rails 7 application?</span><br><span class="a">Add <code>gem "bootstrap"</code> and <code>gem "sassc-rails"</code> to the Gemfile, run <code>bundle install</code>, then rename <code>app/assets/stylesheets/application.css</code> to <code>application.scss</code> and add <code>@import "bootstrap";</code></span></div>
+</div>
+
+<div class="section">
+<h2><span class="num">7</span>YouTube References</h2>
+<p>
+<a class="video-link" href="https://youtu.be/B3Fbujm5e7U" target="_blank">&#9654; Rails CRUD Tutorial</a>
+<a class="video-link" href="https://youtu.be/5gUysPmYzUY" target="_blank">&#9654; Rails Scaffold Explained</a>
+<a class="video-link" href="https://youtu.be/fR3wNc4S9nM" target="_blank">&#9654; MVC in Rails</a>
+<a class="video-link hindi" href="https://youtu.be/e3B_U3HZC14" target="_blank">&#9654; Rails CRUD (Hindi)</a>
+</p>
+</div>
+
+<div class="section">
+<h2><span class="num">8</span>Important Tricks &amp; Notes</h2>
+<div class="trick-box">
+<strong>Trick 1 &mdash; Check Routes:</strong>
+<ul><li>Run <code>rails routes</code> in the terminal to see all defined routes, HTTP verbs, path helpers, and the matching controller actions.</li></ul>
+</div>
+<div class="trick-box">
+<strong>Trick 2 &mdash; Rollback Migrations:</strong>
+<ul><li>Use <code>rails db:rollback</code> to undo the last migration. Use <code>STEP=n</code> to rollback <em>n</em> migrations (e.g., <code>rails db:rollback STEP=3</code>).</li></ul>
+</div>
+<div class="trick-box">
+<strong>Trick 3 &mdash; Console is Your Friend:</strong>
+<ul><li>Run <code>rails console</code> to interact with your models directly: <code>Book.all</code>, <code>Book.create(title: "...")</code>, <code>Book.find(1).update(price: 299)</code>. Great for testing without the UI.</li></ul>
+</div>
+<div class="trick-box">
+<strong>Trick 4 &mdash; Add Seed Data:</strong>
+<ul><li>Edit <code>db/seeds.rb</code> to populate the database with sample records using <code>Book.create(title: "Sample", author: "Test", price: 9.99, isbn: "12345")</code>. Run with <code>rails db:seed</code>.</li></ul>
+</div>
+<div class="trick-box">
+<strong>Trick 5 &mdash; Debugging with byebug:</strong>
+<ul><li>Add <code>byebug</code> in your controller action. When the server hits that line, it pauses in the terminal, giving you an interactive console to inspect variables (<code>@book</code>, <code>params</code>, <code>session</code>).</li></ul>
+</div>
+</div>
+
+<div class="section">
+<h2><span class="num">9</span>Conclusion</h2>
+<p>This experiment demonstrated building a complete CRUD web application using Ruby on Rails. We used scaffolding to generate a Book resource with migrations, model validations, RESTful controller actions, and ERB views. Rails' <strong>Convention over Configuration</strong> philosophy, ActiveRecord ORM, and RESTful routing make rapid application development possible. The skills learned here are directly applicable to building production-grade web applications.</p>
+</div>
+</div>
+</body>
+</html>

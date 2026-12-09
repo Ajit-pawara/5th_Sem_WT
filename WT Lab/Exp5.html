@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Exp 5 - JavaScript Arithmetic Operators</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI',sans-serif; background: linear-gradient(135deg,#0f172a,#1e293b); color: #e2e8f0; min-height: 100vh; padding: 20px; }
+.container { max-width: 1100px; margin: 0 auto; }
+.header { background: #1e293b; border:1px solid #334155; border-radius:16px; padding:30px 35px; margin-bottom:25px; text-align:center; }
+.header h1 { font-size:2rem; background:linear-gradient(135deg,#60a5fa,#a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:8px; }
+.header .sub { color:#94a3b8; font-size:0.95rem; }
+.co-badge { display:inline-block; background:linear-gradient(135deg,#1e40af,#7c3aed); color:#fff; padding:4px 16px; border-radius:20px; font-size:0.85rem; margin-top:8px; }
+.section { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:25px 30px; margin-bottom:20px; }
+.section:hover { box-shadow:0 8px 32px rgba(0,0,0,0.3); }
+.section h2 { font-size:1.4rem; font-weight:700; color:#60a5fa; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+.section h2 .num { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; background:#1e40af; border-radius:8px; font-size:14px; color:#fff; flex-shrink:0; }
+.section h3 { font-size:1.1rem; font-weight:600; color:#c7d2fe; margin:18px 0 10px; }
+.section p { color:#cbd5e1; margin-bottom:10px; }
+.section ul, .section ol { color:#cbd5e1; margin:8px 0 12px 20px; }
+table { width:100%; border-collapse:collapse; margin:14px 0; border-radius:10px; overflow:hidden; font-size:14px; }
+th { background:#1e40af; color:#bfdbfe; font-weight:600; padding:10px 14px; text-align:left; }
+td { padding:9px 14px; border-bottom:1px solid #334155; color:#cbd5e1; }
+tr:last-child td { border-bottom:none; }
+tr:hover td { background:#1a2a42; }
+tr:nth-child(even) td { background:#1a2538; }
+pre { background:#0f172a; padding:15px; border-radius:10px; overflow-x:auto; font-size:13px; color:#e2e8f0; border:1px solid #334155; margin:10px 0; }
+code { background:#1e293b; color:#a5b4fc; padding:2px 6px; border-radius:4px; font-size:0.9em; }
+.example { background:linear-gradient(135deg,#0f2e1a,#0a1f12); border-left:4px solid #22c55e; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.example strong { color:#86efac; }
+.highlight { background:linear-gradient(135deg,#2e1f0a,#1f1508); border-left:4px solid #f59e0b; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.highlight strong { color:#fcd34d; }
+.qa { background:linear-gradient(135deg,#1a1a2e,#16213e); border-left:4px solid #818cf8; padding:14px 18px; border-radius:0 10px 10px 0; margin:10px 0; }
+.qa strong { color:#a5b4fc; }
+.qa .q { color:#fbbf24; font-weight:600; }
+.qa .a { color:#86efac; }
+.trick-box { background:linear-gradient(135deg,#1e1b4b,#172554); border:1px solid #4338ca; padding:16px 20px; border-radius:10px; margin:14px 0; }
+.trick-box strong { color:#a5b4fc; }
+.trick-box ul { margin:6px 0 0 16px; }
+.video-link { display:inline-flex; align-items:center; gap:6px; background:#312e81; color:#a5b4fc; padding:6px 14px; border-radius:8px; font-size:13px; font-weight:600; text-decoration:none; margin:4px; transition:background 0.2s; }
+.video-link:hover { background:#4338ca; color:#e0e7ff; }
+.video-link.hindi { background:#7c3aed; color:#ddd6fe; }
+@media (max-width:600px) { .container { padding:16px; } .section { padding:20px; } table { font-size:12px; } th,td { padding:6px 8px; } }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>Experiment 5: JavaScript Arithmetic Program</h1>
+<p class="sub">IT3510 &mdash; Web Technology Lab</p>
+<span class="co-badge">Exp 5 &bull; Arithmetic Operators</span>
+</div>
+
+<div class="section">
+<h2><span class="num">1</span>Objective</h2>
+<p>To design and implement an interactive HTML page that uses JavaScript to accept two numeric inputs from the user and perform arithmetic operations (addition, subtraction, multiplication, division, and modulus). The page shall display the results dynamically using <code>document.write</code> or <code>innerHTML</code>.</p>
+</div>
+
+<div class="section">
+<h2><span class="num">2</span>Theory</h2>
+<p>JavaScript provides several built-in arithmetic operators and functions to handle numerical data. Understanding these is fundamental to programming in JavaScript.</p>
+
+<h3>2.1 Variables in JavaScript</h3>
+<p>Variables are containers for storing data values. JavaScript supports three ways to declare variables:</p>
+<ul>
+<li><code>var</code> &mdash; Function-scoped, can be redeclared, hoisted to the top of its scope. Older way of declaration.</li>
+<li><code>let</code> &mdash; Block-scoped, can be updated but not redeclared in the same scope. Preferred for mutable values.</li>
+<li><code>const</code> &mdash; Block-scoped, cannot be updated or redeclared. Must be initialized at declaration. Preferred for constants.</li>
+</ul>
+<div class="example"><strong>Example:</strong> <code>let price = 99.99;</code> &mdash; declares a mutable variable; <code>const TAX_RATE = 0.18;</code> &mdash; declares an immutable constant.</div>
+
+<h3>2.2 Arithmetic Operators</h3>
+<p>JavaScript supports five basic arithmetic operators:</p>
+<ul>
+<li><strong>Addition (+):</strong> Adds two numbers. Also performs string concatenation if either operand is a string.</li>
+<li><strong>Subtraction (-):</strong> Subtracts the right operand from the left operand.</li>
+<li><strong>Multiplication (*):</strong> Multiplies two numbers.</li>
+<li><strong>Division (/):</strong> Divides the left operand by the right operand. Returns floating-point result.</li>
+<li><strong>Modulus (%):</strong> Returns the remainder of division. Useful for checking even/odd, cyclic patterns, etc.</li>
+</ul>
+<div class="example"><strong>Example:</strong> <code>let sum = 10 + 5;</code> yields 15; <code>let remainder = 17 % 5;</code> yields 2.</div>
+
+<h3>2.3 Type Conversion Functions</h3>
+<ul>
+<li><code>parseInt(string, radix)</code> &mdash; Parses a string and returns an integer. The radix parameter specifies the base (e.g., 10 for decimal).</li>
+<li><code>parseFloat(string)</code> &mdash; Parses a string and returns a floating-point number.</li>
+<li><code>Number(value)</code> &mdash; Converts a value to a number. Returns <code>NaN</code> if conversion fails.</li>
+<li><code>isNaN(value)</code> &mdash; Determines whether a value is <code>NaN</code> (Not-a-Number).</li>
+</ul>
+<div class="highlight"><strong>Important:</strong> HTML input values are always strings. Without type conversion, <code>"5" + "3"</code> yields <code>"53"</code> (string concatenation) instead of <code>8</code>.</div>
+
+<h3>2.4 Output Methods</h3>
+<ul>
+<li><code>document.write()</code> &mdash; Writes HTML content directly into the document stream. If called after the page has loaded, it overwrites the entire page content.</li>
+<li><code>element.innerHTML</code> &mdash; Sets or gets the HTML content of a specific DOM element. Does not affect other parts of the page.</li>
+<li><code>console.log()</code> &mdash; Outputs messages to the browser's developer console. Useful for debugging.</li>
+<li><code>alert()</code> &mdash; Displays a popup dialog box with a message.</li>
+</ul>
+
+<h3>2.5 Operator Precedence</h3>
+<p>JavaScript follows standard mathematical operator precedence (PEMDAS/BODMAS):</p>
+<ul>
+<li><strong>Parentheses</strong> <code>()</code> have the highest precedence.</li>
+<li><strong>Exponentiation</strong> <code>**</code> is evaluated right-to-left.</li>
+<li><strong>Multiplication</strong> <code>*</code>, <strong>Division</strong> <code>/</code>, and <strong>Modulus</strong> <code>%</code> have equal precedence and are evaluated left-to-right.</li>
+<li><strong>Addition</strong> <code>+</code> and <strong>Subtraction</strong> <code>-</code> have the lowest precedence among arithmetic operators.</li>
+</ul>
+<div class="example"><strong>Example:</strong> <code>10 + 5 * 2</code> yields <code>20</code> (multiplication first), but <code>(10 + 5) * 2</code> yields <code>30</code> (parentheses first).</div>
+
+<h3>2.6 Summary Table of Concepts</h3>
+<table>
+<tr><th>Concept</th><th>Description</th><th>Example</th></tr>
+<tr><td>Variables (<code>var</code>, <code>let</code>, <code>const</code>)</td><td>Store data values in memory</td><td><code>let a = 10;</code></td></tr>
+<tr><td>Arithmetic Operators</td><td><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code></td><td><code>a + b</code></td></tr>
+<tr><td><code>parseInt()</code></td><td>Converts string to integer</td><td><code>parseInt("42")</code></td></tr>
+<tr><td><code>parseFloat()</code></td><td>Converts string to floating-point</td><td><code>parseFloat("3.14")</code></td></tr>
+<tr><td><code>document.write()</code></td><td>Writes directly to HTML document</td><td><code>document.write("Hello")</code></td></tr>
+<tr><td><code>innerHTML</code></td><td>Sets HTML content of an element</td><td><code>el.innerHTML = "Hi"</code></td></tr>
+<tr><td><code>typeof</code> operator</td><td>Returns data type of operand</td><td><code>typeof a</code></td></tr>
+<tr><td>Type Coercion</td><td>Implicit conversion between types</td><td><code>"5" - 2 &rArr; 3</code></td></tr>
+<tr><td><code>Infinity</code></td><td>Result when dividing non-zero by zero</td><td><code>1 / 0 &rArr; Infinity</code></td></tr>
+<tr><td><code>NaN</code></td><td>Not-a-Number value</td><td><code>0 / 0 &rArr; NaN</code></td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2><span class="num">3</span>Program Code (Full HTML)</h2>
+<p>The complete HTML code for this experiment is shown below. It includes two number input fields, a Calculate button, a Reset button, and a dynamic output area. The JavaScript function <code>calculate()</code> reads the values, converts them using <code>parseFloat()</code>, validates them using <code>isNaN()</code>, and then displays all five arithmetic results in a styled table.</p>
+
+<h3>3.1 Code Snippet: Core JavaScript Logic</h3>
+<pre>
+function calculate() {
+  let a = parseFloat(document.getElementById("num1").value);
+  let b = parseFloat(document.getElementById("num2").value);
+  if (isNaN(a) || isNaN(b)) {
+    document.getElementById("output").innerHTML =
+      "Please enter valid numbers.";
+    return;
+  }
+  let out = "&lt;table&gt;&lt;tr&gt;&lt;th&gt;Operation&lt;/th&gt;&lt;th&gt;Result&lt;/th&gt;&lt;/tr&gt;";
+  out += "&lt;tr&gt;&lt;td&gt;Addition&lt;/td&gt;&lt;td&gt;" + a + " + " + b + " = " + (a+b) + "&lt;/td&gt;&lt;/tr&gt;";
+  out += "&lt;tr&gt;&lt;td&gt;Subtraction&lt;/td&gt;&lt;td&gt;" + a + " - " + b + " = " + (a-b) + "&lt;/td&gt;&lt;/tr&gt;";
+  out += "&lt;tr&gt;&lt;td&gt;Multiplication&lt;/td&gt;&lt;td&gt;" + a + " x " + b + " = " + (a*b) + "&lt;/td&gt;&lt;/tr&gt;";
+  out += "&lt;tr&gt;&lt;td&gt;Division&lt;/td&gt;&lt;td&gt;" + a + " / " + b + " = " + (b? (a/b).toFixed(2) : "∞") + "&lt;/td&gt;&lt;/tr&gt;";
+  out += "&lt;tr&gt;&lt;td&gt;Modulus&lt;/td&gt;&lt;td&gt;" + a + " % " + b + " = " + (b? a%b : "NaN") + "&lt;/td&gt;&lt;/tr&gt;";
+  out += "&lt;/table&gt;";
+  document.getElementById("output").innerHTML = out;
+}
+</pre>
+
+<h3>3.2 Complete Program</h3>
+<pre>
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;Arithmetic Calculator&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;Arithmetic Operations&lt;/h2&gt;
+&lt;input type="number" id="num1" placeholder="Enter first number"&gt;
+&lt;input type="number" id="num2" placeholder="Enter second number"&gt;
+&lt;button onclick="calculate()"&gt;Calculate&lt;/button&gt;
+&lt;div id="output"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+function calculate() {
+  let a = parseFloat(document.getElementById("num1").value);
+  let b = parseFloat(document.getElementById("num2").value);
+  if (isNaN(a) || isNaN(b)) {
+    document.getElementById("output").innerHTML =
+      "&lt;p style='color:red'&gt;Please enter valid numbers.&lt;/p&gt;";
+    return;
+  }
+  let out = `
+    &lt;p&gt;${a} + ${b} = ${a + b}&lt;/p&gt;
+    &lt;p&gt;${a} - ${b} = ${a - b}&lt;/p&gt;
+    &lt;p&gt;${a} * ${b} = ${a * b}&lt;/p&gt;
+    &lt;p&gt;${a} / ${b} = ${b !== 0 ? (a / b).toFixed(2) : "Undefined"}&lt;/p&gt;
+    &lt;p&gt;${a} % ${b} = ${b !== 0 ? a % b : "Undefined"}&lt;/p&gt;
+  `;
+  document.getElementById("output").innerHTML = out;
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+</div>
+
+<div class="section">
+<h2><span class="num">4</span>Output &mdash; Live Demo</h2>
+<p>Enter two numbers below and click <strong>Calculate</strong> to see the results.</p>
+<input type="number" id="num1" placeholder="Enter first number" style="background:#0f172a;border:1px solid #334155;color:#e2e8f0;padding:10px 14px;border-radius:8px;margin-right:8px;margin-bottom:8px;width:200px;font-size:14px;">
+<input type="number" id="num2" placeholder="Enter second number" style="background:#0f172a;border:1px solid #334155;color:#e2e8f0;padding:10px 14px;border-radius:8px;margin-right:8px;margin-bottom:8px;width:200px;font-size:14px;">
+<button onclick="calculate()" style="background:linear-gradient(135deg,#1e40af,#7c3aed);color:#fff;border:none;padding:10px 24px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;">Calculate</button>
+<button onclick="resetDemo()" style="background:#334155;color:#e2e8f0;border:none;padding:10px 24px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;margin-left:6px;">Reset</button>
+<div id="output" style="margin-top:14px;"></div>
+<script>
+function calculate() {
+  let a = parseFloat(document.getElementById("num1").value);
+  let b = parseFloat(document.getElementById("num2").value);
+  if (isNaN(a) || isNaN(b)) {
+    document.getElementById("output").innerHTML = "<div class='highlight'><strong>Error:</strong> Please enter valid numbers in both fields.</div>";
+    return;
+  }
+  let out = "<table><tr><th>Operation</th><th>Result</th></tr>";
+  out += "<tr><td>Addition (+)</td><td>" + a + " + " + b + " = " + (a + b) + "</td></tr>";
+  out += "<tr><td>Subtraction (-)</td><td>" + a + " - " + b + " = " + (a - b) + "</td></tr>";
+  out += "<tr><td>Multiplication (*)</td><td>" + a + " \u00d7 " + b + " = " + (a * b) + "</td></tr>";
+  out += "<tr><td>Division (/)</td><td>" + a + " \u00f7 " + b + " = " + (b !== 0 ? (a / b).toFixed(2) : "Undefined (division by zero)") + "</td></tr>";
+  out += "<tr><td>Modulus (%)</td><td>" + a + " % " + b + " = " + (b !== 0 ? a % b : "Undefined (mod by zero)") + "</td></tr>";
+  out += "</table>";
+  document.getElementById("output").innerHTML = out;
+}
+function resetDemo() {
+  document.getElementById("num1").value = "";
+  document.getElementById("num2").value = "";
+  document.getElementById("output").innerHTML = "";
+}
+</script>
+</div>
+
+<div class="section">
+<h2><span class="num">5</span>Real-Life Applications</h2>
+<ul>
+<li><strong>Calculator Apps:</strong> All digital calculators use basic arithmetic operations internally. Scientific calculators also use modulus for cyclic computations.</li>
+<li><strong>E-commerce Price Calculation:</strong> Adding items to cart, applying percentage discounts, calculating GST/Sales tax, and computing final totals use arithmetic. Example: <code>total = subtotal + (subtotal * taxRate)</code>.</li>
+<li><strong>Billing &amp; Invoicing Systems:</strong> Hospitals, retail stores, and restaurants compute quantities, unit prices, totals, GST, discounts, and change using arithmetic operators.</li>
+<li><strong>Banking &amp; Finance:</strong> Interest calculation (simple/compound), EMI computation, loan amortization, and currency conversion all rely on arithmetic operations.</li>
+<li><strong>Game Development:</strong> Scorekeeping, health points, damage calculation, physics (velocity, acceleration), and in-game currency systems rely heavily on arithmetic.</li>
+<li><strong>Data Analysis:</strong> Statistical calculations like mean, median, mode, and percentage change involve arithmetic operations on datasets.</li>
+<li><strong>Time &amp; Distance Calculations:</strong> Speed = distance/time, travel duration estimation, and scheduling algorithms.</li>
+</ul>
+</div>
+
+<div class="section">
+<h2><span class="num">6</span>Viva Questions &amp; Answers</h2>
+<div class="qa"><p><span class="q">Q1:</span> What is the difference between <code>var</code>, <code>let</code>, and <code>const</code>?</p><p><span class="a">A:</span> <code>var</code> is function-scoped and hoisted; <code>let</code> is block-scoped and can be reassigned; <code>const</code> is block-scoped and cannot be reassigned after declaration.</p></div>
+<div class="qa"><p><span class="q">Q2:</span> What is type coercion in JavaScript?</p><p><span class="a">A:</span> It is the automatic or implicit conversion of values from one data type to another, e.g., <code>"5" - 2</code> yields <code>3</code> (string to number).</p></div>
+<div class="qa"><p><span class="q">Q3:</span> What does <code>NaN</code> stand for and when does it occur?</p><p><span class="a">A:</span> <code>NaN</code> stands for "Not-a-Number". It occurs when a mathematical operation fails to produce a valid number, e.g., <code>parseInt("abc")</code>.</p></div>
+<div class="qa"><p><span class="q">Q4:</span> Why do we use <code>parseFloat()</code> instead of direct assignment?</p><p><span class="a">A:</span> Input values from HTML are strings. <code>parseFloat()</code> converts them to a floating-point number so arithmetic works correctly instead of string concatenation.</p></div>
+<div class="qa"><p><span class="q">Q5:</span> What is the difference between <code>==</code> and <code>===</code>?</p><p><span class="a">A:</span> <code>==</code> checks value equality after type coercion; <code>===</code> checks both value and type without coercion (strict equality).</p></div>
+<div class="qa"><p><span class="q">Q6:</span> How does division by zero behave in JavaScript?</p><p><span class="a">A:</span> Dividing a positive number by zero yields <code>Infinity</code>; dividing zero by zero yields <code>NaN</code>. No runtime error occurs.</p></div>
+<div class="qa"><p><span class="q">Q7:</span> What is the difference between <code>document.write()</code> and <code>innerHTML</code>?</p><p><span class="a">A:</span> <code>document.write()</code> writes directly to the document stream and can overwrite the entire page if called after load. <code>innerHTML</code> updates a specific DOM element without affecting the rest of the page.</p></div>
+<div class="qa"><p><span class="q">Q8:</span> What does the <code>typeof</code> operator do?</p><p><span class="a">A:</span> It returns a string indicating the type of the operand, e.g., <code>typeof 42</code> returns <code>"number"</code>, <code>typeof "hi"</code> returns <code>"string"</code>.</p></div>
+<div class="qa"><p><span class="q">Q9:</span> What is the difference between <code>++i</code> and <code>i++</code>?</p><p><span class="a">A:</span> <code>++i</code> (pre-increment) increments first then returns the value; <code>i++</code> (post-increment) returns the value first then increments. Both increase the variable by 1.</p></div>
+<div class="qa"><p><span class="q">Q10:</span> What is the exponentiation operator in JavaScript?</p><p><span class="a">A:</span> The exponentiation operator <code>**</code> raises the left operand to the power of the right operand. Example: <code>2 ** 3</code> yields <code>8</code>. It was introduced in ES2016.</p></div>
+<div class="qa"><p><span class="q">Q11:</span> What is the difference between <code>null</code> and <code>undefined</code>?</p><p><span class="a">A:</span> <code>undefined</code> means a variable has been declared but not assigned a value. <code>null</code> is an assignment value representing no value. <code>typeof null</code> returns <code>"object"</code> (a known JS bug).</p></div>
+</div>
+
+<div class="section">
+<h2><span class="num">7</span>YouTube Videos for Reference</h2>
+<p>Watch these tutorials to strengthen your understanding:</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+<span class="video-link">&#9654; JS Arithmetic MDN Guide</span>
+<span class="video-link">&#9654; JavaScript for Beginners</span>
+<span class="video-link hindi">&#9654; JS Operators Hindi</span>
+<span class="video-link">&#9654; parseInt &amp; parseFloat</span>
+<span class="video-link">&#9654; JS Calculator Project</span>
+</div>
+<p style="margin-top:10px;color:#64748b;font-size:0.85rem;">Search YouTube for: <em>"JavaScript arithmetic operators tutorial"</em> or <em>"JS beginner calculator project"</em>. Recommended channels: CodeWithHarry, Apna College, freeCodeCamp, The Net Ninja.</p>
+
+<h3>Suggested Playlists</h3>
+<ul>
+<li><strong>JavaScript for Beginners</strong> &mdash; Complete JS course covering variables, operators, functions, and DOM.</li>
+<li><strong>Web Development Bootcamp</strong> &mdash; Full-stack course with multiple JS projects including calculators.</li>
+<li><strong>JavaScript Hindi Playlist</strong> &mdash; Concept explanations in Hindi for better understanding.</li>
+</ul>
+</div>
+
+<div class="section">
+<h2><span class="num">8</span>Important Tricks &amp; Tips</h2>
+<div class="trick-box">
+<strong>&#9889; Trick 1: Always validate input</strong>
+<ul><li>Use <code>isNaN()</code> to check if parsed values are actually numbers before performing arithmetic.</li></ul>
+</div>
+<div class="trick-box">
+<strong>&#9889; Trick 2: Be careful with decimal precision</strong>
+<ul><li>Floating-point arithmetic can produce results like <code>0.1 + 0.2 = 0.30000000000000004</code>. Use <code>.toFixed(2)</code> for display.</li></ul>
+</div>
+<div class="trick-box">
+<strong>&#9889; Trick 3: Use <code>parseFloat</code> over <code>parseInt</code> for real numbers</strong>
+<ul><li><code>parseInt()</code> truncates decimals; <code>parseFloat()</code> preserves them. Use <code>Number()</code> for a cleaner conversion.</li></ul>
+</div>
+</div>
+
+<div class="section">
+<h2><span class="num">9</span>Conclusion</h2>
+<p><strong>Summary:</strong> This experiment successfully demonstrated the use of JavaScript arithmetic operators (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code>) along with input handling via <code>parseFloat()</code> and <code>parseInt()</code>. The program accepts two numbers from the user and displays their arithmetic results in a clean table format. The experiment reinforced several important concepts:</p>
+<ul>
+<li>Variable declaration using <code>let</code> and proper naming conventions.</li>
+<li>Type conversion from string to number using <code>parseFloat()</code> to avoid string concatenation.</li>
+<li>Input validation using <code>isNaN()</code> to ensure only valid numbers are processed.</li>
+<li>Edge case handling for division by zero (checking <code>b !== 0</code> before dividing).</li>
+<li>DOM manipulation using <code>innerHTML</code> to display dynamic results.</li>
+<li>Formatting output with <code>.toFixed(2)</code> for clean decimal presentation.</li>
+</ul>
+<p>These fundamentals — type conversion, input validation, arithmetic operations, and DOM manipulation — are essential building blocks for developing interactive web applications, ranging from simple calculators to complex financial systems.</p>
+<p>Future enhancements could include adding more operations (exponentiation, square root), memory functions, scientific mode, keyboard support, and a history log of past calculations.</p>
+</div>
+
+</div>
+</body>
+</html>

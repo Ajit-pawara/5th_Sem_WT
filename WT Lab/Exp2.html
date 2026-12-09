@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Exp 2 - CSS Properties + External Stylesheet</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI',sans-serif; background: linear-gradient(135deg,#0f172a,#1e293b); color: #e2e8f0; min-height: 100vh; padding: 20px; }
+.container { max-width: 1100px; margin: 0 auto; }
+.header { background: #1e293b; border:1px solid #334155; border-radius:16px; padding:30px 35px; margin-bottom:25px; text-align:center; }
+.header h1 { font-size:2rem; background:linear-gradient(135deg,#60a5fa,#a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:8px; }
+.header .sub { color:#94a3b8; font-size:0.95rem; }
+.co-badge { display:inline-block; background:linear-gradient(135deg,#1e40af,#7c3aed); color:#fff; padding:4px 16px; border-radius:20px; font-size:0.85rem; margin-top:8px; }
+.section { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:25px 30px; margin-bottom:20px; }
+.section:hover { box-shadow:0 8px 32px rgba(0,0,0,0.3); }
+.section h2 { font-size:1.4rem; font-weight:700; color:#60a5fa; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+.section h2 .num { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; background:#1e40af; border-radius:8px; font-size:14px; color:#fff; flex-shrink:0; }
+.section h3 { font-size:1.1rem; font-weight:600; color:#c7d2fe; margin:18px 0 10px; }
+.section p { color:#cbd5e1; margin-bottom:10px; }
+.section ul, .section ol { color:#cbd5e1; margin:8px 0 12px 20px; }
+table { width:100%; border-collapse:collapse; margin:14px 0; border-radius:10px; overflow:hidden; font-size:14px; }
+th { background:#1e40af; color:#bfdbfe; font-weight:600; padding:10px 14px; text-align:left; }
+td { padding:9px 14px; border-bottom:1px solid #334155; color:#cbd5e1; }
+tr:last-child td { border-bottom:none; }
+tr:hover td { background:#1a2a42; }
+tr:nth-child(even) td { background:#1a2538; }
+pre { background:#0f172a; padding:15px; border-radius:10px; overflow-x:auto; font-size:13px; color:#e2e8f0; border:1px solid #334155; margin:10px 0; }
+code { background:#1e293b; color:#a5b4fc; padding:2px 6px; border-radius:4px; font-size:0.9em; }
+.example { background:linear-gradient(135deg,#0f2e1a,#0a1f12); border-left:4px solid #22c55e; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.example strong { color:#86efac; }
+.highlight { background:linear-gradient(135deg,#2e1f0a,#1f1508); border-left:4px solid #f59e0b; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.highlight strong { color:#fcd34d; }
+.qa { background:linear-gradient(135deg,#1a1a2e,#16213e); border-left:4px solid #818cf8; padding:14px 18px; border-radius:0 10px 10px 0; margin:10px 0; }
+.qa strong { color:#a5b4fc; }
+.qa .q { color:#fbbf24; font-weight:600; }
+.qa .a { color:#86efac; }
+.trick-box { background:linear-gradient(135deg,#1e1b4b,#172554); border:1px solid #4338ca; padding:16px 20px; border-radius:10px; margin:14px 0; }
+.trick-box strong { color:#a5b4fc; }
+.trick-box ul { margin:6px 0 0 16px; }
+.video-link { display:inline-flex; align-items:center; gap:6px; background:#312e81; color:#a5b4fc; padding:6px 14px; border-radius:8px; font-size:13px; font-weight:600; text-decoration:none; margin:4px; transition:background 0.2s; }
+.video-link:hover { background:#4338ca; color:#e0e7ff; }
+.video-link.hindi { background:#7c3aed; color:#ddd6fe; }
+@media (max-width:600px) { .container { padding:16px; } .section { padding:20px; } table { font-size:12px; } th,td { padding:6px 8px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>CSS Properties + External Stylesheet</h1>
+    <div class="sub">IT3510 - Web Technology Lab | Experiment 2</div>
+    <div class="co-badge">CO2: Apply CSS for Web Page Styling</div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">1</span> Objective</h2>
+    <p>To understand and apply CSS properties — font, font-size, font-style, color, background, and margin — by creating an HTML page styled with an external CSS stylesheet.</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">2</span> Theory</h2>
+    <table>
+      <tr><th>Property</th><th>Values / Example</th><th>Description</th></tr>
+      <tr><td><code>font-family</code></td><td><code>Arial, sans-serif</code></td><td>Sets the typeface for text</td></tr>
+      <tr><td><code>font-size</code></td><td><code>16px, 1.2rem, 100%</code></td><td>Controls the size of the text</td></tr>
+      <tr><td><code>font-style</code></td><td><code>normal, italic, oblique</code></td><td>Applies italic or oblique styling</td></tr>
+      <tr><td><code>color</code></td><td><code>#fff, rgb(), hsl()</code></td><td>Sets the foreground text color</td></tr>
+      <tr><td><code>background</code></td><td><code>#000, url(img.jpg), linear-gradient()</code></td><td>Defines the background color or image</td></tr>
+      <tr><td><code>margin</code></td><td><code>10px, auto, 10px 20px</code></td><td>Controls space outside the element</td></tr>
+      <tr><td><code>padding</code></td><td><code>10px, 10px 20px</code></td><td>Controls space inside the element</td></tr>
+      <tr><td><code>border</code></td><td><code>1px solid #ccc</code></td><td>Sets the border around an element</td></tr>
+      <tr><td><code>border-radius</code></td><td><code>8px, 50%</code></td><td>Rounds the corners of an element</td></tr>
+      <tr><td><code>box-shadow</code></td><td><code>0 4px 12px rgba(0,0,0,0.1)</code></td><td>Adds shadow effects to elements</td></tr>
+      <tr><td><code>display</code></td><td><code>block, inline, flex, grid</code></td><td>Controls the layout behavior of an element</td></tr>
+      <tr><td><code>text-align</code></td><td><code>left, center, right, justify</code></td><td>Aligns text content horizontally</td></tr>
+      <tr><td><code>line-height</code></td><td><code>1.5, 2, 30px</code></td><td>Sets the spacing between lines of text</td></tr>
+      <tr><td><code>width / height</code></td><td><code>100%, 500px, auto</code></td><td>Sets the dimensions of an element</td></tr>
+      <tr><td><code>opacity</code></td><td><code>0.5 (50% transparent)</code></td><td>Controls the transparency level of an element</td></tr>
+    </table>
+    <p>CSS can be applied in three ways: <strong>Inline</strong> (via the <code>style</code> attribute), <strong>Internal</strong> (via a <code>&lt;style&gt;</code> block), and <strong>External</strong> (via a linked <code>.css</code> file). External stylesheets are the most maintainable and reusable approach.</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">3</span> Program Code</h2>
+    <h3>style.css (External Stylesheet)</h3>
+    <pre>
+/* style.css - External Stylesheet */
+
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  color: #333;
+  background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+  margin: 0;
+  padding: 30px;
+}
+
+h1 {
+  font-family: 'Georgia', serif;
+  font-size: 2.5rem;
+  font-style: italic;
+  color: #2c3e50;
+  background: #ecf0f1;
+  padding: 15px 25px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-size: 1.8rem;
+  color: #2980b9;
+  margin: 20px 0 10px;
+}
+
+p {
+  font-size: 1.05rem;
+  color: #444;
+  margin: 10px 0;
+  line-height: 1.6;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 20px 25px;
+  margin: 20px 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.highlight-text {
+  background: #f1c40f;
+  color: #2c3e50;
+  font-style: italic;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.btn {
+  display: inline-block;
+  background: #3498db;
+  color: #fff;
+  padding: 10px 24px;
+  margin: 8px 4px;
+  border-radius: 8px;
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: #2980b9;
+}
+    </pre>
+    <h3>index.html</h3>
+    <pre>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width,initial-scale=1.0"&gt;
+  &lt;title&gt;CSS Demonstration&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;h1&gt;Welcome to CSS Styling&lt;/h1&gt;
+  &lt;h2&gt;Font &amp;amp; Color Properties&lt;/h2&gt;
+
+  &lt;p&gt;This paragraph uses &lt;span class="highlight-text"&gt;font-family&lt;/span&gt;,
+     &lt;span class="highlight-text"&gt;font-size&lt;/span&gt;, and
+     &lt;span class="highlight-text"&gt;color&lt;/span&gt; from the external stylesheet.&lt;/p&gt;
+
+  &lt;div class="card"&gt;
+    &lt;h2&gt;Card Component&lt;/h2&gt;
+    &lt;p&gt;This card uses &lt;strong&gt;background&lt;/strong&gt;, &lt;strong&gt;margin&lt;/strong&gt;,
+       &lt;strong&gt;padding&lt;/strong&gt;, &lt;strong&gt;border&lt;/strong&gt;, and
+       &lt;strong&gt;box-shadow&lt;/strong&gt; properties.&lt;/p&gt;
+    &lt;a class="btn" href="#"&gt;Learn More&lt;/a&gt;
+    &lt;a class="btn" href="#"&gt;Contact Us&lt;/a&gt;
+  &lt;/div&gt;
+
+  &lt;p style="font-style: italic; color: #7f8c8d;"&gt;
+    This inline-styled paragraph overrides the external stylesheet.
+  &lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">4</span> Output</h2>
+    <p>The HTML page loads an external <code>style.css</code> file and displays a styled layout: a large italic heading ("Welcome to CSS Styling"), a sub-heading, paragraphs with custom fonts and colors, a card with background/padding/border/margin, styled buttons, and an inline-styled paragraph demonstrating specificity override.</p>
+    <div class="example"><strong>What the user sees:</strong> A clean, well-designed page where all visual styling comes from a single external stylesheet. Changing one file restyles the entire page — demonstrating the power of CSS separation of concerns.</div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">4a</span> Code Walkthrough</h2>
+    <p><strong>External CSS Link:</strong> <code>&lt;link rel="stylesheet" href="style.css"&gt;</code> in the <code>&lt;head&gt;</code> connects the HTML to the external stylesheet. All visual rules are defined in <code>style.css</code>.</p>
+    <p><strong>Font Properties:</strong> <code>font-family: 'Georgia', serif</code> on <code>h1</code> changes the typeface. <code>font-size: 2.5rem</code> sets the text scale. <code>font-style: italic</code> slants the text.</p>
+    <p><strong>Color &amp; Background:</strong> <code>color: #2c3e50</code> sets dark blue text. <code>background: linear-gradient(135deg, #f5f7fa, #c3cfe2)</code> on body creates a smooth gradient.</p>
+    <p><strong>Margin &amp; Padding:</strong> <code>margin: 20px 0</code> on <code>.card</code> adds vertical space outside. <code>padding: 20px 25px</code> adds internal spacing between the card border and its content.</p>
+    <p><strong>Class Selectors:</strong> <code>.card</code>, <code>.highlight-text</code>, and <code>.btn</code> are reusable class-based styles. Multiple elements can share the same class.</p>
+    <p><strong>Pseudo-class:</strong> <code>.btn:hover</code> changes the button background when the user hovers over it, providing interactive feedback.</p>
+    <p><strong>Inline Override:</strong> The last paragraph uses <code>style="font-style: italic; color: #7f8c8d;"</code> — inline styles have the highest specificity and override the external stylesheet.</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">5</span> Browser Output Visualization</h2>
+    <p>When opened in a browser, the styled page renders as follows:</p>
+    <ul>
+      <li><strong>Background:</strong> A gradient from light gray (#f5f7fa) to soft blue-gray (#c3cfe2) covers the full page.</li>
+      <li><strong>Heading:</strong> "Welcome to CSS Styling" appears in large Georgia serif font, italic, dark blue color, inside a light gray rounded rectangle with padding.</li>
+      <li><strong>Sub-heading:</strong> "Font &amp; Color Properties" in blue (color: #2980b9), bold, 1.8rem size.</li>
+      <li><strong>Paragraphs:</strong> Body text in Segoe UI, 1.05rem, dark gray (#444). The highlighted spans have yellow background and italic text.</li>
+      <li><strong>Card:</strong> A white rounded rectangle with a subtle border, padding inside, box-shadow for depth, and a bottom margin separating it from the next element.</li>
+      <li><strong>Buttons:</strong> Two blue rounded buttons with white text. On hover, they darken to #2980b9.</li>
+      <li><strong>Inline Style Override:</strong> The last paragraph has italic gray text, overriding the external stylesheet's normal style.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">6</span> Use in Real Life</h2>
+    <table>
+      <tr><th>CSS Property</th><th>Real-World Use</th></tr>
+      <tr><td><code>font-family</code></td><td>Brand typography, readable body text, decorative headings</td></tr>
+      <tr><td><code>font-size</code></td><td>Responsive text scaling, hierarchy &amp; readability</td></tr>
+      <tr><td><code>color</code></td><td>Brand colors, links, error states, text contrast</td></tr>
+      <tr><td><code>background</code></td><td>Hero sections, cards, gradients, image overlays</td></tr>
+      <tr><td><code>margin</code></td><td>Spacing between sections, centering with <code>auto</code></td></tr>
+      <tr><td><code>padding</code></td><td>Internal spacing inside buttons, cards, input fields</td></tr>
+      <tr><td><code>border</code></td><td>Card outlines, table cells, image frames</td></tr>
+      <tr><td><code>border-radius</code></td><td>Rounded buttons, card corners, avatar circles</td></tr>
+      <tr><td><code>box-shadow</code></td><td>Elevation for cards, dropdowns, modals, buttons</td></tr>
+      <tr><td><code>display: flex</code></td><td>Navigation bars, centering content, equal-height columns</td></tr>
+      <tr><td><code>opacity</code></td><td>Disabled buttons, hover effects, overlay backgrounds</td></tr>
+    </table>
+    <p>External stylesheets are the industry standard for production websites. They enable consistent branding across hundreds of pages and make global design changes as simple as editing one file.</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">7</span> Viva Questions &amp; Answers</h2>
+    <div class="qa"><strong>Q1:</strong> <span class="q">What are the three ways to apply CSS to an HTML document?</span><br><span class="a">Inline (via the <code>style</code> attribute on individual elements), Internal (via a <code>&lt;style&gt;</code> block inside <code>&lt;head&gt;</code>), and External (via a <code>.css</code> file linked with <code>&lt;link rel="stylesheet" href="style.css"&gt;</code>). External is best for maintainability.</span></div>
+    <div class="qa"><strong>Q2:</strong> <span class="q">What is CSS specificity? How is it calculated?</span><br><span class="a">Specificity determines which CSS rule applies when multiple rules target the same element. It is calculated as a 4-part value: inline styles (1,0,0,0) &gt; IDs (0,1,0,0) &gt; classes, attributes, pseudo-classes (0,0,1,0) &gt; elements, pseudo-elements (0,0,0,1). The <code>!important</code> flag overrides specificity calculations.</span></div>
+    <div class="qa"><strong>Q3:</strong> <span class="q">What is the difference between <code>margin</code> and <code>padding</code>?</span><br><span class="a">Margin is the transparent space outside an element's border — it pushes other elements away. Padding is the space inside the border, between the content and the border — it expands the clickable/visible area. Backgrounds extend into padding but not margin.</span></div>
+    <div class="qa"><strong>Q4:</strong> <span class="q">What does the <code>background</code> shorthand property include?</span><br><span class="a">The shorthand can combine: <code>background-color</code>, <code>background-image</code>, <code>background-repeat</code>, <code>background-position</code>, <code>background-size</code>, and <code>background-attachment</code> in one declaration. Example: <code>background: #000 url(img.jpg) no-repeat center/cover fixed</code>.</span></div>
+    <div class="qa"><strong>Q5:</strong> <span class="q">How do you link an external CSS file in HTML?</span><br><span class="a">Using <code>&lt;link rel="stylesheet" href="style.css"&gt;</code> placed inside the <code>&lt;head&gt;</code> element. The <code>rel="stylesheet"</code> attribute is required to tell the browser it is a style sheet.</span></div>
+    <div class="qa"><strong>Q6:</strong> <span class="q">What is the cascade in CSS?</span><br><span class="a">The cascade is the algorithm that resolves conflicting style declarations. It considers importance (<code>!important</code>), specificity, source order (last declaration wins for equal specificity), and inheritance to determine the final applied style.</span></div>
+    <div class="qa"><strong>Q7:</strong> <span class="q">What is the difference between <code>font-style</code> and <code>font-weight</code>?</span><br><span class="a"><code>font-style</code> sets italic or oblique (slanted) text — values are <code>normal</code>, <code>italic</code>, <code>oblique</code>. <code>font-weight</code> controls the thickness/boldness — numeric range 100-900, common values are <code>normal</code> (400) and <code>bold</code> (700).</span></div>
+    <div class="qa"><strong>Q8:</strong> <span class="q">Can you use both internal and external CSS on the same page? Which takes priority?</span><br><span class="a">Yes. The cascade rules apply globally — whichever rule has higher specificity wins regardless of location. If specificity is identical, the rule declared later in source order (external vs internal position in the HTML) takes priority.</span></div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">7</span> YouTube Links</h2>
+    <a class="video-link" href="https://youtu.be/OXGznpKZ_sA" target="_blank">&#9654; CSS Full Course for Beginners</a>
+    <a class="video-link" href="https://youtu.be/U5RsJ9a7MqM" target="_blank">&#9654; CSS External Stylesheet Tutorial</a>
+    <a class="video-link hindi" href="https://youtu.be/LIh_7mMxYE4" target="_blank">&#9654; CSS Properties Explained (Hindi)</a>
+    <a class="video-link" href="https://youtu.be/1PnVor36_40" target="_blank">&#9654; CSS Box Model &amp; Spacing</a>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">8</span> Tricks &amp; Tips</h2>
+    <div class="trick-box">
+      <strong>&#128161; Organizing External CSS</strong>
+      <ul>
+        <li>Keep one <code>style.css</code> for global styles; use separate files for components in large projects.</li>
+        <li>Order properties logically: positioning → box model → typography → visual.</li>
+      </ul>
+    </div>
+    <div class="trick-box">
+      <strong>&#128161; CSS Shorthand</strong>
+      <ul>
+        <li><code>margin: 10px 20px</code> sets top/bottom 10px, left/right 20px.</li>
+        <li><code>background: #000 url(img.jpg) no-repeat center/cover</code> in one line.</li>
+        <li>Use <code>font: italic 700 16px/1.5 'Arial', sans-serif</code> as a shorthand.</li>
+      </ul>
+    </div>
+    <div class="trick-box">
+      <strong>&#128161; CSS Reset / Normalize</strong>
+      <ul>
+        <li>Different browsers have different default styles. Use a CSS reset (<code>* { margin: 0; padding: 0; }</code>) or Normalize.css to ensure consistent rendering across browsers.</li>
+        <li>Always set <code>box-sizing: border-box</code> globally so padding and border are included in the element's total width.</li>
+      </ul>
+    </div>
+    <div class="trick-box">
+      <strong>&#128161; Debugging with Browser DevTools</strong>
+      <ul>
+        <li>Right-click → Inspect to see which CSS rules are applied (and which are crossed out).</li>
+        <li>The "Computed" tab shows the final value after cascade and inheritance.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">9</span> Conclusion</h2>
+    <p>This experiment demonstrated how CSS properties — font-family, font-size, font-style, color, background, margin, padding, and border — transform plain HTML into visually appealing web pages. Using an external stylesheet promotes reusability, maintainability, and separation of concerns, following industry best practices for web development.</p>
+    <p>Key takeaways: CSS class selectors enable reusable component styling; the cascade and specificity rules determine which styles apply when conflicts arise; external stylesheets allow a single file to control the appearance of an entire website. Mastering CSS layout properties is essential before moving to responsive frameworks like Bootstrap.</p>
+  </div>
+</div>
+</body>
+</html>

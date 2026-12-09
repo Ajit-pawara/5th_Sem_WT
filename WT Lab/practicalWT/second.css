@@ -1,0 +1,83 @@
+/* Page styling */
+
+body {
+    background-color: #fff8e7;
+    font-family: Verdana, sans-serif;
+    margin: 0;
+    padding: 30px;
+}
+
+/* Main container */
+
+.container {
+    width: 80%;
+    margin: auto;
+    background-color: white;
+    padding: 25px;
+    border: 2px solid #d6a84f;
+}
+
+/* Main heading */
+
+h1 {
+    color: #8b4513;
+    text-align: center;
+    font-size: 34px;
+}
+
+/* Sub headings */
+
+h2 {
+    color: #a0522d;
+    font-size: 23px;
+    border-bottom: 1px solid #d6a84f;
+    padding-bottom: 5px;
+}
+
+/* Paragraphs */
+
+p {
+    color: #444;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* Introduction paragraph */
+
+.intro {
+    text-align: center;
+    font-style: italic;
+}
+
+/* List */
+
+ul {
+    background-color: #fff3cd;
+    padding: 20px 40px;
+}
+
+li {
+    color: #555;
+    margin: 8px;
+}
+
+/* Link */
+
+a {
+    color: #c0392b;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #2c3e50;
+    text-decoration: underline;
+}
+
+/* Footer */
+
+.footer {
+    margin-top: 30px;
+    text-align: center;
+    border-top: 1px solid #ccc;
+}

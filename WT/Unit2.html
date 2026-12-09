@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 2 - JavaScript, DOM, jQuery, AngularJS | IT3514</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI',sans-serif; background: linear-gradient(135deg,#0f172a,#1e293b); color: #e2e8f0; min-height: 100vh; padding: 20px; }
+.container { max-width: 1100px; margin: 0 auto; }
+.header { background: #1e293b; border:1px solid #334155; border-radius:16px; padding:30px 35px; margin-bottom:25px; text-align:center; }
+.header h1 { font-size:2rem; background:linear-gradient(135deg,#60a5fa,#a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:8px; }
+.header .sub { color:#94a3b8; font-size:0.95rem; }
+.co-badge { display:inline-block; background:linear-gradient(135deg,#1e40af,#7c3aed); color:#fff; padding:4px 16px; border-radius:20px; font-size:0.85rem; margin-top:8px; }
+.section { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:25px 30px; margin-bottom:20px; }
+.section:hover { box-shadow:0 8px 32px rgba(0,0,0,0.3); }
+.section h2 { font-size:1.4rem; font-weight:700; color:#60a5fa; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+.section h2 .num { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; background:#1e40af; border-radius:8px; font-size:14px; color:#fff; flex-shrink:0; }
+.section h3 { font-size:1.1rem; font-weight:600; color:#c7d2fe; margin:18px 0 10px; }
+.section p { color:#cbd5e1; margin-bottom:10px; }
+.section ul, .section ol { color:#cbd5e1; margin:8px 0 12px 20px; }
+.section li { margin:4px 0; }
+table { width:100%; border-collapse:collapse; margin:14px 0; border-radius:10px; overflow:hidden; font-size:14px; }
+th { background:#1e40af; color:#bfdbfe; font-weight:600; padding:10px 14px; text-align:left; }
+td { padding:9px 14px; border-bottom:1px solid #334155; color:#cbd5e1; }
+tr:last-child td { border-bottom:none; }
+tr:hover td { background:#1a2a42; }
+tr:nth-child(even) td { background:#1a2538; }
+pre { background:#0f172a; padding:15px; border-radius:10px; overflow-x:auto; font-size:13px; color:#e2e8f0; border:1px solid #334155; margin:10px 0; }
+code { background:#1e293b; color:#a5b4fc; padding:2px 6px; border-radius:4px; font-size:0.9em; }
+.example { background:linear-gradient(135deg,#0f2e1a,#0a1f12); border-left:4px solid #22c55e; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.example strong { color:#86efac; }
+.highlight { background:linear-gradient(135deg,#2e1f0a,#1f1508); border-left:4px solid #f59e0b; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.highlight strong { color:#fcd34d; }
+.hack { background:linear-gradient(135deg,#2a0f0f,#1a0808); border-left:4px solid #ef4444; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+.hack strong { color:#fca5a5; }
+.qa { background:linear-gradient(135deg,#1a1a2e,#16213e); border-left:4px solid #818cf8; padding:14px 18px; border-radius:0 10px 10px 0; margin:10px 0; }
+.qa strong { color:#a5b4fc; }
+.qa .q { color:#fbbf24; font-weight:600; }
+.qa .a { color:#86efac; }
+.trick-box { background:linear-gradient(135deg,#1e1b4b,#172554); border:1px solid #4338ca; padding:16px 20px; border-radius:10px; margin:14px 0; }
+.trick-box strong { color:#a5b4fc; }
+.trick-box ul { margin:6px 0 0 16px; }
+.trick-box li { color:#c7d2fe; }
+.video-link { display:inline-flex; align-items:center; gap:6px; background:#312e81; color:#a5b4fc; padding:6px 14px; border-radius:8px; font-size:13px; font-weight:600; text-decoration:none; margin:4px 4px 4px 0; transition:background 0.2s; }
+.video-link:hover { background:#4338ca; color:#e0e7ff; }
+.video-link.hindi { background:#7c3aed; color:#ddd6fe; }
+.video-link.hindi:hover { background:#6d28d9; }
+@media (max-width:600px) { .container { padding:16px; } .section { padding:20px; } table { font-size:12px; } th,td { padding:6px 8px; } }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>Unit 2: JavaScript, DOM, jQuery &amp; AngularJS</h1>
+<div class="sub">IT3514 - Web Technology | B.Tech CSE</div>
+<span class="co-badge">CO2: Develop interactive web pages using client-side scripting</span>
+</div>
+
+<div class="section">
+<h2><span class="num">&#9733;</span> Table of Contents</h2>
+<ol>
+<li><a href="#intro" style="color:#60a5fa;">JavaScript Introduction</a></li>
+<li><a href="#syntax" style="color:#60a5fa;">JS Syntax, Variables &amp; Data Types</a></li>
+<li><a href="#functions" style="color:#60a5fa;">Functions: Declaration, Expression, Arrow</a></li>
+<li><a href="#closures" style="color:#60a5fa;">Closures &amp; Callbacks</a></li>
+<li><a href="#arrays" style="color:#60a5fa;">Arrays &amp; Built-in Methods</a></li>
+<li><a href="#objects" style="color:#60a5fa;">JS Objects &amp; Built-in Objects</a></li>
+<li><a href="#dom" style="color:#60a5fa;">DOM Manipulation</a></li>
+<li><a href="#jquery" style="color:#60a5fa;">jQuery Selectors, Events &amp; AJAX</a></li>
+<li><a href="#angular" style="color:#60a5fa;">AngularJS Overview</a></li>
+<li><a href="#real-life" style="color:#60a5fa;">Use in Real Life</a></li>
+<li><a href="#qa" style="color:#60a5fa;">Exam Q&amp;A</a></li>
+<li><a href="#videos" style="color:#60a5fa;">YouTube Links</a></li>
+<li><a href="#tricks" style="color:#60a5fa;">Tricks to Remember</a></li>
+<li><a href="#recap" style="color:#60a5fa;">Quick Recap</a></li>
+</ol>
+</div>
+
+<div class="section" id="intro">
+<h2><span class="num">1</span> JavaScript Introduction</h2>
+<p><strong>JavaScript</strong> is a lightweight, interpreted, object-oriented scripting language. It is used to create interactive and dynamic web pages. ECMAScript (ES6+) is the standardized specification.</p>
+<table>
+<tr><th>Version</th><th>Year</th><th>Key Features</th></tr>
+<tr><td>ES5</td><td>2009</td><td><code>JSON</code>, <code>forEach</code>, <code>map</code>, <code>filter</code>, strict mode</td></tr>
+<tr><td>ES6 (ES2015)</td><td>2015</td><td><code>let</code>/<code>const</code>, arrow functions, classes, promises, modules</td></tr>
+<tr><td>ES7+</td><td>2016-</td><td><code>async/await</code>, optional chaining, nullish coalescing</td></tr>
+</table>
+</div>
+
+<div class="section" id="syntax">
+<h2><span class="num">2</span> JS Syntax, Variables &amp; Data Types</h2>
+<p>Variables can be declared with <code>var</code> (function scoped), <code>let</code> (block scoped), and <code>const</code> (block scoped, cannot reassign).</p>
+
+<h3>Data Types</h3>
+<table>
+<tr><th>Type</th><th>Example</th><th>typeof</th></tr>
+<tr><td>String</td><td><code>"hello"</code></td><td><code>"string"</code></td></tr>
+<tr><td>Number</td><td><code>42</code>, <code>3.14</code></td><td><code>"number"</code></td></tr>
+<tr><td>Boolean</td><td><code>true</code>, <code>false</code></td><td><code>"boolean"</code></td></tr>
+<tr><td>Null</td><td><code>null</code></td><td><code>"object"</code> (quirk)</td></tr>
+<tr><td>Undefined</td><td><code>undefined</code></td><td><code>"undefined"</code></td></tr>
+<tr><td>Object</td><td><code>{name:"Alice"}</code></td><td><code>"object"</code></td></tr>
+<tr><td>Symbol</td><td><code>Symbol("id")</code></td><td><code>"symbol"</code></td></tr>
+</table>
+
+<div class="example">
+<strong>Variables &amp; Data Types:</strong>
+<pre>
+let name = "Alice";           // string
+const age = 21;               // number
+var isStudent = true;         // boolean
+let car = null;               // null
+let city;                     // undefined
+let id = Symbol("uid");       // symbol (ES6)
+console.log(typeof name);     // "string"
+</pre>
+</div>
+
+<h3>Operators</h3>
+<table>
+<tr><th>Category</th><th>Operators</th></tr>
+<tr><td>Arithmetic</td><td><code>+ - * / % ** ++ --</code></td></tr>
+<tr><td>Comparison</td><td><code>== === != !== &gt; &lt; &gt;= &lt;=</code></td></tr>
+<tr><td>Logical</td><td><code>&amp;&amp; || !</code></td></tr>
+<tr><td>Assignment</td><td><code>= += -= *= /=</code></td></tr>
+<tr><td>Ternary</td><td><code>condition ? val1 : val2</code></td></tr>
+<tr><td>Spread</td><td><code>...</code> (ES6)</td></tr>
+</table>
+<div class="highlight">
+<strong>Always use <code>===</code> (strict equality)</strong> - it checks both value and type. <code>==</code> performs type coercion.
+</div>
+</div>
+
+<div class="section" id="functions">
+<h2><span class="num">3</span> Functions</h2>
+
+<h3>Function Declaration</h3>
+<pre>
+function add(a, b) {
+  return a + b;
+}
+</pre>
+
+<h3>Function Expression</h3>
+<pre>
+const multiply = function(a, b) {
+  return a * b;
+};
+</pre>
+
+<h3>Arrow Functions (ES6)</h3>
+<pre>
+const square = x =&gt; x * x;
+const greet = (name) =&gt; `Hello ${name}!`;
+</pre>
+
+<h3>Parameters: Default, Rest, Spread</h3>
+<pre>
+function sum(a, b = 0) {        // default param
+  return a + b;
+}
+
+function logAll(...args) {      // rest operator
+  args.forEach(arg =&gt; console.log(arg));
+}
+
+const nums = [1, 2, 3];
+console.log(Math.max(...nums)); // spread operator
+</pre>
+</div>
+
+<div class="section" id="closures">
+<h2><span class="num">4</span> Closures &amp; Callbacks</h2>
+<p><strong>Closure:</strong> A function that remembers variables from its outer scope even after the outer function has returned.</p>
+<div class="example">
+<strong>Closure Example:</strong>
+<pre>
+function counter() {
+  let count = 0;
+  return function() {
+    count++;
+    return count;
+  };
+}
+const myCounter = counter();
+console.log(myCounter()); // 1
+console.log(myCounter()); // 2
+</pre>
+</div>
+
+<p><strong>Callback:</strong> A function passed as an argument to another function, executed later.</p>
+<pre>
+function fetchData(callback) {
+  setTimeout(() =&gt; {
+    callback("Data loaded");
+  }, 1000);
+}
+fetchData((msg) =&gt; console.log(msg));
+</pre>
+<div class="hack">
+<strong>Callback Hell:</strong> Nested callbacks become unreadable. Use <strong>Promises</strong> or <strong>async/await</strong> instead.
+</div>
+</div>
+
+<div class="section" id="arrays">
+<h2><span class="num">5</span> Arrays &amp; Array Methods</h2>
+<pre>
+let fruits = ["Apple", "Banana", "Cherry"];
+
+// Iteration
+fruits.forEach(f =&gt; console.log(f));
+
+// Transformation
+let upper = fruits.map(f =&gt; f.toUpperCase());   // ["APPLE","BANANA","CHERRY"]
+
+// Filtering
+let short = fruits.filter(f =&gt; f.length &lt;= 5);  // ["Apple"]
+
+// Reduction
+let nums = [1, 2, 3, 4];
+let total = nums.reduce((sum, n) =&gt; sum + n, 0); // 10
+
+// Finding
+let found = fruits.find(f =&gt; f.startsWith("B")); // "Banana"
+
+// Sorting
+fruits.sort(); // alphabetical
+
+// Other methods: push, pop, shift, unshift, splice, slice, includes, indexOf
+</pre>
+
+<table>
+<tr><th>Method</th><th>Returns</th><th>Mutates Original?</th></tr>
+<tr><td><code>map()</code></td><td>New array</td><td>No</td></tr>
+<tr><td><code>filter()</code></td><td>New array</td><td>No</td></tr>
+<tr><td><code>reduce()</code></td><td>Single value</td><td>No</td></tr>
+<tr><td><code>forEach()</code></td><td><code>undefined</code></td><td>No</td></tr>
+<tr><td><code>push()</code></td><td>New length</td><td>Yes</td></tr>
+<tr><td><code>sort()</code></td><td>Sorted array</td><td>Yes</td></tr>
+</table>
+</div>
+
+<div class="section" id="objects">
+<h2><span class="num">6</span> JavaScript Objects &amp; Built-in Objects</h2>
+<h3>Creating Objects</h3>
+<pre>
+// Object literal
+const person = {
+  name: "Bob",
+  age: 25,
+  greet() { return `Hi, I'm ${this.name}`; }
+};
+
+// Constructor function
+function Car(brand) {
+  this.brand = brand;
+}
+const myCar = new Car("Toyota");
+
+// ES6 Class
+class Student {
+  constructor(name, roll) {
+    this.name = name;
+    this.roll = roll;
+  }
+  display() {
+    return `${this.name} - ${this.roll}`;
+  }
+}
+</pre>
+
+<h3>Built-in Objects</h3>
+<table>
+<tr><th>Object</th><th>Common Methods</th></tr>
+<tr><td><code>Math</code></td><td><code>Math.random()</code>, <code>Math.floor()</code>, <code>Math.ceil()</code>, <code>Math.max()</code>, <code>Math.min()</code>, <code>Math.pow()</code>, <code>Math.sqrt()</code></td></tr>
+<tr><td><code>Date</code></td><td><code>new Date()</code>, <code>getFullYear()</code>, <code>getMonth()</code>, <code>getDate()</code>, <code>toISOString()</code></td></tr>
+<tr><td><code>String</code></td><td><code>length</code>, <code>toUpperCase()</code>, <code>toLowerCase()</code>, <code>split()</code>, <code>trim()</code>, <code>includes()</code>, <code>replace()</code></td></tr>
+<tr><td><code>Number</code></td><td><code>toFixed()</code>, <code>parseInt()</code>, <code>parseFloat()</code>, <code>isNaN()</code></td></tr>
+<tr><td><code>JSON</code></td><td><code>JSON.stringify()</code>, <code>JSON.parse()</code></td></tr>
+<tr><td><code>Array</code></td><td>See array methods above</td></tr>
+</table>
+</div>
+
+<div class="section" id="dom">
+<h2><span class="num">7</span> DOM Manipulation</h2>
+<p><strong>DOM (Document Object Model)</strong> is a tree representation of the HTML document. JS can manipulate it dynamically.</p>
+
+<h3>Selecting Elements</h3>
+<pre>
+document.getElementById("myId");
+document.getElementsByClassName("myClass");
+document.getElementsByTagName("div");
+document.querySelector(".myClass");           // first match
+document.querySelectorAll("p");               // NodeList (all matches)
+</pre>
+
+<h3>Manipulating Elements</h3>
+<pre>
+let el = document.getElementById("demo");
+el.textContent = "New text";                  // set text
+el.innerHTML = "&lt;strong&gt;Bold&lt;/strong&gt;";       // set HTML
+el.style.color = "red";
+el.classList.add("active");
+el.classList.remove("hidden");
+el.setAttribute("src", "image.jpg");
+el.remove();
+</pre>
+
+<h3>Event Listeners</h3>
+<pre>
+const btn = document.querySelector("button");
+btn.addEventListener("click", (event) =&gt; {
+  console.log("Button clicked!", event.target);
+});
+
+// Common events: click, submit, mouseover, keydown, load, change, focus, blur
+</pre>
+
+<div class="example">
+<strong>Complete DOM Example:</strong>
+<pre>
+&lt;button id="myBtn"&gt;Click me&lt;/button&gt;
+&lt;p id="output"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+document.getElementById("myBtn")
+  .addEventListener("click", () =&gt; {
+    document.getElementById("output").textContent =
+      "Button was clicked at " + new Date().toLocaleTimeString();
+  });
+&lt;/script&gt;
+</pre>
+</div>
+</div>
+
+<div class="section" id="jquery">
+<h2><span class="num">8</span> jQuery: Selectors, Events &amp; AJAX</h2>
+<p><strong>jQuery</strong> is a fast, lightweight JS library that simplifies DOM traversal, event handling, animation, and AJAX. <em>"Write Less, Do More."</em></p>
+
+<h3>jQuery Selectors</h3>
+<pre>
+$("#myId")          // ID selector
+$(".myClass")       // class selector
+$("p")              // element selector
+$("div p")          // descendant
+$("ul &gt; li")        // child
+$("input[type='text']") // attribute
+$(":even")          // pseudo-selectors
+</pre>
+
+<h3>jQuery Events</h3>
+<pre>
+$("#btn").click(function() {
+  $(this).hide();
+});
+
+$("p").hover(
+  function() { $(this).css("color", "red"); },
+  function() { $(this).css("color", "black"); }
+);
+
+$("form").submit(function(e) {
+  e.preventDefault();
+  // handle submission
+});
+</pre>
+
+<h3>jQuery AJAX</h3>
+<pre>
+$.ajax({
+  url: "https://api.example.com/data",
+  method: "GET",
+  success: function(response) {
+    $("#result").text(JSON.stringify(response));
+  },
+  error: function(xhr, status, error) {
+    console.error(error);
+  }
+});
+
+// Shorthand
+$.get("url", function(data) { /* handle */ });
+$.post("url", {key: "value"}, function(data) { /* handle */ });
+</pre>
+
+<h3>jQuery DOM Manipulation</h3>
+<pre>
+$("p").text("New text");          // set text
+$("div").html("&lt;b&gt;Hi&lt;/b&gt;");      // set HTML
+$("p").addClass("highlight");
+$("p").removeClass("old");
+$("p").toggleClass("active");
+$("#container").append("&lt;p&gt;End&lt;/p&gt;");
+$("#container").prepend("&lt;p&gt;Start&lt;/p&gt;");
+$("p").fadeOut(1000);
+$("p").slideUp();
+</pre>
+</div>
+
+<div class="section" id="angular">
+<h2><span class="num">9</span> AngularJS Overview</h2>
+<p><strong>AngularJS</strong> (Angular 1.x) is a structural framework for dynamic web apps. It extends HTML with directives and supports MVC architecture.</p>
+
+<h3>Core Concepts</h3>
+<table>
+<tr><th>Concept</th><th>Description</th></tr>
+<tr><td>MVC</td><td>Model (data), View (UI), Controller (logic) separation</td></tr>
+<tr><td>Data Binding</td><td>Two-way binding via <code>ng-model</code> syncs model and view automatically</td></tr>
+<tr><td>Directives</td><td>Extended HTML attributes: <code>ng-app</code>, <code>ng-controller</code>, <code>ng-repeat</code>, <code>ng-if</code></td></tr>
+<tr><td>Scope</td><td><code>$scope</code> is the glue between controller and view</td></tr>
+<tr><td>Dependency Injection</td><td>Built-in DI for services, factories, providers</td></tr>
+</table>
+
+<h3>AngularJS Example</h3>
+<pre>
+&lt;!DOCTYPE html&gt;
+&lt;html ng-app="myApp"&gt;
+&lt;head&gt;
+  &lt;script src="angular.min.js"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;div ng-controller="MainCtrl"&gt;
+  &lt;input type="text" ng-model="name"&gt;
+  &lt;h1&gt;Hello {{ name }}!&lt;/h1&gt;
+
+  &lt;ul&gt;
+    &lt;li ng-repeat="item in items"&gt;{{ item }}&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+angular.module("myApp", [])
+  .controller("MainCtrl", function($scope) {
+    $scope.name = "World";
+    $scope.items = ["HTML", "CSS", "JS"];
+  });
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+
+<h3>Common Directives</h3>
+<table>
+<tr><th>Directive</th><th>Purpose</th></tr>
+<tr><td><code>ng-app</code></td><td>Auto-bootstrap the AngularJS application</td></tr>
+<tr><td><code>ng-model</code></td><td>Two-way data binding</td></tr>
+<tr><td><code>ng-bind</code></td><td>One-way data binding</td></tr>
+<tr><td><code>ng-repeat</code></td><td>Iterate over arrays</td></tr>
+<tr><td><code>ng-if</code></td><td>Conditionally render DOM</td></tr>
+<tr><td><code>ng-show</code>/<code>ng-hide</code></td><td>Show/hide elements</td></tr>
+<tr><td><code>ng-click</code></td><td>Click event handler</td></tr>
+<tr><td><code>ng-submit</code></td><td>Form submit handler</td></tr>
+</table>
+</div>
+
+<div class="section" id="real-life">
+<h2><span class="num">10</span> Use in Real Life</h2>
+<ul>
+<li><strong>JavaScript</strong> - Powers interactivity on every major website (Amazon, YouTube, Gmail).</li>
+<li><strong>DOM API</strong> - Dynamic form validation, live search, image sliders, modal popups.</li>
+<li><strong>jQuery</strong> - Still used in legacy projects and WordPress themes. Simplifies cross-browser AJAX.</li>
+<li><strong>AngularJS</strong> - Single Page Applications (SPAs), dashboards, admin panels (legacy apps).</li>
+<li><strong>Closures</strong> - Used in module patterns, event handlers, and debouncing/throttling.</li>
+<li><strong>Array methods</strong> - Data processing in frontend apps, React/Vue state management.</li>
+</ul>
+</div>
+
+<div class="section" id="qa">
+<h2><span class="num">11</span> Exam-Focused Q&amp;A</h2>
+
+<div class="qa"><span class="q">Q1:</span> Explain <code>var</code> vs <code>let</code> vs <code>const</code>.<br><span class="a">A:</span> <code>var</code> is function-scoped, hoisted, can redeclare. <code>let</code> is block-scoped, no redeclaration. <code>const</code> is block-scoped, cannot reassign.</div>
+
+<div class="qa"><span class="q">Q2:</span> What is a closure? Give an example.<br><span class="a">A:</span> A function that retains access to its outer scope variables. Example: counter function that increments a private variable.</div>
+
+<div class="qa"><span class="q">Q3:</span> Compare <code>==</code> and <code>===</code>.<br><span class="a">A:</span> <code>==</code> checks value after type coercion. <code>===</code> checks value AND type (strict equality). Always prefer <code>===</code>.</div>
+
+<div class="qa"><span class="q">Q4:</span> What is the DOM? How do you access elements?<br><span class="a">A:</span> DOM is the document tree. Access via: <code>getElementById()</code>, <code>querySelector()</code>, <code>querySelectorAll()</code>, <code>getElementsByClassName()</code>.</div>
+
+<div class="qa"><span class="q">Q5:</span> Explain <code>map()</code>, <code>filter()</code>, <code>reduce()</code>.<br><span class="a">A:</span> <code>map()</code> transforms each element. <code>filter()</code> returns elements matching condition. <code>reduce()</code> accumulates to a single value. All return new arrays (immutable).</div>
+
+<div class="qa"><span class="q">Q6:</span> What is event delegation in JavaScript?<br><span class="a">A:</span> Attaching a single event listener to a parent element to handle events from its children using event bubbling. Efficient for dynamic elements.</div>
+
+<div class="qa"><span class="q">Q7:</span> How does jQuery AJAX work?<br><span class="a">A:</span> <code>$.ajax()</code> sends HTTP requests asynchronously. Use <code>success</code>/<code>error</code> callbacks. Shorthand: <code>$.get()</code>, <code>$.post()</code>.</div>
+
+<div class="qa"><span class="q">Q8:</span> Explain two-way data binding in AngularJS.<br><span class="a">A:</span> Using <code>ng-model</code>, changes in the view (input) automatically update the model (JS variable), and vice versa. The view and model stay in sync.</div>
+
+<div class="qa"><span class="q">Q9:</span> What are AngularJS directives? Name a few.<br><span class="a">A:</span> Directives extend HTML with custom behavior. Examples: <code>ng-app</code>, <code>ng-controller</code>, <code>ng-model</code>, <code>ng-repeat</code>, <code>ng-click</code>.</div>
+
+<div class="qa"><span class="q">Q10:</span> What is the difference between <code>let</code> and <code>const</code>?<br><span class="a">A:</span> <code>let</code> allows reassignment. <code>const</code> does not (but object properties can still be modified). Both are block-scoped.</div>
+
+<div class="qa"><span class="q">Q11:</span> What is a promise? How is it better than callbacks?<br><span class="a">A:</span> Promise represents an async operation's eventual completion. Avoids callback hell via chaining (<code>.then()</code>, <code>.catch()</code>).</div>
+
+<div class="qa"><span class="q">Q12:</span> What is <code>this</code> keyword in JavaScript?<br><span class="a">A:</span> <code>this</code> refers to the execution context. In a method, it refers to the object. In a function (non-strict), it refers to window. Arrow functions inherit <code>this</code> from enclosing scope.</div>
+</div>
+
+<div class="section" id="videos">
+<h2><span class="num">12</span> YouTube Links</h2>
+<a class="video-link" href="https://youtu.be/W6NZfCO5SIk" target="_blank">JS Beginner Full Course</a>
+<a class="video-link" href="https://youtu.be/lfmg-EJ8gm4" target="_blank">DOM Manipulation</a>
+<a class="video-link" href="https://youtu.be/JjIvF2WwfFc" target="_blank">jQuery Full Tutorial</a>
+<a class="video-link" href="https://youtu.be/1t4qbsfl9E4" target="_blank">AngularJS Tutorial</a>
+<a class="video-link hindi" href="https://youtu.be/hKB-YGF14SY" target="_blank">JS Hindi by Thapa</a>
+<a class="video-link hindi" href="https://youtu.be/mnYpUI0vPPY" target="_blank">jQuery Hindi</a>
+</div>
+
+<div class="section" id="tricks">
+<h2><span class="num">13</span> Tricks to Remember</h2>
+<div class="trick-box">
+<strong>Variable Declarations:</strong> "V for L for C" &#8594; var (old/function), let (block, can change), const (block, constant)
+</div>
+
+<div class="trick-box">
+<strong>Map-Filter-Reduce:</strong>
+<ul>
+<li><strong>Map</strong> = Transform every item (like a factory machine)</li>
+<li><strong>Filter</strong> = Keep items that pass a test</li>
+<li><strong>Reduce</strong> = Boil down to a single value</li>
+</ul>
+</div>
+
+<div class="trick-box">
+<strong>== vs ===:</strong> "Three is strict" &#8594; <code>===</code> checks type + value, <code>==</code> is loose.
+</div>
+
+<div class="trick-box">
+<strong>DOM Selection:</strong> "QC GI" &#8594; <strong>Q</strong>uerySelector (CSS style), <strong>C</strong>lass, <strong>G</strong>etElementBy<strong>I</strong>d
+</div>
+
+<div class="trick-box">
+<strong>Angular Directives:</strong> "ANGEL" &#8594; ng-<strong>A</strong>pp, ng-<strong>N</strong>g-model, ng-repea<strong>t</strong>, ng-sh<strong>ow</strong>, ng-hid<strong>e</strong>, ng-<strong>L</strong>ick
+</div>
+</div>
+
+<div class="section" id="recap">
+<h2><span class="num">14</span> Quick Recap</h2>
+<table>
+<tr><th>Topic</th><th>Key Points</th></tr>
+<tr><td>Data Types</td><td>string, number, boolean, null, undefined, object, symbol</td></tr>
+<tr><td>Declarations</td><td>var (function), let (block), const (block + no reassign)</td></tr>
+<tr><td>Functions</td><td>Declaration, Expression, Arrow, IIFE</td></tr>
+<tr><td>Closures</td><td>Function remembers outer scope; used for data privacy, currying</td></tr>
+<tr><td>Array Methods</td><td>map (transform), filter (select), reduce (accumulate), forEach (iterate)</td></tr>
+<tr><td>DOM</td><td>querySelector, getElementById, addEventListener, innerHTML, classList</td></tr>
+<tr><td>jQuery</td><td>$ selector, .click(), .ajax(), .fadeOut(), .addClass()</td></tr>
+<tr><td>AngularJS</td><td>MVC, ng-app, ng-model (2-way binding), ng-repeat, $scope, DI</td></tr>
+</table>
+</div>
+
+</div>
+</body>
+</html>

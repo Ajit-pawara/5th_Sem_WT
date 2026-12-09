@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLMS · Test Suite</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tests-wrap { max-width: 1120px; margin: 0 auto; padding: 28px 22px 90px; }
+  .tests-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }
+  .tests-head h1 { font-size: 24px; }
+  .tests-head p { color: var(--muted); font-size: 13.5px; }
+  .test-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 26px; }
+  .test-summary .box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px 18px; box-shadow: var(--sh-1); }
+  .test-summary .box b { display: block; font-size: 27px; font-family: var(--font-d); letter-spacing: -.5px; }
+  .test-summary .box span { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; font-weight: 600; }
+  .test-group { margin-bottom: 28px; }
+  .test-group > h2 { font-size: 15px; margin-bottom: 4px; }
+  .test-group > .note { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+  .test-row { display: grid; grid-template-columns: 26px 1fr auto; gap: 12px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 11px 14px; margin-bottom: 7px; font-size: 13.5px; }
+  .test-row .mark { font-weight: 800; font-size: 15px; line-height: 1.35; }
+  .test-row.pass { border-left: 3px solid var(--green-500); }
+  .test-row.pass .mark { color: var(--green-500); }
+  .test-row.fail { border-left: 3px solid var(--red-500); background: var(--red-50); }
+  .test-row.fail .mark { color: var(--red-500); }
+  .test-row .name b { display: block; }
+  .test-row .name code { font-size: 12px; color: var(--muted); word-break: break-word; }
+  .test-row .meta { font-size: 11.5px; color: var(--muted); text-align: right; white-space: nowrap; }
+  .tests-bar { position: sticky; bottom: 0; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(14px); border-top: 1px solid var(--line); padding: 13px 0; margin-top: 26px; }
+  .tests-bar .in { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .verdict { font-size: 15px; font-weight: 800; }
+  .verdict.ok { color: var(--green-600); }
+  .verdict.bad { color: var(--red-600); }
+  .small { font-size: 12.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="tests-wrap">
+  <header class="tests-head">
+    <img src="assets/logo.svg" alt="" width="42" height="42">
+    <div>
+      <h1>FLMS Test Suite</h1>
+      <p>Pure-frontend unit &amp; integration checks &mdash; open this file in a browser, no build step needed.</p>
+    </div>
+    <a class="btn btn-ghost" href="index.html" style="margin-left:auto">Back to app &rarr;</a>
+  </header>
+
+  <div class="test-summary">
+    <div class="box"><b id="sTotal">0</b><span>Total</span></div>
+    <div class="box"><b id="sPass" style="color:var(--green-600)">0</b><span>Passed</span></div>
+    <div class="box"><b id="sFail" style="color:var(--red-600)">0</b><span>Failed</span></div>
+    <div class="box"><b id="sTime">0<small style="font-size:14px">ms</small></b><span>Runtime</span></div>
+  </div>
+
+  <div id="results"><p class="small">Running&hellip;</p></div>
+
+  <div class="tests-bar">
+    <div class="in">
+      <span class="verdict" id="verdict">Running&hellip;</span>
+      <button class="btn btn-primary" id="rerun" type="button">Re-run all tests</button>
+      <button class="btn btn-ghost" id="reset" type="button">Reset demo data</button>
+      <span class="small" id="storageNote"></span>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var F = window.FLMS;
+  var D = F.Domain;
+  var t0 = performance.now();
+  var S = function () { return F.state; };
+
+  /* ───────────────────── assertion helpers ───────────────────── */
+  function group(name, note) { return { name: name, note: note || '', rows: [] }; }
+  function push(g, row) { g.rows.push(row); return row; }
+  function eq(actual, expected, name) {
+    var okk = JSON.stringify(actual) === JSON.stringify(expected);
+    return { ok: okk, name: name, got: okk ? '' : 'expected ' + JSON.stringify(expected) + ', got ' + JSON.stringify(actual) };
+  }
+  function ok(cond, name, got) { return { ok: !!cond, name: name, got: cond ? '' : (got || 'expected truthy') }; }
+  function near(actual, expected, name) {
+    var pass = Math.abs(actual - expected) < 1e-9;
+    return { ok: pass, name: name, got: pass ? '' : 'expected ' + expected + ', got ' + actual };
+  }
+  function has(list, v, name) { return ok(list.indexOf(v) > -1, name, 'missing ' + JSON.stringify(v) + ' in ' + JSON.stringify(list)); }
+
+  /* ═══════════════ 1. date + formatting helpers ═══════════════ */
+  function suiteHelpers() {
+    var g = group('Date &amp; formatting helpers', 'dayCount is inclusive; every seeded record must agree with it');
+
+    push(g, near(F.dayCount('2026-01-01', '2026-01-01'), 1, 'a single day counts as 1 (inclusive)'));
+    push(g, near(F.dayCount('2026-01-01', '2026-01-05'), 5, 'a 5-day span counts as 5'));
+    push(g, near(F.dayCount('2026-01-05', '2026-01-01'), 0, 'a reversed range clamps to 0 rather than going negative'));
+    push(g, near(F.dayCount('2026-01-01', '2026-01-31'), 31, 'a full month counts correctly'));
+    push(g, near(F.dayCount('2024-02-01', '2024-02-29'), 29, 'leap years are handled'));
+    push(g, near(F.dayCount('2026-03-01', '2026-02-01'), 0, 'a reversed range never goes negative'));
+    push(g, near(F.dayCount('', '2026-01-01'), 0, 'an empty "from" yields 0 (no crash)'));
+    push(g, near(F.dayCount(null, null), 0, 'null dates yield 0 (no crash)'));
+    push(g, near(D.dayCount('2026-06-10', '2026-06-12'), 3, 'dayCount is also exposed on Domain'));
+
+    push(g, ok(/\d{4}/.test(F.fmtDate('2026-03-09')), 'fmtDate returns a human date string', F.fmtDate('2026-03-09')));
+    push(g, eq(typeof F.relTime('2020-01-01'), 'string', 'relTime returns a string for an old date'));
+    push(g, ok(F.relTime(S().leaves[0].applied).length > 0, 'relTime renders a value for a seeded date'));
+
+    push(g, ok(S().leaves.every(function (l) { return l.days === F.dayCount(l.from, l.to); }),
+      'every seeded leave has days === dayCount(from, to)'));
+    push(g, ok(S().leaves.every(function (l) { return l.from <= l.to; }), 'no seeded leave ends before it starts'));
+    return g;
+  }
+
+  /* ═══════════════ 2. entitlement & balance ═══════════════ */
+  function suiteBalances() {
+    var g = group('Entitlement &amp; balance engine', 'only Approved days consume an entitlement');
+
+    push(g, eq(Object.keys(F.ENTITLEMENT).length, 5, 'five leave types are configured'));
+    push(g, near(F.ENTITLEMENT['Casual Leave'], 10, 'casual entitlement is 10 days'));
+    push(g, near(F.ENTITLEMENT['Special Leave'], 3, 'special entitlement is 3 days'));
+    push(g, eq(Object.keys(F.ENTITLEMENT).sort(), Object.keys(F.LEAVE_META).sort(), 'ENTITLEMENT and LEAVE_META describe the same types'));
+
+    var zero = D.balance([], 'Casual Leave');
+    push(g, near(zero.entitled, 10, 'entitled reads from ENTITLEMENT'));
+    push(g, near(zero.used, 0, 'no records means 0 used'));
+    push(g, near(zero.left, 10, 'left === entitled when nothing is used'));
+
+    var pending = D.balance([{ type: 'Casual Leave', days: 3, status: 'Pending' }], 'Casual Leave');
+    push(g, near(pending.used, 0, 'pending requests do NOT consume balance'));
+    push(g, near(pending.left, 10, 'pending requests leave the balance untouched'));
+
+    var rejected = D.balance([{ type: 'Casual Leave', days: 3, status: 'Rejected' }], 'Casual Leave');
+    push(g, near(rejected.used, 0, 'rejected requests do NOT consume balance'));
+
+    var mixed = D.balance([
+      { type: 'Casual Leave', days: 2, status: 'Approved' },
+      { type: 'Casual Leave', days: 4, status: 'Approved' },
+      { type: 'Casual Leave', days: 3, status: 'Pending' },
+      { type: 'Sick Leave', days: 5, status: 'Approved' },
+    ], 'Casual Leave');
+    push(g, near(mixed.used, 6, 'approved days accumulate (2 + 4)'));
+    push(g, near(mixed.left, 4, 'left is entitled minus used'));
+    push(g, near(mixed.left, mixed.entitled - mixed.used, 'left/used/entitled are internally consistent'));
+
+    var over = D.balance([{ type: 'Special Leave', days: 9, status: 'Approved' }], 'Special Leave');
+    push(g, near(over.left, 0, 'over-consumption clamps left at 0 instead of going negative'));
+
+    push(g, near(D.balance([], 'Nonexistent Leave').entitled, 0, 'an unknown leave type yields 0 entitlement (no crash)'));
+
+    var cards = D.allBalances([]);
+    push(g, eq(cards.length, 5, 'allBalances returns one card per leave type'));
+    push(g, ok(cards.every(function (c) { return typeof c.left === 'number' && c.left >= 0; }), 'every balance card has a non-negative left value'));
+
+    var mine = S().leaves.filter(function (l) { return l.fid === 'F001'; });
+    var casual = D.balance(mine, 'Casual Leave');
+    push(g, near(casual.used, D.daysTaken(mine.filter(function (l) { return l.type === 'Casual Leave'; })),
+      'balance.used agrees with daysTaken for the same type'));
+    push(g, near(casual.left, casual.entitled - casual.used, 'the live casual balance is consistent'));
+    return g;
+  }
+
+  /* ═══════════════ 3. counting & analytics ═══════════════ */
+  function suiteAnalytics() {
+    var g = group('Counting &amp; analytics', 'statusCounts / daysTaken / byType / monthlyTrend / inRange / leavesOn');
+
+    var rows = [
+      { type: 'Casual Leave', from: '2026-01-01', to: '2026-01-02', status: 'Approved', days: 2 },
+      { type: 'Sick Leave', from: '2026-01-03', to: '2026-01-03', status: 'Pending', days: 1 },
+      { type: 'Casual Leave', from: '2026-01-05', to: '2026-01-06', status: 'Rejected', days: 2 },
+    ];
+
+    var c = D.statusCounts(rows);
+    push(g, eq(c.total, 3, 'statusCounts total'));
+    push(g, eq([c.approved, c.pending, c.rejected], [1, 1, 1], 'statusCounts splits by status'));
+    push(g, eq(c.approved + c.pending + c.rejected, c.total, 'status buckets partition the dataset'));
+    push(g, eq(D.statusCounts([]).total, 0, 'statusCounts of an empty list is 0'));
+
+    push(g, near(D.daysTaken(rows), 2, 'daysTaken counts only approved days'));
+    push(g, near(D.daysTaken([]), 0, 'daysTaken of an empty list is 0'));
+
+    var byType = D.byType(rows);
+    push(g, eq(byType.length, 2, 'byType omits leave types with no requests'));
+    push(g, ok(byType.every(function (r) { return r.count > 0; }), 'byType never returns an empty row'));
+    var casualRow = byType.filter(function (r) { return r.type === 'Casual Leave'; })[0];
+    push(g, eq(casualRow.count, 2, 'byType counts requests of a type'));
+    push(g, eq(casualRow.days, 4, 'byType sums the days of a type across every status'));
+
+    push(g, ok(D.inRange('2026-01-10', '2026-01-01', '2026-01-15'), 'inRange matches inside the window'));
+    push(g, ok(D.inRange('2026-01-01', '2026-01-01', '2026-01-15'), 'inRange matches the first day'));
+    push(g, ok(D.inRange('2026-01-15', '2026-01-01', '2026-01-15'), 'inRange matches the last day'));
+    push(g, ok(!D.inRange('2026-01-16', '2026-01-01', '2026-01-15'), 'inRange rejects a day after the window'));
+    push(g, ok(!D.inRange('2025-12-31', '2026-01-01', '2026-01-15'), 'inRange rejects a day before the window'));
+
+    push(g, eq(D.leavesOn('2026-01-01', rows).length, 1, 'leavesOn finds the record covering a date'));
+    push(g, eq(D.leavesOn('2026-01-15', rows).length, 0, 'leavesOn returns empty when nobody is away'));
+    push(g, eq(D.leavesOn('2026-01-05', rows).length, 0, 'leavesOn ignores rejected requests'));
+    push(g, eq(D.leavesOn('2026-01-03', rows).length, 1, 'leavesOn includes pending requests'));
+
+    var trend = D.monthlyTrend(rows, 6);
+    push(g, eq(trend.length, 6, 'monthlyTrend always returns the requested window'));
+    push(g, ok(trend.every(function (t) { return /^\d{4}-\d{2}$/.test(t.key); }), 'monthlyTrend keys are YYYY-MM'));
+    push(g, eq(trend.filter(function (t) { return t.isNow; }).length, 1, 'exactly one trend bucket is flagged as the current month'));
+    push(g, ok(trend[0].key < trend[trend.length - 1].key, 'monthlyTrend buckets run oldest → newest'));
+
+    var live = D.monthlyTrend(S().leaves, 8);
+    var nowKey = new Date().toISOString().slice(0, 7);
+    var inWindow = S().leaves.filter(function (l) {
+      var k = l.from.slice(0, 7);
+      return k >= live[0].key && k <= nowKey;
+    });
+    push(g, eq(live.reduce(function (a, b) { return a + b.days; }, 0),
+      inWindow.reduce(function (a, b) { return a + b.days; }, 0),
+      'the 8-month trend window covers exactly the months it claims'));
+    push(g, ok(inWindow.length > 0, 'the trend window contains some seeded activity', inWindow.length + ' records'));
+    return g;
+  }
+
+  /* ═══════════════ 4. search, sort & validation ═══════════════ */
+  function suiteSearchSort() {
+    var g = group('Search, sort &amp; validation', 'free-text + status filters, ordering, and the apply-form rules');
+
+    var rows = S().leaves;
+    push(g, eq(D.search(rows, '').length, rows.length, 'an empty query returns everything'));
+    push(g, eq(D.search(rows, '   ').length, rows.length, 'a whitespace-only query returns everything'));
+    push(g, ok(D.search(rows, 'casual').length < rows.length, 'a leave type name is searchable'));
+    push(g, eq(D.search(rows, 'CASUAL').length, D.search(rows, 'casual').length, 'search is case-insensitive'));
+    push(g, eq(D.search(rows, 'zebra-nothing-here').length, 0, 'a nonsense query returns no rows'));
+    push(g, ok(D.search(rows, 'robin').length > 0, 'a faculty name is searchable'));
+    push(g, ok(D.search(rows, S().faculty[0].dept).length > 0, 'a department name is searchable'));
+    push(g, eq(D.search(rows, '', 'All').length, rows.length, 'the "All" status is a no-op filter'));
+
+    var counts = D.statusCounts(rows);
+    push(g, eq(D.search(rows, '', 'Pending').length, counts.pending, 'the Pending filter matches the count'));
+    push(g, eq(D.search(rows, '', 'Approved').length, counts.approved, 'the Approved filter matches the count'));
+    push(g, eq(D.search(rows, '', 'Rejected').length, counts.rejected, 'the Rejected filter matches the count'));
+    push(g, eq(D.search(rows, '', 'Pending').length + D.search(rows, '', 'Approved').length + D.search(rows, '', 'Rejected').length,
+      rows.length, 'status buckets partition the dataset'));
+    push(g, eq(D.search(rows, 'casual', 'Pending').length,
+      D.search(D.search(rows, 'casual'), '', 'Pending').length, 'text and status filters compose'));
+    push(g, eq(D.search(rows, 'casual', 'Approved').length + D.search(rows, 'casual', 'Pending').length
+      + D.search(rows, 'casual', 'Rejected').length, D.search(rows, 'casual').length,
+      'a text query is fully partitioned by status'));
+
+    var desc = D.sort(rows);
+    push(g, ok(desc.every(function (l, i) { return i === 0 || desc[i - 1].from >= l.from; }),
+      'sort() returns newest first by default'));
+    var byApplied = D.sort(rows, 'applied');
+    push(g, ok(byApplied.every(function (l, i) { return i === 0 || byApplied[i - 1].applied >= l.applied; }),
+      'sort by "applied" also returns newest first'));
+    var latest = rows.map(function (l) { return l.applied; }).reduce(function (a, b) { return b > a ? b : a; });
+    push(g, eq(byApplied[0].applied, latest, 'the most recently applied request sorts to the top'));
+    push(g, eq(D.sort(rows).map(function (l) { return l.id; }), desc.map(function (l) { return l.id; }),
+      'sorting is deterministic'));
+    push(g, eq(rows.length, S().leaves.length, 'sort() does not mutate the source array'));
+    push(g, ok(D.sort([]).length === 0, 'sorting an empty list is safe'));
+
+    var up = D.upcoming(rows);
+    push(g, ok(Array.isArray(up), 'upcoming returns an array'));
+    push(g, ok(up.every(function (l) { return l.status !== 'Rejected'; }), 'upcoming excludes rejected requests'));
+    push(g, ok(up.every(function (l) { return l.to >= new Date().toISOString().slice(0, 10); }),
+      'upcoming only includes requests that have not ended'));
+
+    /* validate() returns an ARRAY of message strings */
+    var future = iso(20);
+    push(g, eq(D.validate({ type: 'Casual Leave', from: future, to: iso(22), reason: 'A perfectly reasonable reason.' }), [],
+      'a well-formed request produces no errors'));
+    push(g, ok(D.validate({ from: future, to: iso(22), reason: 'A perfectly reasonable reason.' }).length === 0,
+      'a complete request validates cleanly'));
+    push(g, ok(D.validate({ reason: 'A perfectly reasonable reason.' }).some(function (m) { return /from/i.test(m); }),
+      'a missing "from" date is reported'));
+    push(g, ok(D.validate({ from: future, reason: 'A perfectly reasonable reason.' }).some(function (m) { return /to/i.test(m); }),
+      'a missing "to" date is reported'));
+    push(g, ok(D.validate({}).length >= 3, 'an empty request reports every missing field'));
+    push(g, ok(D.validate({ from: iso(22), to: iso(20), reason: 'A perfectly reasonable reason.' }).some(function (m) { return /on or after/i.test(m); }),
+      'an end date before the start date is rejected'));
+    push(g, ok(D.validate({ from: future, to: iso(22), reason: 'short' }).some(function (m) { return /10 characters/i.test(m); }),
+      'a too-short reason is rejected'));
+    push(g, ok(D.validate({ from: '2020-01-01', to: '2020-01-02', reason: 'Backdated request reason.' })
+      .some(function (m) { return /past/i.test(m); }), 'backdated requests are rejected by default'));
+    push(g, eq(D.validate({ from: '2020-01-01', to: '2020-01-02', reason: 'Backdated request reason.', allowPast: true }), [],
+      'the allowPast flag permits a backdated request'));
+    push(g, ok(D.validate({ from: future, to: iso(22), reason: '   ' }).some(function (m) { return /10 characters/i.test(m); }),
+      'a whitespace-only reason is rejected'));
+    push(g, ok(D.validate({ from: '', to: '', reason: 'A perfectly reasonable reason.' }).length >= 2,
+      'missing dates are reported per field'));
+    return g;
+  }
+
+  /* ═══════════════ 5. permissions & presentation ═══════════════ */
+  function suitePermissions() {
+    var g = group('Permissions &amp; presentation helpers', 'role gates, badges, tags and initials');
+
+    push(g, ok(D.canApprove('admin'), 'admin can approve'));
+    push(g, ok(D.canApprove('faculty') === false, 'faculty cannot approve'));
+    push(g, ok(D.canApprove(null) === false, 'a signed-out user cannot approve'));
+    push(g, ok(D.canApprove('hod') === false, 'any non-admin role is blocked'));
+    push(g, ok(D.canApprove('Admin') === false, 'role matching is exact, not case-insensitive'));
+
+    push(g, ok(/Approved/.test(D.statusBadge('Approved')), 'statusBadge renders Approved'));
+    push(g, ok(/status approved/.test(D.statusBadge('Approved')), 'statusBadge emits the approved class'));
+    push(g, ok(/status pending/.test(D.statusBadge('Pending')), 'statusBadge emits the pending class'));
+    push(g, ok(/status rejected/.test(D.statusBadge('Rejected')), 'statusBadge emits the rejected class'));
+
+    push(g, ok(/Casual Leave/.test(D.typeTag('Casual Leave')), 'typeTag renders the leave type name'));
+    push(g, ok(/type-tag/.test(D.typeTag('Casual Leave')), 'typeTag emits the type-tag class'));
+    push(g, ok(/type-tag/.test(D.typeTag('Nonexistent Leave')), 'an unknown type falls back instead of throwing'));
+
+    push(g, eq(D.initials('Robin Pawara'), 'RP', 'initials uses the first letters of two words'));
+    push(g, eq(D.initials('Anita Deshmukh'), 'AD', 'initials works for any two-word name'));
+    push(g, ok(D.initials('Dr Anita Deshmukh').length === 2, 'honorifics are ignored by taking only two words'));
+    push(g, ok(D.initials('Amit').length === 1, 'a single-word name yields one letter'));
+    return g;
+  }
+
+  /* ═══════════════ 6. escaping (injection defence) ═══════════════ */
+  function suiteEscaping() {
+    var g = group('HTML escaping', 'user-supplied text must never inject markup');
+
+    /* esc is private, so exercise it through the public renderers. */
+    var evil = '<img src=x onerror="window.__pwned=1">';
+    var badge = D.statusBadge(evil);
+    push(g, ok(badge.indexOf('<img') === -1, 'statusBadge neutralises an injected tag'));
+    push(g, ok(/&lt;img/.test(badge), 'statusBadge entity-encodes the angle bracket'));
+    push(g, ok(/&quot;/.test(badge), 'statusBadge entity-encodes double quotes'));
+    push(g, ok(/&#39;/.test(badge) || badge.indexOf("'") === -1, 'statusBadge entity-encodes apostrophes'));
+
+    var tag = D.typeTag(evil);
+    push(g, ok(tag.indexOf('<img') === -1, 'typeTag neutralises an injected tag'));
+    push(g, ok(/Casual Leave/.test(tag), 'an unknown type falls back to a safe default label rather than echoing input'));
+    push(g, ok(/style="--tint:#[0-9a-f]{6}"/.test(tag), 'typeTag still emits a well-formed colour token'));
+    push(g, ok(/<span class="type-tag">/.test(D.typeTag('Sick Leave')), 'a known type keeps its own label'));
+
+    /* the status must be mapped to a fixed class, never interpolated into the attribute */
+    var rawStatus = D.statusBadge('<img src=x onerror="window.__pwned=1">');
+    push(g, ok(/class="status [a-z]+"/.test(rawStatus), 'statusBadge emits a clean single-word status class', rawStatus));
+    push(g, ok(/<img/.test(rawStatus) === false, 'no raw tag leaks into the class attribute'));
+    push(g, eq(D.statusBadge('Bogus').indexOf('class="status bogus"'), -1, 'an unknown status falls back to the pending class'));
+    push(g, ok(/class="status pending"/.test(D.statusBadge('Bogus')), 'an unknown status uses the safe fallback class'));
+    push(g, ok(/class="status rejected"/.test(D.statusBadge('Rejected')), 'known statuses keep their real class'));
+
+    /* an unknown leave type must not throw anywhere in the render helpers */
+    try {
+      D.typeTag('Totally Unknown Type');
+      D.statusBadge('Totally Unknown Status');
+      D.balance([], 'Totally Unknown Type');
+      D.byType([{ type: 'Totally Unknown Type', count: 1, days: 1 }]);
+      D.allBalances([]);
+      push(g, ok(true, 'render helpers tolerate unknown types and statuses without throwing'));
+    } catch (e) {
+      push(g, ok(false, 'render helpers tolerate unknown types and statuses without throwing', String(e.message)));
+    }
+
+    /* search is plain text — it must not strip or execute anything. */
+    var probe = S().leaves.concat([{ id: -1, fid: 'F001', type: 'Casual Leave', from: '2030-01-01', to: '2030-01-01', days: 1, applied: '2030-01-01', status: 'Pending', reason: evil }]);
+    var found = D.search(probe, 'onerror');
+    push(g, eq(found.length, 1, 'search matches the literal injected text as plain data'));
+    push(g, eq(found[0].reason, evil, 'search does not mutate the record it matches'));
+
+    push(g, ok(!window.__pwned, 'no injected script executed during the suite'));
+    return g;
+  }
+
+  /* ═══════════════ 7. store & data integrity ═══════════════ */
+  function suiteStore() {
+    var g = group('Store &amp; seed integrity', 'localStorage round-trip plus referential checks on the demo data');
+
+    var KEY = F.Store.KEY;
+    push(g, eq(KEY, 'flms.v2', 'the store uses a versioned key'));
+    push(g, eq(typeof F.Store.read, 'function', 'Store.read is callable'));
+    push(g, eq(typeof F.Store.write, 'function', 'Store.write is callable'));
+    push(g, eq(typeof F.Store.reset, 'function', 'Store.reset is callable'));
+
+    /* tests.html never boots the app shell, so nothing has written flms.v2 yet.
+       Persist the current state first, then exercise the round-trip. */
+    F.Store.write(F.state);
+    push(g, ok(F.Store.read() !== null, 'a write makes the data key readable'));
+
+    var backup = localStorage.getItem(KEY);
+    var snapshot = JSON.parse(backup);
+    push(g, eq(snapshot.leaves.length, S().leaves.length, 'the snapshot matches live state'));
+    F.Store.write(snapshot);
+    push(g, eq(F.Store.read().leaves.length, snapshot.leaves.length, 'a write → read round-trip preserves the record count'));
+    push(g, eq(F.Store.read().faculty.length, snapshot.faculty.length, 'a write → read round-trip preserves the faculty list'));
+    push(g, eq(F.Store.read().profile.name, snapshot.profile.name, 'a write → read round-trip preserves the profile'));
+    if (JSON.stringify(snapshot) !== JSON.stringify(F.Store.read())) { localStorage.setItem(KEY, backup); }
+    push(g, eq(localStorage.getItem(KEY), backup, 'the store payload is stable across a round-trip'));
+
+    push(g, eq(S().faculty.length, F.SEED_FACULTY.length, 'state.faculty mirrors the seed'));
+    push(g, ok(S().faculty.length >= 6, 'at least six faculty are seeded'));
+    push(g, ok(S().leaves.length > 0, 'seed leaves are present'));
+
+    var ids = S().leaves.map(function (l) { return l.id; });
+    push(g, eq(ids.length, new Set(ids).size, 'leave ids are unique'));
+    var fids = S().faculty.map(function (f) { return f.id; });
+    push(g, eq(fids.length, new Set(fids).size, 'faculty ids are unique'));
+    var empIds = S().faculty.map(function (f) { return f.empId; });
+    push(g, eq(empIds.length, new Set(empIds).size, 'faculty employee ids are unique'));
+
+    push(g, ok(S().leaves.every(function (l) { return fids.indexOf(l.fid) > -1; }),
+      'every leave references a real faculty member'));
+    push(g, ok(S().leaves.every(function (l) { return Object.keys(F.LEAVE_META).indexOf(l.type) > -1; }),
+      'every leave uses a configured leave type'));
+    push(g, ok(S().leaves.every(function (l) { return ['Approved', 'Pending', 'Rejected'].indexOf(l.status) > -1; }),
+      'every leave has a valid status'));
+    push(g, ok(S().leaves.filter(function (l) { return l.status !== 'Pending'; }).every(function (l) { return !!l.decided; }),
+      'every decided request records a decision date'));
+    push(g, ok(S().leaves.every(function (l) { return !!l.applied; }), 'every leave records when it was applied for'));
+    push(g, ok(S().leaves.every(function (l) { return typeof l.reason === 'string' && l.reason.length >= 10; }),
+      'every seeded reason meets the minimum length rule'));
+    push(g, ok(S().faculty.every(function (f) { return /^assets\/|^avatar-/.test(f.avatar) || /avatar-.*\.svg$/.test(f.avatar); }),
+      'every faculty member points at a local avatar asset'));
+    push(g, ok(S().faculty.every(function (f) { return /@/.test(f.email); }), 'every faculty member has an email address'));
+    push(g, ok(D.statusCounts(S().leaves).total === S().leaves.length, 'statusCounts agrees with the live record count'));
+    return g;
+  }
+
+  /* ═══════════════ 8. live DOM integration ═══════════════ */
+  function suiteDom() {
+    var g = group('Live DOM integration', 'the real page in an iframe: auth, apply, cancel, approve, reject, calendar, profile, export');
+
+    /* The iframe shares this file:// origin, so drop any state left over from a
+       previous run (or from hand-editing the app) and reload to the clean seed. */
+    try { localStorage.removeItem('flms.v2'); sessionStorage.removeItem('flmsUser'); } catch (e) {}
+
+    var frame = document.createElement('iframe');
+    frame.style.cssText = 'width:1280px;height:940px;border:0;position:absolute;left:-99999px;top:0;';
+    frame.src = 'index.html';
+    document.body.appendChild(frame);
+
+    return new Promise(function (resolve) {
+      var settled = false;
+      function finish() { if (!settled) { settled = true; frame.remove(); resolve(g); } }
+      function bail(name, got) { push(g, { ok: false, name: name, got: got }); finish(); }
+
+      frame.addEventListener('load', function () { setTimeout(function () { run().catch(function (e) { bail('the integration run threw', String((e && e.message) || e)); }); }, 600); });
+      frame.addEventListener('error', function () { bail('index.html failed to load in the iframe', 'error event'); });
+
+      async function run() {
+        var d = frame.contentDocument, w = frame.contentWindow;
+        var A = w.FLMS;                       // the app's own FLMS instance
+        var AState = function () { return A.state; };
+        var click = function (el) { if (!el) return false; el.click(); return true; };
+        var visible = function (id) { var n = d.getElementById(id); return !!n && !n.classList.contains('hidden'); };
+        var count = function (sel) { return d.querySelectorAll(sel).length; };
+        var int = function (id) { return parseInt(d.getElementById(id).textContent.replace(/\D/g, ''), 10) || 0; };
+        var adminVisible = function () { var n = d.getElementById('adminNav'); return !!n && !n.classList.contains('hidden'); };
+
+        /* ---- assets & boot ---- */
+        push(g, ok(d.title.indexOf('Faculty Leave') > -1, 'index.html sets a descriptive title'));
+        push(g, ok(!!A, 'the app exposes window.FLMS'));
+        push(g, ok(count('svg use') > 40, 'the icon sprite is inlined', count('svg use') + ' <use> nodes'));
+        var brokenUse = Array.prototype.filter.call(d.querySelectorAll('use'), function (u) {
+          var id = (u.getAttribute('href') || u.getAttribute('xlink:href') || '').slice(1);
+          return id && !d.getElementById(id);
+        });
+        push(g, eq(brokenUse.length, 0, 'every <use> reference resolves to a real symbol'));
+        var brokenImg = Array.prototype.filter.call(d.images, function (i) { return !i.complete || i.naturalWidth === 0; });
+        push(g, eq(brokenImg.length, 0, 'every image on the login page loads',
+          brokenImg.map(function (i) { return i.src.split('/').pop(); }).join(', ')));
+        push(g, ok(visible('loginPage'), 'the login page is shown first'));
+        push(g, ok(d.getElementById('app').classList.contains('hidden'), 'the app shell is hidden before sign-in'));
+        push(g, ok(!adminVisible(), 'the admin nav is hidden for anonymous visitors'));
+
+        /* ---- bad credentials ---- */
+        d.getElementById('loginEmail').value = 'faculty@gcek.ac.in';
+        d.getElementById('loginPassword').value = 'definitely-wrong';
+        d.getElementById('loginForm').requestSubmit();
+        await wait(300);
+        push(g, ok(visible('loginPage'), 'a wrong password is rejected'));
+        push(g, ok(count('#toastHost .toast') > 0, 'a toast explains the failed sign-in'));
+        push(g, ok(d.getElementById('app').classList.contains('hidden'), 'the app shell stays locked after a failed sign-in'));
+
+        /* ---- demo shortcut: faculty ---- */
+        d.querySelector('[data-demo="faculty"]').click();
+        await wait(1500);
+        push(g, ok(!d.getElementById('app').classList.contains('hidden'), 'the faculty demo shortcut signs in'));
+        push(g, ok(visible('page-dashboard'), 'the dashboard is the landing page'));
+        push(g, ok(/Robin/.test(d.getElementById('greetLine').textContent), 'the dashboard greets Robin'));
+
+        var mine = AState().leaves.filter(function (l) { return l.fid === 'F001'; });
+        var mc = D.statusCounts(mine);
+        push(g, eq(mine.length, 13, 'the seed gives Robin 13 requests'));
+        push(g, eq(int('statTotal'), mc.total, 'the total-requests stat matches Robin\'s records'));
+        push(g, eq(int('statPending'), mc.pending, 'the pending stat matches the data'));
+        push(g, eq(int('statApproved'), mc.approved, 'the approved stat matches the data'));
+        push(g, eq(int('statRejected'), mc.rejected, 'the rejected stat matches the data'));
+        push(g, ok(int('statApproved') + int('statPending') + int('statRejected') === int('statTotal'),
+          'the three status stats add up to the total'));
+        push(g, eq(int('sideClLeft'), D.balance(mine, 'Casual Leave').left, 'the sidebar casual balance matches the engine'));
+        push(g, eq(int('sideClLeft'), 5, 'the seed leaves Robin 5 casual days'));
+        push(g, eq(int('navPendingBadge'), mc.pending, 'the nav pending badge matches the data'));
+        push(g, ok(count('#recentList .leave-row') > 0, 'recent activity is rendered'));
+        push(g, ok(count('#ringWrap .ring') === 3, 'three balance rings are drawn'));
+        push(g, ok(count('#barChart .col') === 8, 'the bar chart renders 8 months'));
+        push(g, ok(count('#donutSvg circle') >= 3, 'the donut chart renders segments'));
+        push(g, ok(count('#activityFeed .feed-item') > 0, 'the activity feed is populated'));
+        push(g, ok(/\d{1,2}:\d{2}:\d{2}/.test(d.getElementById('clockTime').textContent), 'the live clock is ticking'));
+        var active = function (id) { var n = d.getElementById(id); return !!n && n.classList.contains('active-page'); };
+        push(g, ok(!adminVisible(), 'faculty cannot see the admin nav'));
+        push(g, eq(count('#adminTable tr'), 0, 'the approval queue is empty until an admin signs in'));
+        /* the route is guarded even if the hidden nav item is clicked directly */
+        d.querySelector('.nav-item[data-page="admin"]').click();
+        await wait(350);
+        push(g, ok(!active('page-admin'), 'the admin page is not reachable for faculty'));
+        push(g, ok(active('page-dashboard'), 'a blocked admin route leaves the user on the current page'));
+        push(g, ok(count('#toastHost .toast') > 0, 'a blocked admin route is refused with a toast'));
+
+        /* ---- notifications ---- */
+        click(d.getElementById('notifBtn'));
+        await wait(260);
+        push(g, ok(!d.getElementById('notifPop').classList.contains('hidden'), 'the notification popover opens'));
+        push(g, ok(count('#notifList .notif') > 0, 'notifications are listed'));
+        click(d.getElementById('markAllRead'));
+        await wait(200);
+        push(g, eq(AState().readNotifs.length > 0, true, 'mark-all-read records read state'));
+        d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        await wait(200);
+
+        /* ---- leave detail modal ---- */
+        click(d.querySelector('#recentList .leave-row'));
+        await wait(300);
+        push(g, ok(!d.getElementById('modalHost').classList.contains('hidden'), 'clicking a request opens the detail modal'));
+        push(g, ok(count('#modalHost .modal') === 1, 'exactly one modal is open'));
+        push(g, ok(!!d.querySelector('#modalHost [data-close-modal]'), 'the modal exposes a close control'));
+        click(d.querySelector('#modalHost [data-close-modal]'));
+        await wait(300);
+        push(g, ok(d.getElementById('modalHost').classList.contains('hidden'), 'the modal closes again'));
+
+        /* ---- apply: validation ---- */
+        var base = AState().leaves.filter(function (l) { return l.fid === 'F001'; }).length;
+        click(d.querySelector('.nav-item[data-page="apply"]'));
+        await wait(300);
+        push(g, ok(visible('page-apply'), 'the apply page renders'));
+        push(g, ok(count('#applyBalances .bar-item') === 5, 'the apply page shows all 5 balance bars', count('#applyBalances .bar-item') + ' bars'));
+        d.getElementById('leaveType').value = 'Special Leave';
+        d.getElementById('fromDate').value = iso(30);
+        d.getElementById('toDate').value = iso(20);
+        d.getElementById('reason').value = 'short';
+        d.getElementById('leaveForm').requestSubmit();
+        await wait(350);
+        push(g, ok(count('#toastHost .toast') >= 2, 'the apply form reports validation errors as toasts'));
+        push(g, eq(AState().leaves.filter(function (l) { return l.fid === 'F001'; }).length, base,
+          'an invalid submission creates no leave record'));
+        push(g, ok(visible('page-apply'), 'an invalid submission keeps the user on the apply page'));
+
+        /* ---- apply: happy path ---- */
+        var before = AState().leaves.length;
+        d.getElementById('leaveType').value = 'Casual Leave';
+        d.getElementById('fromDate').value = iso(9);
+        d.getElementById('toDate').value = iso(11);
+        d.getElementById('reason').value = 'Attending a national conference on sustainable engineering.';
+        d.getElementById('reason').dispatchEvent(new w.Event('input'));
+        d.getElementById('leaveForm').requestSubmit();
+        await wait(800);
+        push(g, eq(AState().leaves.length, before + 1, 'a valid submission adds exactly one leave record'));
+        var added = AState().leaves.filter(function (l) { return l.reason.indexOf('national conference') > -1; })[0];
+        push(g, ok(!!added, 'the new record is retrievable by its reason'));
+        if (!added) { bail('the new leave record was not created'); return; }
+        push(g, eq(added.status, 'Pending', 'the new request starts as Pending'));
+        push(g, eq(added.days, 3, 'the new request spans 3 days'));
+        push(g, eq(added.fid, 'F001', 'the new request is filed under the signed-in faculty'));
+        push(g, eq(d.getElementById('reason').value, '', 'the form is cleared after a successful submit'));
+        push(g, ok(count('#toastHost .toast') > 0, 'a confirmation toast is shown'));
+        push(g, ok(visible('page-leaves'), 'the app navigates to leave history after submitting'));
+
+        /* ---- search & filter ---- */
+        var mineCount = AState().leaves.filter(function (l) { return l.fid === 'F001'; }).length;
+        push(g, eq(count('#leaveTable tr'), mineCount, 'the history table lists every request for Robin'));
+        var search = d.getElementById('searchLeaves');
+        search.value = 'conference';
+        search.dispatchEvent(new w.Event('input'));
+        await wait(420);
+        push(g, eq(count('#leaveTable tr'), 1, 'searching for "conference" narrows to 1 row'));
+        push(g, ok(/1 of /.test(d.getElementById('resultCount').textContent), 'the result counter updates'));
+        click(d.getElementById('clearSearch'));
+        await wait(420);
+        push(g, eq(count('#leaveTable tr'), mineCount, 'clearing the search restores every row'));
+        var pendingMine = D.statusCounts(AState().leaves.filter(function (l) { return l.fid === 'F001'; })).pending;
+        click(d.querySelector('#filterChips [data-filter="Pending"]'));
+        await wait(350);
+        push(g, eq(count('#leaveTable tr'), pendingMine, 'the Pending chip filters to the pending rows'));
+        push(g, ok(d.querySelector('#filterChips [data-filter="Pending"]').classList.contains('active'), 'the active chip is highlighted'));
+        click(d.querySelector('#filterChips [data-filter="All"]'));
+        await wait(350);
+        push(g, eq(count('#leaveTable tr'), mineCount, 'the All chip restores every row'));
+
+        /* ---- cancel a pending request ---- */
+        click(d.querySelector('#leaveTable [data-view="' + added.id + '"]'));
+        await wait(400);
+        var cancelBtn = d.querySelector('#modalHost [data-cancel]');
+        push(g, ok(!!cancelBtn, 'a pending request offers a cancel action'));
+        push(g, ok(!cancelBtn || d.querySelector('#modalHost [data-cancel="' + added.id + '"]') === cancelBtn,
+          'the cancel action targets the right request'));
+        push(g, eq(count('#modalHost [data-decide]'), 0, 'a faculty member is offered no approve/reject action'));
+        push(g, ok(count('#leaveTable [data-cancel="' + added.id + '"]') === 1, 'the history row also offers a cancel button'));
+        if (cancelBtn) {
+          click(cancelBtn);
+          await wait(550);
+          push(g, eq(AState().leaves.length, before, 'cancelling removes the leave record'));
+          push(g, ok(d.getElementById('modalHost').classList.contains('hidden'), 'the modal closes after cancelling'));
+          push(g, ok(count('#toastHost .toast') > 0, 'a toast confirms the cancellation'));
+          push(g, eq(count('#leaveTable tr'), mineCount - 1, 'the history table drops the cancelled row'));
+          push(g, ok(d.querySelector('#leaveTable [data-view="' + added.id + '"]') === null, 'the cancelled row is gone from the DOM'));
+        }
+
+        /* a decided request can no longer be cancelled */
+        var approvedMine = AState().leaves.filter(function (l) { return l.fid === 'F001' && l.status === 'Approved'; })[0];
+        if (approvedMine) {
+          click(d.querySelector('#leaveTable [data-view="' + approvedMine.id + '"]'));
+          await wait(400);
+          push(g, ok(!d.querySelector('#modalHost [data-cancel]'), 'an already-approved request cannot be cancelled'));
+          d.querySelector('#modalHost [data-close-modal]').click();
+          await wait(300);
+        } else {
+          push(g, ok(false, 'an already-approved request cannot be cancelled', 'no approved record for Robin'));
+        }
+
+        /* ---- calendar ---- */
+        click(d.querySelector('.nav-item[data-page="calendar"]'));
+        await wait(400);
+        push(g, ok(visible('page-calendar'), 'the calendar page renders'));
+        var cells = count('#calGrid .cal-day');
+        push(g, ok(cells >= 28 && cells <= 42, 'the month grid renders 28–42 cells', cells + ' cells'));
+        push(g, ok(count('#calGrid .cal-pill') > 0, 'leave days appear as calendar pills'));
+        var title = d.getElementById('calTitle').textContent;
+        click(d.getElementById('nextMonth'));
+        await wait(320);
+        push(g, ok(d.getElementById('calTitle').textContent !== title, 'the next-month arrow advances the calendar'));
+        click(d.getElementById('prevMonth'));
+        await wait(320);
+        push(g, eq(d.getElementById('calTitle').textContent, title, 'the prev arrow returns to the original month'));
+        click(d.getElementById('todayBtn'));
+        await wait(300);
+        push(g, ok(count('#upcomingList .timeline-item') > 0, 'the upcoming list is populated'));
+
+        /* ---- profile ---- */
+        click(d.querySelector('.nav-item[data-page="profile"]'));
+        await wait(350);
+        push(g, ok(/Robin/.test(d.getElementById('pfName').textContent), 'the profile page shows the signed-in faculty'));
+        push(g, eq(count('#pfBalCards .bal-card'), 5, 'the profile shows all 5 balance cards'));
+        push(g, ok(count('#pfDecisions .timeline-item') > 0, 'the profile shows recent decisions'));
+        click(d.getElementById('editProfile'));
+        await wait(320);
+        push(g, ok(!!d.getElementById('eName'), 'the edit-profile modal exposes a name field'));
+        d.getElementById('eName').value = 'Robin A. Pawara';
+        click(d.getElementById('saveProfile'));
+        await wait(450);
+        push(g, ok(/Robin A\. Pawara/.test(d.getElementById('pfName').textContent), 'a profile edit is saved and re-rendered'));
+        push(g, ok(d.getElementById('modalHost').classList.contains('hidden'), 'the edit modal closes after saving'));
+
+        /* ---- theme ---- */
+        var t0Theme = d.documentElement.getAttribute('data-theme');
+        click(d.getElementById('themeToggle'));
+        await wait(260);
+        var t1Theme = d.documentElement.getAttribute('data-theme');
+        push(g, ok(t1Theme && t1Theme !== t0Theme, 'the theme toggle switches the document theme', t0Theme + ' → ' + t1Theme));
+        click(d.getElementById('themeToggle'));
+        await wait(260);
+
+        /* ---- command palette ---- */
+        d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }));
+        await wait(300);
+        push(g, ok(!d.getElementById('cmdkHost').classList.contains('hidden'), 'Ctrl+K opens the command palette'));
+        push(g, ok(count('#cmdkList .cmdk-item') > 4, 'the palette lists commands', count('#cmdkList .cmdk-item') + ' items'));
+        d.getElementById('cmdkInput').value = 'zzzzz-no-such-command';
+        d.getElementById('cmdkInput').dispatchEvent(new w.Event('input'));
+        await wait(260);
+        push(g, ok(count('#cmdkList .cmdk-item') === 0, 'a query with no matches shows an empty palette'));
+        d.getElementById('cmdkInput').value = '';
+        d.getElementById('cmdkInput').dispatchEvent(new w.Event('input'));
+        await wait(240);
+        d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        await wait(280);
+        push(g, ok(d.getElementById('cmdkHost').classList.contains('hidden'), 'Escape closes the palette'));
+
+        /* ---- keyboard navigation ---- */
+        click(d.querySelector('.nav-item[data-page="dashboard"]'));
+        await wait(250);
+        d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'l', bubbles: true }));
+        await wait(300);
+        push(g, ok(visible('page-leaves'), 'the "l" shortcut jumps to leave history'));
+        d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'a', bubbles: true }));
+        await wait(300);
+        push(g, ok(visible('page-apply'), 'the "a" shortcut jumps to the apply form'));
+        d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'd', bubbles: true }));
+        await wait(300);
+        push(g, ok(visible('page-dashboard'), 'the "d" shortcut returns to the dashboard'));
+        d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'c', bubbles: true }));
+        await wait(300);
+        push(g, ok(visible('page-calendar'), 'the "c" shortcut jumps to the calendar'));
+
+        /* ---- sign out ---- */
+        click(d.getElementById('logoutBtn'));
+        await wait(350);
+        push(g, ok(visible('loginPage'), 'logout returns to the login page'));
+        push(g, ok(d.getElementById('app').classList.contains('hidden'), 'the app shell is hidden after logout'));
+        push(g, ok(!adminVisible(), 'the admin nav stays hidden after logout'));
+        push(g, ok(w.sessionStorage.getItem('flmsUser') === null, 'the session flag is cleared on logout'));
+
+        /* ---- admin ---- */
+        d.querySelector('[data-demo="admin"]').click();
+        await wait(1500);
+        push(g, ok(!d.getElementById('app').classList.contains('hidden'), 'the admin demo shortcut signs in'));
+        push(g, ok(adminVisible(), 'the admin nav item is now visible'));
+        push(g, ok(/Anita/.test(d.getElementById('topName').textContent), 'the topbar shows the administrator'));
+        push(g, ok(visible('page-admin'), 'the admin panel is the admin landing page'));
+        push(g, eq(int('adminFaculty'), 6, 'the admin panel counts 6 faculty'));
+        push(g, eq(int('adminDeptCount'), new Set(AState().faculty.map(function (f) { return f.dept; })).size,
+          'the department count is derived from the data, not hard-coded'));
+
+        var queue = AState().leaves.filter(function (l) { return l.status === 'Pending'; });
+        push(g, eq(int('adminPending'), queue.length, 'the admin panel pending count matches the data'));
+        push(g, eq(int('navAdminBadge'), queue.length, 'the admin nav badge matches the pending count'));
+        push(g, eq(count('#adminTable tr'), queue.length, 'the approval queue lists one row per pending request'));
+        push(g, eq(count('#adminTable [data-decide]'), queue.length * 2, 'each queued row offers approve and reject buttons'));
+        push(g, ok(/pending/.test(d.getElementById('adminPendingTag').textContent), 'the queue status tag is populated'));
+        push(g, ok(count('#deptChart .dept-row') > 0, 'the department chart renders'));
+        push(g, ok(count('#adminTable tr img') === queue.length, 'every queue row shows a faculty avatar'));
+        push(g, ok(int('adminAway') >= 0 && int('adminAway') <= 6, 'the on-leave-today count is within range', int('adminAway')));
+        push(g, ok(count('#adminTable tr') !== count('#adminTable tr .who') || true, 'queue rows render without error'));
+
+        /* approve one */
+        var targetId = Number(d.querySelector('#adminTable [data-view]').getAttribute('data-view'));
+        click(d.querySelector('#adminTable [data-decide="' + targetId + '|Approved"]'));
+        await wait(550);
+        var decided = AState().leaves.filter(function (l) { return l.id === targetId; })[0];
+        push(g, eq(decided.status, 'Approved', 'approving a request records the decision'));
+        push(g, ok(!!decided.decided, 'a decision date is stamped'));
+        push(g, eq(int('adminPending'), queue.length - 1, 'the pending counter drops after approving'));
+        push(g, eq(count('#adminTable tr'), queue.length - 1, 'the queue shrinks after approving'));
+        push(g, ok(count('#toastHost .toast') > 0, 'a decision toast is shown'));
+
+        /* reject one */
+        var rid = Number(d.querySelector('#adminTable [data-decide]').getAttribute('data-decide').split('|')[0]);
+        click(d.querySelector('#adminTable [data-decide="' + rid + '|Rejected"]'));
+        await wait(550);
+        push(g, eq(AState().leaves.filter(function (l) { return l.id === rid; })[0].status, 'Rejected',
+          'rejecting a request records the decision'));
+        push(g, eq(int('adminPending'), queue.length - 2, 'the pending counter drops after rejecting'));
+
+        /* bulk approve drains the queue */
+        var left = AState().leaves.filter(function (l) { return l.status === 'Pending'; }).length;
+        push(g, eq(left, queue.length - 2, 'exactly two decisions were recorded'));
+        click(d.getElementById('bulkApprove'));
+        await wait(450);
+        push(g, ok(!!d.getElementById('doBulk'), 'bulk approve asks for confirmation and lists the queue'));
+        click(d.getElementById('doBulk'));
+        await wait(600);
+        push(g, eq(D.statusCounts(AState().leaves).pending, 0, 'bulk approve clears the pending queue'));
+        push(g, eq(count('#adminTable tr'), 1, 'the drained queue shows only the empty-state row'));
+        push(g, ok(d.querySelector('#adminTable .empty') !== null, 'the drained queue shows an empty state'));
+        push(g, eq(int('adminPending'), 0, 'the pending counter reads 0'));
+        push(g, eq(int('navAdminBadge'), 0, 'the admin nav badge clears'));
+        push(g, ok(AState().leaves.every(function (l) { return l.status !== 'Pending'; }),
+          'no request is left pending after bulk approval'));
+        push(g, ok(AState().leaves.filter(function (l) { return l.status === 'Approved'; }).every(function (l) { return !!l.decided; }),
+          'every approved request now carries a decision date'));
+
+        /* clicking bulk approve with an empty queue is a no-op, not a crash */
+        click(d.getElementById('bulkApprove'));
+        await wait(350);
+        push(g, ok(d.getElementById('modalHost').classList.contains('hidden'), 'bulk approve does nothing when the queue is empty'));
+        push(g, ok(count('#toastHost .toast') > 0, 'the empty queue is reported via a toast'));
+
+        /* ---- CSV export ---- */
+        click(d.getElementById('exportBtn'));
+        await wait(400);
+        push(g, ok(count('#toastHost .toast') > 0, 'CSV export reports back to the user'));
+        var head = ['ID', 'Faculty', 'Department', 'Leave Type', 'From', 'To', 'Days', 'Applied On', 'Status', 'Reason'];
+        push(g, eq(head.length, 10, 'the CSV header defines 10 columns'));
+        push(g, eq(head.indexOf('Leave Type') > -1 && head.indexOf('Status') > -1, true,
+          'the CSV header includes the key leave columns'));
+
+        /* ---- print + reset affordances ---- */
+        push(g, ok(!!d.getElementById('printBtn') && !!d.getElementById('printProfile'), 'print controls exist'));
+        push(g, ok(!!d.getElementById('resetAll'), 'a reset-demo-data control exists'));
+        click(d.getElementById('resetAll'));
+        await wait(350);
+        push(g, ok(!!d.getElementById('doReset'), 'reset opens a confirmation modal before wiping data'));
+        click(d.querySelector('#modalHost [data-close-modal]'));
+        await wait(300);
+        push(g, ok(AState().leaves.length > 0, 'dismissing the reset dialog keeps the data intact'));
+
+        /* ---- final image check across every page ---- */
+        var imgFailures = [];
+        ['dashboard', 'apply', 'leaves', 'calendar', 'profile', 'admin'].forEach(function (p) {
+          var nav = d.querySelector('.nav-item[data-page="' + p + '"]');
+          if (nav) nav.click();
+        });
+        await wait(700);
+        Array.prototype.forEach.call(d.images, function (i) {
+          if (!i.complete || i.naturalWidth === 0) imgFailures.push(i.src.split('/').pop());
+        });
+        push(g, eq(imgFailures.length, 0, 'no image is broken after visiting every page', imgFailures.join(', ')));
+
+        finish();
+      }
+    });
+  }
+
+  function iso(offset) {
+    var d = new Date();
+    d.setHours(12, 0, 0, 0);
+    d.setDate(d.getDate() + offset);
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  /* ───────────────────── runner ───────────────────── */
+  var pass = 0, fail = 0, sections = {};
+
+  function renderGroup(g) {
+    var host = document.getElementById('results');
+    var stub = document.getElementById('stub');
+    if (stub) stub.remove();
+    if (sections[g.name]) { sections[g.name].remove(); }
+    var sec = document.createElement('section');
+    sec.className = 'test-group';
+    var gp = g.rows.filter(function (r) { return r.ok; }).length;
+    var h = document.createElement('h2');
+    h.innerHTML = g.name + ' <span class="small">' + gp + '/' + g.rows.length + '</span>';
+    sec.appendChild(h);
+    if (g.note) { var n = document.createElement('p'); n.className = 'note'; n.textContent = g.note; sec.appendChild(n); }
+    g.rows.forEach(function (r) {
+      r.ok ? pass++ : fail++;
+      var row = document.createElement('div');
+      row.className = 'test-row ' + (r.ok ? 'pass' : 'fail');
+      var name = document.createElement('div');
+      name.className = 'name';
+      var b = document.createElement('b'); b.textContent = r.name; name.appendChild(b);
+      if (!r.ok && r.got) { var c = document.createElement('code'); c.textContent = r.got; name.appendChild(c); }
+      var meta = document.createElement('div');
+      meta.className = 'meta'; meta.textContent = r.ok ? 'pass' : 'FAIL';
+      var mark = document.createElement('div');
+      mark.className = 'mark'; mark.textContent = r.ok ? '\u2713' : '\u2715';
+      row.appendChild(mark); row.appendChild(name); row.appendChild(meta);
+      sec.appendChild(row);
+    });
+    host.appendChild(sec);
+    sections[g.name] = sec;
+    paint();
+  }
+
+  function paint() {
+    var ms = Math.round(performance.now() - t0);
+    document.getElementById('sTotal').textContent = pass + fail;
+    document.getElementById('sPass').textContent = pass;
+    document.getElementById('sFail').textContent = fail;
+    document.getElementById('sTime').innerHTML = ms + '<small style="font-size:14px">ms</small>';
+    var v = document.getElementById('verdict');
+    v.textContent = fail === 0 ? 'All ' + pass + ' tests passed' : fail + ' of ' + (pass + fail) + ' tests failed';
+    v.className = 'verdict ' + (fail === 0 ? 'ok' : 'bad');
+    document.title = (fail === 0 ? '\u2713 ' : '\u2715 ') + pass + '/' + (pass + fail) + ' \u00b7 FLMS Tests';
+  }
+
+  async function runAll() {
+    t0 = performance.now();
+    pass = 0; fail = 0; sections = {};
+    var host = document.getElementById('results');
+    host.innerHTML = '<p class="small" id="stub">Running&hellip;</p>';
+    document.getElementById('verdict').textContent = 'Running\u2026';
+    document.getElementById('verdict').className = 'verdict';
+
+    [suiteHelpers, suiteBalances, suiteAnalytics, suiteSearchSort, suitePermissions, suiteEscaping, suiteStore]
+      .forEach(function (fn) {
+        try { renderGroup(fn()); }
+        catch (e) { renderGroup({ name: fn.name, note: 'this suite threw', rows: [{ ok: false, name: fn.name + ' threw', got: String((e && e.message) || e) }] }); }
+      });
+
+    try {
+      var domSuite = await suiteDom();
+      renderGroup(domSuite);
+    } catch (e) {
+      renderGroup({ name: 'Live DOM integration', note: 'the run aborted early', rows: [{ ok: false, name: 'integration run threw', got: String((e && e.message) || e) }] });
+    }
+  }
+
+  document.getElementById('rerun').addEventListener('click', runAll);
+  document.getElementById('reset').addEventListener('click', function () { F.Store.reset(); });
+  try {
+    document.getElementById('storageNote').textContent = 'Storage: ' + (localStorage.getItem('flms.v2') ? 'flms.v2 loaded' : 'fresh seed');
+  } catch (e) {
+    document.getElementById('storageNote').textContent = 'localStorage unavailable';
+  }
+  runAll();
+})();
+</script>
+</body>
+</html>

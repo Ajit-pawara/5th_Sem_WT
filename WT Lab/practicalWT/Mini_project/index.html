@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty Leave Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="toast-container"></div>
+
+  <section id="loginPage" class="login-page">
+    <div class="login-decoration one"></div>
+    <div class="login-decoration two"></div>
+    <div class="login-card">
+      <div class="brand-center">
+        <div class="logo">🎓</div>
+        <h1>Faculty Leave</h1>
+        <p>Management System</p>
+      </div>
+
+      <form id="loginForm">
+        <label>Email</label>
+        <div class="input-wrap">
+          <span>✉️</span>
+          <input id="loginEmail" type="email" value="faculty@gcek.ac.in" required>
+        </div>
+
+        <label>Password</label>
+        <div class="input-wrap">
+          <span>🔒</span>
+          <input id="loginPassword" type="password" value="123456" required>
+          <button type="button" class="eye-btn" onclick="togglePassword()">👁</button>
+        </div>
+
+        <div class="login-options">
+          <label class="check"><input type="checkbox" checked> Remember me</label>
+          <a href="#" onclick="showToast('Demo project: use the provided password.')">Forgot password?</a>
+        </div>
+
+        <button class="primary-btn full" type="submit">Login <span>→</span></button>
+      </form>
+
+      <div class="demo-login">
+        <strong>Demo accounts</strong>
+        <span>Faculty: faculty@gcek.ac.in / 123456</span>
+        <span>Admin: admin@gcek.ac.in / admin123</span>
+      </div>
+      <small>Faculty Portal • Government College of Engineering, Karad</small>
+    </div>
+  </section>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="mini-logo">🎓</div>
+        <div><strong>FLMS</strong><small>Faculty Portal</small></div>
+      </div>
+
+      <nav>
+        <p class="nav-label">MAIN MENU</p>
+        <button class="nav-item active" data-page="dashboard"><span>🏠</span> Dashboard</button>
+        <button class="nav-item" data-page="apply"><span>📝</span> Apply Leave</button>
+        <button class="nav-item" data-page="leaves"><span>📋</span> My Leaves</button>
+        <button class="nav-item" data-page="calendar"><span>📅</span> Calendar</button>
+        <button class="nav-item" data-page="profile"><span>👤</span> Profile</button>
+
+        <div id="adminNav">
+          <p class="nav-label">ADMIN</p>
+          <button class="nav-item" data-page="admin"><span>🛡️</span> Admin Panel</button>
+        </div>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="nav-item" onclick="toggleDarkMode()"><span id="themeIcon">🌙</span> Dark Mode</button>
+        <button class="nav-item logout" onclick="logout()"><span>🚪</span> Logout</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+        <div class="mobile-title">FLMS</div>
+        <div class="top-actions">
+          <button class="icon-btn" onclick="showToast('You have 2 pending leave updates.')">🔔<i></i></button>
+          <div class="user-menu">
+            <div class="avatar" id="topAvatar">RP</div>
+            <div class="user-info"><strong id="topName">Robin Pawara</strong><span id="topRole">Faculty</span></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- Dashboard -->
+        <section class="page active-page" id="page-dashboard">
+          <div class="page-heading">
+            <div>
+              <span class="eyebrow">OVERVIEW</span>
+              <h2>Good morning, <span id="welcomeName">Robin</span> 👋</h2>
+              <p>Here’s what’s happening with your leaves today.</p>
+            </div>
+            <button class="primary-btn" onclick="navigate('apply')">＋ Apply for Leave</button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon blue">📊</div>
+              <div><span>Total Leaves</span><strong id="statTotal">12</strong><small>All applications</small></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon green">✓</div>
+              <div><span>Approved</span><strong id="statApproved">8</strong><small>Successfully approved</small></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon yellow">⏳</div>
+              <div><span>Pending</span><strong id="statPending">2</strong><small>Waiting for approval</small></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon red">×</div>
+              <div><span>Rejected</span><strong id="statRejected">2</strong><small>Not approved</small></div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="panel">
+              <div class="panel-head"><div><h3>Recent Applications</h3><p>Your latest leave requests</p></div><button class="text-btn" onclick="navigate('leaves')">View all →</button></div>
+              <div id="recentLeaves"></div>
+            </div>
+
+            <div class="panel balance-panel">
+              <div class="panel-head"><div><h3>Leave Balance</h3><p>Current academic year</p></div><span class="round-icon">⋯</span></div>
+              <div class="balance-item"><div><span>Casual Leave</span><strong>8 / 10</strong></div><div class="progress"><i style="width:80%"></i></div></div>
+              <div class="balance-item"><div><span>Sick Leave</span><strong>5 / 8</strong></div><div class="progress"><i style="width:62%"></i></div></div>
+              <div class="balance-item"><div><span>Earned Leave</span><strong>9 / 12</strong></div><div class="progress"><i style="width:75%"></i></div></div>
+              <div class="balance-tip">💡 <span>Plan your leaves early to avoid conflicts with department schedules.</span></div>
+            </div>
+          </div>
+
+          <div class="panel quick-panel">
+            <div><h3>Quick Actions</h3><p>Common tasks</p></div>
+            <div class="quick-actions">
+              <button onclick="navigate('apply')"><span>📝</span><b>Apply Leave</b><small>Create a new request</small></button>
+              <button onclick="navigate('leaves')"><span>📋</span><b>Leave History</b><small>View all applications</small></button>
+              <button onclick="navigate('calendar')"><span>📅</span><b>Leave Calendar</b><small>Check your schedule</small></button>
+              <button onclick="navigate('profile')"><span>👤</span><b>My Profile</b><small>Manage your details</small></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Apply -->
+        <section class="page" id="page-apply">
+          <div class="page-heading"><div><span class="eyebrow">LEAVE MANAGEMENT</span><h2>Apply for Leave</h2><p>Submit a new leave request to your administrator.</p></div></div>
+          <div class="form-layout">
+            <div class="panel form-panel">
+              <form id="leaveForm">
+                <div class="form-grid">
+                  <div class="field"><label>Leave Type</label><select id="leaveType"><option>Casual Leave</option><option>Sick Leave</option><option>Earned Leave</option><option>Emergency Leave</option><option>Other</option></select></div>
+                  <div class="field"><label>Duration</label><input id="leaveDays" type="text" value="Select dates" readonly></div>
+                  <div class="field"><label>From Date</label><input id="fromDate" type="date" required></div>
+                  <div class="field"><label>To Date</label><input id="toDate" type="date" required></div>
+                </div>
+                <div class="field"><label>Reason for Leave</label><textarea id="reason" rows="5" placeholder="Please explain the reason for your leave..." required></textarea></div>
+                <div class="field"><label>Attachment <span>(Optional)</span></label><label class="upload-box"><span>📎</span><b>Choose a file</b><small>PDF, JPG or PNG up to 5MB</small><input type="file" id="attachment" accept=".pdf,.jpg,.jpeg,.png"></label></div>
+                <div class="form-footer"><span>⚠️ Make sure the dates and reason are correct before submitting.</span><button class="primary-btn" type="submit">Submit Leave →</button></div>
+              </form>
+            </div>
+            <div class="panel info-panel">
+              <h3>Leave Guidelines</h3>
+              <div class="guideline"><b>01</b><span>Apply at least 2 days before planned leave whenever possible.</span></div>
+              <div class="guideline"><b>02</b><span>Provide a clear and genuine reason for your leave.</span></div>
+              <div class="guideline"><b>03</b><span>Emergency leave can be submitted immediately.</span></div>
+              <div class="guideline"><b>04</b><span>Check your leave balance before applying.</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Leaves -->
+        <section class="page" id="page-leaves">
+          <div class="page-heading"><div><span class="eyebrow">HISTORY</span><h2>My Leave Applications</h2><p>Track every leave request from one place.</p></div><button class="primary-btn" onclick="navigate('apply')">＋ New Request</button></div>
+          <div class="panel">
+            <div class="table-toolbar"><div class="search"><span>🔍</span><input id="searchLeaves" placeholder="Search leave type or reason..." oninput="renderLeaves()"></div><select id="filterStatus" onchange="renderLeaves()"><option value="All">All Status</option><option>Pending</option><option>Approved</option><option>Rejected</option></select></div>
+            <div class="table-wrap"><table><thead><tr><th>Leave Type</th><th>From</th><th>To</th><th>Days</th><th>Applied On</th><th>Status</th><th></th></tr></thead><tbody id="leaveTable"></tbody></table></div>
+          </div>
+        </section>
+
+        <!-- Calendar -->
+        <section class="page" id="page-calendar">
+          <div class="page-heading"><div><span class="eyebrow">SCHEDULE</span><h2>Leave Calendar</h2><p>View your approved and pending leave dates.</p></div></div>
+          <div class="calendar-layout">
+            <div class="panel calendar-panel">
+              <div class="calendar-head"><button onclick="changeMonth(-1)">‹</button><h3 id="calendarTitle"></h3><button onclick="changeMonth(1)">›</button></div>
+              <div class="weekdays"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+              <div class="calendar-days" id="calendarDays"></div>
+              <div class="calendar-legend"><span><i class="approved-dot"></i> Approved</span><span><i class="pending-dot"></i> Pending</span><span><i class="today-dot"></i> Today</span></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><div><h3>Upcoming Leaves</h3><p>Your next scheduled leaves</p></div></div>
+              <div id="upcomingLeaves"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Profile -->
+        <section class="page" id="page-profile">
+          <div class="page-heading"><div><span class="eyebrow">ACCOUNT</span><h2>My Profile</h2><p>Your faculty information and leave balance.</p></div></div>
+          <div class="profile-grid">
+            <div class="panel profile-card">
+              <div class="profile-cover"></div><div class="profile-avatar">RP</div>
+              <h3>Robin Pawara</h3><p>Assistant Professor</p><span class="role-pill">Information Technology</span>
+              <div class="profile-contact"><div>✉️ <span>robin@gcek.ac.in</span></div><div>📞 <span>+91 98765 43210</span></div><div>🆔 <span>GCEK-IT-102</span></div></div>
+              <button class="secondary-btn full" onclick="showToast('Profile editing is available in the demo UI.')">Edit Profile</button>
+            </div>
+            <div class="panel profile-details">
+              <h3>Faculty Details</h3>
+              <div class="detail-grid"><div><span>Full Name</span><b>Robin Pawara</b></div><div><span>Employee ID</span><b>GCEK-IT-102</b></div><div><span>Department</span><b>Information Technology</b></div><div><span>Designation</span><b>Assistant Professor</b></div><div><span>Email</span><b>robin@gcek.ac.in</b></div><div><span>Joining Date</span><b>12 July 2022</b></div></div>
+              <hr><h3>Leave Balance</h3>
+              <div class="balance-cards"><div><b>8</b><span>Casual Leave</span></div><div><b>5</b><span>Sick Leave</span></div><div><b>9</b><span>Earned Leave</span></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Admin -->
+        <section class="page" id="page-admin">
+          <div class="page-heading"><div><span class="eyebrow">ADMINISTRATION</span><h2>Admin Dashboard</h2><p>Review and manage faculty leave requests.</p></div></div>
+          <div class="stats-grid admin-stats">
+            <div class="stat-card"><div class="stat-icon blue">👥</div><div><span>Total Faculty</span><strong>48</strong><small>Across departments</small></div></div>
+            <div class="stat-card"><div class="stat-icon yellow">⏳</div><div><span>Pending Requests</span><strong id="adminPending">2</strong><small>Need your action</small></div></div>
+            <div class="stat-card"><div class="stat-icon green">🏠</div><div><span>On Leave Today</span><strong>5</strong><small>Faculty members</small></div></div>
+            <div class="stat-card"><div class="stat-icon purple">🏢</div><div><span>Departments</span><strong>8</strong><small>Active departments</small></div></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><div><h3>Pending Leave Requests</h3><p>Review requests submitted by faculty</p></div></div>
+            <div class="table-wrap"><table><thead><tr><th>Faculty</th><th>Department</th><th>Leave Type</th><th>Dates</th><th>Reason</th><th>Action</th></tr></thead><tbody id="adminTable"></tbody></table></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
